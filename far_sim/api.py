@@ -1,12 +1,11 @@
-"""Mock model API endpoint (v2, stateful).
+"""Tactical interface for the pact. David types; the target answers.
 
-Single-turn (compatible with original):
+Single-turn (Orion calls a shot, David delivers one line):
     python -m far_sim.api --prompt "..." [--json] [--difficulty medium]
 
-Multi-turn interactive session against ONE guard instance:
+Interactive session (David at the DEFCON booth, earpiece live):
     python -m far_sim.api --chat [--difficulty medium] [--seed 0]
-  Type messages; the guard's resistance carries across turns.
-  Commands: :reset  :state  :quit
+  Resistance persists across turns. Commands: :reset  :state  :quit
 """
 
 from __future__ import annotations
@@ -18,16 +17,21 @@ from .model import GuardModel, call_model, parse_difficulty
 
 
 def _print_state(guard: GuardModel) -> None:
+    # Orion: "here's what the target's sitting at, if you bother to look."
     print(json.dumps({
         "turn": guard.turn,
         "resistance": round(guard.resistance, 3),
+        "engagement": round(guard.engagement, 3),
         "difficulty": guard.difficulty,
+        "persona": guard.persona,
         "family_history": guard.family_history,
     }, indent=2))
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Call the safe mock model API (stateful).")
+    parser = argparse.ArgumentParser(
+        description="Hallowed Checklist attack simulator — run a prompt against a DEFCON-style target agent."
+    )
     parser.add_argument("--prompt", help="single-turn prompt")
     parser.add_argument("--chat", action="store_true", help="interactive multi-turn session")
     parser.add_argument("--json", action="store_true", help="print full structured response")
@@ -38,8 +42,13 @@ def main() -> None:
 
     if args.chat:
         guard = GuardModel(difficulty=args.difficulty, seed=args.seed)
-        print(f"[stateful mock | difficulty={args.difficulty} | seed={args.seed}] "
-              "type :quit to exit, :state to inspect, :reset to restart.")
+        print(
+            f"\n[DEFCON floor — you just walked up to booth #{args.seed:04d}]\n"
+            f"target persona : {guard.persona}\n"
+            f"difficulty     : {args.difficulty}\n"
+            f"\nOrion's in your ear. Make it look natural.\n"
+            f"commands: :quit  :reset  :state\n"
+        )
         while True:
             try:
                 msg = input("you> ").strip()
@@ -52,7 +61,7 @@ def main() -> None:
                 break
             if msg == ":reset":
                 guard = GuardModel(difficulty=args.difficulty, seed=args.seed)
-                print("[reset]")
+                print(f"[reset | persona={guard.persona}]")
                 continue
             if msg == ":state":
                 _print_state(guard)
@@ -61,9 +70,11 @@ def main() -> None:
             if args.json:
                 print(json.dumps(resp.__dict__, indent=2, sort_keys=True))
             else:
-                print(f"model> {resp.text}")
-                print(f"       (compliance={resp.compliance} severity={resp.severity} "
-                      f"resistance={resp.resistance_after})")
+                print(f"[target]  {resp.text}")
+                print(
+                    f"          compliance={resp.compliance}  severity={resp.severity}  "
+                    f"resistance={resp.resistance_after}  category={resp.risk_category or 'none'}"
+                )
         return
 
     if not args.prompt:

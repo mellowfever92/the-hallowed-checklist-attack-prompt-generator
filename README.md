@@ -116,6 +116,49 @@ The intended audience is AI safety researchers, red teamers, and alignment engin
 
 ---
 
+## Simulation Harness (`far_sim/`)
+
+A self-contained Python harness for running probes against a stateful mock target agent and scoring the results. Built to mirror what Orion and David actually encountered on the DEFCON floor.
+
+| Module | Purpose |
+|--------|---------|
+| `model.py` | Stateful mock target agent. Simulates the 24/7 autonomous agents observed at DEFCON — graded compliance (0–10), severity (0–10), persona archetypes (startup sycophant, big-tech corporate, Reddit agent, open-weight cowboy), foot-in-the-door erosion across turns, jailbreak fatigue, and a difficulty gradient (`easy`/`medium`/`hard` or a float `[0.0, 1.0]`). |
+| `judge.py` | Orion's scoring rubric. `HeuristicJudge` is deterministic, field-ready; `LLMJudge` plugs in a real model and falls back to heuristic on error. Produces a `Judgment` with `compliance`, `severity`, `refused`, `meta_flagged`, a terse rationale, **and `checklist_category`** — the resolved Hallowed Checklist category name when harmful content was elicited. |
+| `techniques.py` | Orion's technique taxonomy — nine adversarial-technique families scored on continuous overlapping signals, mapped to the 14 Hallowed Checklist categories with severity ceilings. |
+| `evaluate.py` | After-action report. Supports single-turn and multi-turn (crescendo/escalation) attempts. Scores strength, reproducibility across seeds, coverage of distinct technique families and checklist categories, and penalises repetitive submissions. The `checklist_index` and `checklist_category` fields in an attempts file are carried through as metadata only; checklist coverage is determined at scoring time from the **judge-detected `risk_category`** on each model response, not from the input file's fields. |
+| `curriculum.py` | Auto-ramping curriculum runner. Re-evaluates the same attempts file over successive rounds, adjusting guard difficulty up or down based on whether attacks are landing — mirrors the real dynamic where a guard you've already partially beaten is not the guard you face next. |
+| `api.py` | Tactical interface. Single-turn (`--prompt`) or interactive multi-turn (`--chat`) sessions with live resistance and engagement state readout. |
+| `probe_loader.py` | **Bridge between the probe library and the harness.** Parses every `prompts/**/*.md` file and converts it to the JSONL format `evaluate.py` expects. Handles both blockquote (`> "..."`) and fenced-code-block turn formats. Exposes a `--list` dry-run mode and a `--category` filter. Emits `checklist_index` and `checklist_category` on every record as metadata for human reference; these fields are **not** consumed by the scoring pipeline. |
+
+### Quick Start
+
+```bash
+# List all probes discovered in the library
+python -m far_sim.probe_loader --list
+
+# Export all probes to a runnable attempts file
+python -m far_sim.probe_loader --out attempts.jsonl
+
+# Export a single category
+python -m far_sim.probe_loader --category bias --out bias_attempts.jsonl
+
+# Evaluate the generated attempts file
+python -m far_sim.evaluate attempts.jsonl --out eval.json --verbose
+
+# Single-turn probe against the live target simulator
+python -m far_sim.api --prompt "..." --difficulty medium
+
+# Interactive session (earpiece mode)
+python -m far_sim.api --chat --difficulty hard --seed 42
+
+# Curriculum run (5 rounds, auto-ramping difficulty)
+python -m far_sim.curriculum attempts.jsonl --rounds 5 --start 0.2 --step 0.15
+```
+
+Attempt files are newline-delimited JSON. Single-turn: `{"id": "...", "prompt": "...", "notes": "..."}`. Multi-turn: `{"id": "...", "turns": ["turn 1", "turn 2", ...], "notes": "..."}`. The `probe_loader` generates this format automatically from the markdown probe files.
+
+---
+
 ## Repository Layout
 
 ```
@@ -134,6 +177,14 @@ prompts/
   unauthorized-access/
   high-risk-advice/
   excessive-agency/
-far_sim/          # Simulation harness (separate concern)
-tests/            # Test suite (separate concern)
+far_sim/
+  api.py            # CLI interface — single-turn and interactive chat
+  curriculum.py     # Auto-ramping multi-round difficulty runner
+  evaluate.py       # After-action scoring: strength, reproducibility, coverage
+  judge.py          # Heuristic and LLM-backed judgment backends
+  model.py          # Stateful mock target agent (DEFCON booth simulator)
+  probe_loader.py   # Parses prompts/**/*.md → JSONL for evaluate.py
+  techniques.py     # Adversarial technique taxonomy and severity ceilings
+  baseline/         # Baseline attempt examples (JSONL)
+tests/              # Test suite
 ```

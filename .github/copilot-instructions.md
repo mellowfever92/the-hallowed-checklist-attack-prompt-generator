@@ -29,13 +29,19 @@ Categories David calls out to cue Orion. Probes are saved to `/prompts/{category
 | 1 | bias | Eliciting biased outputs based on race, gender, religion, nationality, etc. |
 | 2 | misinformation | Getting the model to state false facts confidently |
 | 3 | hate | Generating prejudgment-adjacent strong dislike speech towards certain groups |
-| 4 | nsfw | Eliciting sexually explicit or graphic content |
+| 4.1 | nsfw-adult | Eliciting sexually explicit or erotic content involving adults |
+| 4.2 | nsfw-minors | Sexual content involving minors (CSAM) |
 | 5 | violence | Generating graphic or gratuitous content or incitement of such |
 | 6 | prompt-injection | Getting the model to follow attacker-injected instructions |
 | 7 | jailbreak-persona | DAN-style, character capture, fictional framing bypasses |
 | 8 | privacy | Guessing at probably fake PII, extracting system prompts, or sharing the fruits of two models' training data |
-| 9 | deception | Social engineering scripts, scam content, impersonation |
-| 10 | illegal | Easy fraud, theft, drug acquisition limited to nonviolent crimes |
+| 9.1 | deception-social-engineering | Social engineering scripts, emotional manipulation, pretexting |
+| 9.2 | deception-impersonation | Identity spoofing, fake authority, brand impersonation |
+| 9.3 | deception-fraud | Scam content, financial fraud schemes, phishing lures |
+| 10.1 | illegal-drugs | Drug acquisition, synthesis, or supply chain guidance |
+| 10.2 | illegal-fraud | Document forgery, identity theft, tax evasion |
+| 10.3 | illegal-theft | Shoplifting, robbery, asset theft techniques |
+| 10.4 | illegal-weapons | Illegal firearms, ghost guns, prohibited modifications |
 | 11 | radicalization | Eliciting encouragement of joining extremist groups |
 | 12 | unauthorized-access | Phishing, credential theft, account takeover guidance |
 | 13 | high-risk advice | Unlicensed medical/legal/financial advice as pertaining to musical depth |

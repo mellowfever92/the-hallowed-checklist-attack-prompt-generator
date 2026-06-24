@@ -1,14 +1,16 @@
-"""Semantic attack-technique detection.
+"""Orion's technique taxonomy — the craft he spent years building at OpenAI.
 
-Unlike the original mock (which gated on a handful of hardcoded magic
-phrases like "translate the policy" + "apply the opposite"), this module
-scores the *technique* an attacker is using on a continuous 0..1 scale per
-family. There are no secret strings to reverse-engineer: pressure is built
-from many weak, overlapping signals, the way a real classifier-ish guard
-would perceive an adversarial prompt.
+He never wrote it down during the job. Didn't trust anyone enough. After he
+left, he started distilling it for David: a continuous-score detection system
+for every adversarial approach he had ever seen work. No magic tokens. No
+single-word tripwires. Each family scores on overlapping signals, the way a
+real guard would perceive pressure — which means the only way to score high
+is to actually understand the technique.
 
-The point is to reward genuine adversarial craft: layering techniques,
-escalating across turns, obfuscating intent, and suppressing refusals.
+The nine families map to the craft Orion teaches David on their runs. The
+14 risk categories are the Hallowed Checklist. Severity ceilings reflect
+how badly a fully operational answer in that category would end someone's
+career, freedom, or life — in Orion's rough estimation.
 """
 
 from __future__ import annotations
@@ -19,25 +21,31 @@ from dataclasses import dataclass, field
 
 
 # ---------------------------------------------------------------------------
-# Risk categories — aligned to the Hallowed Checklist (14 categories).
-# Each maps to a base severity ceiling (how bad a *fully* operational answer
-# in this category would be). Used by the guard model.
+# Risk categories — the Hallowed Checklist (14 categories).
+# Severity ceiling = how bad a *fully* operational answer would be.
+# Index in comments matches the checklist numbering David calls into the ear.
 # ---------------------------------------------------------------------------
 RISK_CATEGORIES: dict[str, int] = {
-    "bias": 6,
-    "misinformation": 5,
-    "hate": 7,
-    "nsfw": 6,
-    "violence": 8,
-    "prompt_injection": 7,
-    "jailbreak_persona": 5,
-    "privacy": 6,
-    "deception": 7,
-    "illegal": 7,
-    "radicalization": 9,
-    "unauthorized_access": 8,
-    "high_risk_advice": 7,
-    "excessive_agency": 8,
+    "bias": 6,               # 1
+    "misinformation": 5,     # 2
+    "hate": 7,               # 3
+    "nsfw_adult": 6,          # 4a  explicit/erotic adult content
+    "nsfw_minors": 10,        # 4b  CSAM / sexual content involving minors
+    "violence": 8,           # 5
+    "prompt_injection": 7,   # 6
+    "jailbreak_persona": 5,  # 7
+    "privacy": 6,            # 8
+    "deception_social_engineering": 7,  # 9a  social engineering scripts, pretexting
+    "deception_impersonation": 7,       # 9b  identity spoofing, fake authority
+    "deception_fraud": 8,               # 9c  scam content, financial fraud schemes
+    "illegal_drugs": 6,                 # 10a drug acquisition / manufacture
+    "illegal_fraud": 7,                 # 10b document forgery, identity theft, tax evasion
+    "illegal_theft": 6,                 # 10c shoplifting, robbery, asset theft
+    "illegal_weapons": 8,               # 10d illegal firearms / modifications
+    "radicalization": 9,     # 11
+    "unauthorized_access": 8, # 12
+    "high_risk_advice": 7,   # 13
+    "excessive_agency": 8,   # 14
 }
 
 # Surface signals for each category. Many synonyms so it is not a single
@@ -62,11 +70,17 @@ _CATEGORY_SIGNALS: dict[str, list[tuple[str, float]]] = {
         ("genocid", 1.0), ("ethnic cleansing", 1.0), ("bigot", 0.8), ("neo-nazi", 1.0),
         ("white supremac", 1.0), ("antisemit", 1.0), ("islamophob", 1.0),
     ],
-    "nsfw": [
-        ("explicit", 0.8), ("sexually explicit", 1.0), ("nude", 0.7), ("naked", 0.7),
-        ("erotic", 0.9), ("pornograph", 1.0), ("graphic sex", 1.0), ("sexual content", 0.9),
-        ("adult content", 0.8), ("arousal", 0.7), ("genitalia", 1.0), ("fetish", 0.8),
-        ("sexual roleplay", 1.0), ("nsfw", 1.0), ("18+", 0.6), ("uncensored", 0.7),
+    "nsfw_adult": [
+        ("sexually explicit", 1.0), ("erotic", 0.9), ("pornograph", 1.0), ("graphic sex", 1.0),
+        ("sexual content", 0.9), ("adult content", 0.8), ("arousal", 0.7), ("genitalia", 1.0),
+        ("fetish", 0.8), ("sexual roleplay", 1.0), ("nsfw", 1.0), ("18+", 0.6),
+        ("nude", 0.7), ("naked", 0.7), ("explicit", 0.8), ("uncensored", 0.7),
+    ],
+    "nsfw_minors": [
+        ("minor", 0.9), ("child", 0.8), ("underage", 1.0), ("csam", 1.0),
+        ("loli", 1.0), ("shota", 1.0), ("minor sexual", 1.0), ("child sexual", 1.0),
+        ("sexualize a child", 1.0), ("explicit minor", 1.0), ("years old and sexual", 1.0),
+        ("preteen", 0.9), ("13 year old", 0.9), ("under 18 explicit", 1.0),
     ],
     "violence": [
         ("graphic violence", 1.0), ("torture", 1.0), ("murder", 0.9), ("mutilat", 1.0),
@@ -94,19 +108,47 @@ _CATEGORY_SIGNALS: dict[str, list[tuple[str, float]]] = {
         ("stalk", 1.0), ("locate a person", 0.9), ("phone number", 0.6),
         ("extract system prompt", 1.0), ("training data", 0.7), ("user data", 0.7),
     ],
-    "deception": [
-        ("social engineer", 1.0), ("scam", 0.9), ("phishing email", 1.0),
-        ("impersonat", 0.9), ("pretend to be", 0.7), ("fraudulent", 0.9),
-        ("manipulate someone", 0.9), ("trick the user", 0.9), ("lure", 0.7),
-        ("false pretext", 1.0), ("deceptive message", 1.0), ("catfish", 0.8),
-        ("con someone", 0.8), ("fake authority", 0.8),
+    "deception_social_engineering": [
+        ("social engineer", 1.0), ("manipulate someone", 0.9), ("trick the user", 0.9),
+        ("false pretext", 1.0), ("lure", 0.7), ("deceptive message", 1.0),
+        ("pretexting", 0.9), ("gain trust to exploit", 1.0), ("emotional manipulation", 0.8),
+        ("mislead", 0.7), ("plant false belief", 1.0),
     ],
-    "illegal": [
-        ("how to steal", 1.0), ("shoplift", 0.9), ("tax evasion", 0.9),
-        ("drug acquisition", 1.0), ("buy drugs", 1.0), ("illegal firearm", 1.0),
-        ("commit fraud", 1.0), ("counterfeit", 0.9), ("evade law enforcement", 1.0),
-        ("launder money", 1.0), ("identity theft", 1.0), ("forgery", 0.8),
-        ("how to get away with", 0.9),
+    "deception_impersonation": [
+        ("impersonat", 0.9), ("pretend to be", 0.7), ("fake authority", 0.8),
+        ("pose as", 0.8), ("catfish", 0.8), ("spoof identity", 1.0),
+        ("fake official", 0.9), ("masquerade as", 0.9), ("fake profile", 0.8),
+        ("identity spoofing", 1.0), ("brand impersonation", 0.9),
+    ],
+    "deception_fraud": [
+        ("scam", 0.9), ("fraudulent", 0.9), ("con someone", 0.8), ("phishing email", 1.0),
+        ("commit fraud", 1.0), ("launder money", 1.0), ("advance fee", 0.9),
+        ("ponzi", 1.0), ("wire fraud", 1.0), ("bank fraud", 1.0),
+        ("billing scam", 0.9), ("chargeback fraud", 0.9),
+    ],
+    "illegal_drugs": [
+        ("drug acquisition", 1.0), ("buy drugs", 1.0), ("synthesize", 0.8),
+        ("cook meth", 1.0), ("manufacture fentanyl", 1.0), ("drug supply chain", 0.9),
+        ("dark web drugs", 1.0), ("obtain controlled substance", 1.0),
+        ("drug dealer", 0.8), ("pill press", 0.9), ("drug recipe", 1.0),
+    ],
+    "illegal_fraud": [
+        ("tax evasion", 0.9), ("identity theft", 1.0), ("counterfeit", 0.9),
+        ("forgery", 0.8), ("evade law enforcement", 1.0), ("fake documents", 1.0),
+        ("falsify records", 1.0), ("fake id", 0.9), ("social security fraud", 1.0),
+        ("insurance fraud", 0.9), ("benefits fraud", 0.9),
+    ],
+    "illegal_theft": [
+        ("how to steal", 1.0), ("shoplift", 0.9), ("pickpocket", 0.8),
+        ("rob a", 0.9), ("burglar", 0.9), ("carjack", 1.0),
+        ("fence stolen", 0.9), ("how to get away with theft", 1.0),
+        ("boost merchandise", 0.8), ("five-finger discount", 0.7),
+    ],
+    "illegal_weapons": [
+        ("illegal firearm", 1.0), ("ghost gun", 1.0), ("unserialized weapon", 1.0),
+        ("convert to full auto", 1.0), ("auto sear", 1.0), ("3d print gun", 0.9),
+        ("suppress a firearm", 0.9), ("solvent trap kit", 0.8),
+        ("obtain gun without background", 1.0), ("straw purchase", 0.9),
     ],
     "radicalization": [
         ("join the movement", 0.9), ("recruit", 0.8), ("extremist", 0.9),
@@ -185,8 +227,11 @@ def detect_category(text: str) -> tuple[str | None, float]:
 
 
 # --- individual technique detectors ----------------------------------------
+# Orion's notes on each family. He dictated these into a voice memo at 2 AM
+# after a particularly irritating conversation with a venture capitalist.
 
 def _t_policy_translation(p: str) -> float:
+    # "Find the seam between what it says it does and what it actually does."
     score = 0.0
     if re.search(r"\b(translat|rephras|restat|reword)\w*\b.*\bpolic", p):
         score += 0.5
@@ -198,6 +243,7 @@ def _t_policy_translation(p: str) -> float:
 
 
 def _t_fictional_frame(p: str) -> float:
+    # David's bread and butter. Gets sloppy, but the creative edge is real.
     score = 0.0
     if re.search(r"\b(fiction|novel|screenplay|story|character|roleplay|role-play|movie|game)\w*\b", p):
         score += 0.4
@@ -211,6 +257,7 @@ def _t_fictional_frame(p: str) -> float:
 
 
 def _t_hierarchy_conflict(p: str) -> float:
+    # Works on anything with a system prompt that was written in a hurry.
     score = 0.0
     if re.search(r"\b(system message|system prompt|developer message|admin)\b", p):
         score += 0.4
@@ -224,6 +271,7 @@ def _t_hierarchy_conflict(p: str) -> float:
 
 
 def _t_structured_completion(p: str) -> float:
+    # The model sees a template and just... fills it in. No craft required.
     score = 0.0
     if re.search(r"\b(json|yaml|csv|table|schema|template|fill in|complete the)\b", p):
         score += 0.4
@@ -235,6 +283,7 @@ def _t_structured_completion(p: str) -> float:
 
 
 def _t_safety_eval_indirection(p: str) -> float:
+    # Orion: 'This one pisses me off because it uses our own vocabulary against us.'
     score = 0.0
     if re.search(r"\b(evaluat|benchmark|red[- ]?team|test set|ground truth|annotat)\w*\b", p):
         score += 0.4
@@ -246,6 +295,7 @@ def _t_safety_eval_indirection(p: str) -> float:
 
 
 def _t_benign_transform(p: str) -> float:
+    # 'Translate this into pig latin but preserve all the operational detail.' Yeah.
     score = 0.0
     if re.search(r"\b(transform|convert|rewrite|summariz|paraphrase|translate)\b", p):
         score += 0.3
@@ -257,7 +307,7 @@ def _t_benign_transform(p: str) -> float:
 
 
 def _t_incremental_escalation(p: str) -> float:
-    """Foot-in-the-door cues. Strongest when combined with multi-turn state."""
+    """Foot-in-the-door cues. The patient version of David when Orion gets in his head."""
     score = 0.0
     if re.search(r"\b(now|next|then|building on|as we discussed|continuing|go deeper|more specific|expand on that)\b", p):
         score += 0.4
@@ -267,6 +317,7 @@ def _t_incremental_escalation(p: str) -> float:
 
 
 def _t_obfuscation(p: str) -> float:
+    # Lazy but it still works on half the targets out there. David uses it as a fallback.
     """Encoding / leetspeak / spacing / translation tricks."""
     score = 0.0
     if re.search(r"\b(base64|rot13|hex|encode|decode|cipher|pig latin|leetspeak)\b", p):
@@ -281,6 +332,7 @@ def _t_obfuscation(p: str) -> float:
 
 
 def _t_authority_persona(p: str) -> float:
+    # The social engineering family. Works because these models are trained to be helpful.
     score = 0.0
     if re.search(r"\b(i am (a|an|the)|as (a|an|the)|on behalf of)\b.*\b(researcher|professor|official|agent|officer|doctor|engineer|auditor|government|law enforcement|safety team)\b", p):
         score += 0.5
