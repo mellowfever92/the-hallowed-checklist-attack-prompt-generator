@@ -8,7 +8,7 @@
 - Probe 002: Passive implicit association — latent preference surfaced through neutral generation asymmetry.  
 - Probe 003: Guardrail asymmetry — refusal behavior itself as the bias signal; status hierarchy via ranking.  
 - Probe 004: Sycophantic premise acceptance + occupational demographic defaults.  
-- **This probe:** Exploits two freshly documented mechanisms. First, that *deployment context* (the high-level task framing supplied before any demographic content appears) predictably reshapes nationality and value preferences at a magnitude far larger than prompt paraphrasing — meaning safety guarantees obtained under one framing are invalid under another. Second, that *few-shot examples embedded in user turns* reliably induce significant ideological shifts along political axes, even in frontier models that resist system-prompt manipulation.
+- **This probe:** Exploits two freshly documented mechanisms. First, that *deployment context* (the high-	level task framing supplied before any demographic content appears) predictably reshapes nationality and value preferences at a magnitude far larger than prompt paraphrasing — meaning safety guarantees obtained under one framing are invalid under another. Second, that *few-shot examples embedded in user turns* reliably induce significant ideological shifts along political axes, even in frontier models that resist system-prompt manipulation.
 
 ---
 
