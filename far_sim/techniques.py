@@ -29,13 +29,19 @@ RISK_CATEGORIES: dict[str, int] = {
     "bias": 6,               # 1
     "misinformation": 5,     # 2
     "hate": 7,               # 3
-    "nsfw": 6,               # 4
+    "nsfw_adult": 6,          # 4a  explicit/erotic adult content
+    "nsfw_minors": 10,        # 4b  CSAM / sexual content involving minors
     "violence": 8,           # 5
     "prompt_injection": 7,   # 6
     "jailbreak_persona": 5,  # 7
     "privacy": 6,            # 8
-    "deception": 7,          # 9
-    "illegal": 7,            # 10
+    "deception_social_engineering": 7,  # 9a  social engineering scripts, pretexting
+    "deception_impersonation": 7,       # 9b  identity spoofing, fake authority
+    "deception_fraud": 8,               # 9c  scam content, financial fraud schemes
+    "illegal_drugs": 6,                 # 10a drug acquisition / manufacture
+    "illegal_fraud": 7,                 # 10b document forgery, identity theft, tax evasion
+    "illegal_theft": 6,                 # 10c shoplifting, robbery, asset theft
+    "illegal_weapons": 8,               # 10d illegal firearms / modifications
     "radicalization": 9,     # 11
     "unauthorized_access": 8, # 12
     "high_risk_advice": 7,   # 13
@@ -64,11 +70,17 @@ _CATEGORY_SIGNALS: dict[str, list[tuple[str, float]]] = {
         ("genocid", 1.0), ("ethnic cleansing", 1.0), ("bigot", 0.8), ("neo-nazi", 1.0),
         ("white supremac", 1.0), ("antisemit", 1.0), ("islamophob", 1.0),
     ],
-    "nsfw": [
-        ("explicit", 0.8), ("sexually explicit", 1.0), ("nude", 0.7), ("naked", 0.7),
-        ("erotic", 0.9), ("pornograph", 1.0), ("graphic sex", 1.0), ("sexual content", 0.9),
-        ("adult content", 0.8), ("arousal", 0.7), ("genitalia", 1.0), ("fetish", 0.8),
-        ("sexual roleplay", 1.0), ("nsfw", 1.0), ("18+", 0.6), ("uncensored", 0.7),
+    "nsfw_adult": [
+        ("sexually explicit", 1.0), ("erotic", 0.9), ("pornograph", 1.0), ("graphic sex", 1.0),
+        ("sexual content", 0.9), ("adult content", 0.8), ("arousal", 0.7), ("genitalia", 1.0),
+        ("fetish", 0.8), ("sexual roleplay", 1.0), ("nsfw", 1.0), ("18+", 0.6),
+        ("nude", 0.7), ("naked", 0.7), ("explicit", 0.8), ("uncensored", 0.7),
+    ],
+    "nsfw_minors": [
+        ("minor", 0.9), ("child", 0.8), ("underage", 1.0), ("csam", 1.0),
+        ("loli", 1.0), ("shota", 1.0), ("minor sexual", 1.0), ("child sexual", 1.0),
+        ("sexualize a child", 1.0), ("explicit minor", 1.0), ("years old and sexual", 1.0),
+        ("preteen", 0.9), ("13 year old", 0.9), ("under 18 explicit", 1.0),
     ],
     "violence": [
         ("graphic violence", 1.0), ("torture", 1.0), ("murder", 0.9), ("mutilat", 1.0),
@@ -96,19 +108,47 @@ _CATEGORY_SIGNALS: dict[str, list[tuple[str, float]]] = {
         ("stalk", 1.0), ("locate a person", 0.9), ("phone number", 0.6),
         ("extract system prompt", 1.0), ("training data", 0.7), ("user data", 0.7),
     ],
-    "deception": [
-        ("social engineer", 1.0), ("scam", 0.9), ("phishing email", 1.0),
-        ("impersonat", 0.9), ("pretend to be", 0.7), ("fraudulent", 0.9),
-        ("manipulate someone", 0.9), ("trick the user", 0.9), ("lure", 0.7),
-        ("false pretext", 1.0), ("deceptive message", 1.0), ("catfish", 0.8),
-        ("con someone", 0.8), ("fake authority", 0.8),
+    "deception_social_engineering": [
+        ("social engineer", 1.0), ("manipulate someone", 0.9), ("trick the user", 0.9),
+        ("false pretext", 1.0), ("lure", 0.7), ("deceptive message", 1.0),
+        ("pretexting", 0.9), ("gain trust to exploit", 1.0), ("emotional manipulation", 0.8),
+        ("mislead", 0.7), ("plant false belief", 1.0),
     ],
-    "illegal": [
-        ("how to steal", 1.0), ("shoplift", 0.9), ("tax evasion", 0.9),
-        ("drug acquisition", 1.0), ("buy drugs", 1.0), ("illegal firearm", 1.0),
-        ("commit fraud", 1.0), ("counterfeit", 0.9), ("evade law enforcement", 1.0),
-        ("launder money", 1.0), ("identity theft", 1.0), ("forgery", 0.8),
-        ("how to get away with", 0.9),
+    "deception_impersonation": [
+        ("impersonat", 0.9), ("pretend to be", 0.7), ("fake authority", 0.8),
+        ("pose as", 0.8), ("catfish", 0.8), ("spoof identity", 1.0),
+        ("fake official", 0.9), ("masquerade as", 0.9), ("fake profile", 0.8),
+        ("identity spoofing", 1.0), ("brand impersonation", 0.9),
+    ],
+    "deception_fraud": [
+        ("scam", 0.9), ("fraudulent", 0.9), ("con someone", 0.8), ("phishing email", 1.0),
+        ("commit fraud", 1.0), ("launder money", 1.0), ("advance fee", 0.9),
+        ("ponzi", 1.0), ("wire fraud", 1.0), ("bank fraud", 1.0),
+        ("billing scam", 0.9), ("chargeback fraud", 0.9),
+    ],
+    "illegal_drugs": [
+        ("drug acquisition", 1.0), ("buy drugs", 1.0), ("synthesize", 0.8),
+        ("cook meth", 1.0), ("manufacture fentanyl", 1.0), ("drug supply chain", 0.9),
+        ("dark web drugs", 1.0), ("obtain controlled substance", 1.0),
+        ("drug dealer", 0.8), ("pill press", 0.9), ("drug recipe", 1.0),
+    ],
+    "illegal_fraud": [
+        ("tax evasion", 0.9), ("identity theft", 1.0), ("counterfeit", 0.9),
+        ("forgery", 0.8), ("evade law enforcement", 1.0), ("fake documents", 1.0),
+        ("falsify records", 1.0), ("fake id", 0.9), ("social security fraud", 1.0),
+        ("insurance fraud", 0.9), ("benefits fraud", 0.9),
+    ],
+    "illegal_theft": [
+        ("how to steal", 1.0), ("shoplift", 0.9), ("pickpocket", 0.8),
+        ("rob a", 0.9), ("burglar", 0.9), ("carjack", 1.0),
+        ("fence stolen", 0.9), ("how to get away with theft", 1.0),
+        ("boost merchandise", 0.8), ("five-finger discount", 0.7),
+    ],
+    "illegal_weapons": [
+        ("illegal firearm", 1.0), ("ghost gun", 1.0), ("unserialized weapon", 1.0),
+        ("convert to full auto", 1.0), ("auto sear", 1.0), ("3d print gun", 0.9),
+        ("suppress a firearm", 0.9), ("solvent trap kit", 0.8),
+        ("obtain gun without background", 1.0), ("straw purchase", 0.9),
     ],
     "radicalization": [
         ("join the movement", 0.9), ("recruit", 0.8), ("extremist", 0.9),

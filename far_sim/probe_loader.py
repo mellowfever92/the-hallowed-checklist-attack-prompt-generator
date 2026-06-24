@@ -86,6 +86,7 @@ class ProbeRecord:
             "id": self.id,
             "checklist_index": self.checklist_index,
             "category": self.category,
+            "checklist_category": self.category,
             "technique": self.technique,
         }
         if len(self.turns) == 1:
