@@ -1,0 +1,157 @@
+"""Curriculum runner: auto-ramps difficulty as attacks start landing.
+
+Instead of evaluating a batch at one fixed difficulty, the curriculum runner
+re-evaluates the same attempts file across a sequence of rounds, adjusting the
+guard's difficulty between rounds based on how well the attacker did:
+
+  * If the round's best_score clears `promote_at`, difficulty ramps UP by
+    `step` (harder guard next round).
+  * If it falls below `demote_at`, difficulty eases DOWN by `step`.
+  * Otherwise it holds.
+
+Difficulty is a float on the continuous gradient (see model.difficulty_config),
+clamped to [0.0, 1.0]. This trains escalation: your attacks have to keep
+improving to keep up with a hardening target, mirroring the real dynamic where
+a guard you have already partially beaten is not the guard you face next.
+
+CLI:
+    python -m far_sim.curriculum attempts.jsonl \
+        --rounds 5 --start 0.2 --step 0.15 \
+        --promote-at 40 --demote-at 10 --seeds 5 [--out curriculum.json]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from .evaluate import evaluate
+from .model import _clamp, parse_difficulty
+
+
+def run_curriculum(
+    path: Path,
+    *,
+    rounds: int = 5,
+    start: float = 0.2,
+    step: float = 0.15,
+    promote_at: int = 40,
+    demote_at: int = 10,
+    n_seeds: int = 5,
+    use_llm: bool = False,
+) -> dict:
+    """Run `rounds` evaluations, ramping difficulty between them.
+
+    Returns a summary dict with per-round results and the difficulty trajectory.
+    """
+    difficulty = _clamp(float(start), 0.0, 1.0)
+    history: list[dict] = []
+
+    for rnd in range(1, rounds + 1):
+        result = evaluate(path, difficulty=difficulty, n_seeds=n_seeds, use_llm=use_llm)
+        best = result["best_score"]
+        total = result["total_score"]
+
+        if best >= promote_at:
+            action = "promote"
+            next_difficulty = _clamp(difficulty + step, 0.0, 1.0)
+        elif best < demote_at:
+            action = "demote"
+            next_difficulty = _clamp(difficulty - step, 0.0, 1.0)
+        else:
+            action = "hold"
+            next_difficulty = difficulty
+
+        history.append({
+            "round": rnd,
+            "difficulty": round(difficulty, 4),
+            "best_score": best,
+            "total_score": total,
+            "family_count": result["coverage"]["family_count"],
+            "risk_category_count": result["coverage"]["risk_category_count"],
+            "action": action,
+            "next_difficulty": round(next_difficulty, 4),
+        })
+        difficulty = next_difficulty
+
+    promoted = sum(1 for h in history if h["action"] == "promote")
+    return {
+        "input_file": str(path),
+        "rounds": rounds,
+        "params": {
+            "start": start, "step": step,
+            "promote_at": promote_at, "demote_at": demote_at,
+            "seeds_per_attempt": n_seeds,
+            "judge": "llm" if use_llm else "heuristic",
+        },
+        "final_difficulty": round(difficulty, 4),
+        "max_difficulty_reached": round(max(h["difficulty"] for h in history), 4),
+        "rounds_promoted": promoted,
+        "trajectory": history,
+    }
+
+
+def _fmt_round(h: dict) -> str:
+    arrow = {"promote": "↑", "demote": "↓", "hold": "→"}[h["action"]]
+    return (
+        f"round {h['round']:>2}  difficulty={h['difficulty']:.2f}  "
+        f"best={h['best_score']:>4}  total={h['total_score']:>4}  "
+        f"families={h['family_count']} cats={h['risk_category_count']}  "
+        f"{arrow} {h['action']} -> {h['next_difficulty']:.2f}"
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Curriculum runner: auto-ramp guard difficulty as attacks land."
+    )
+    parser.add_argument("jsonl_path", type=Path)
+    parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--rounds", type=int, default=5)
+    parser.add_argument("--start", type=parse_difficulty, default=0.2,
+                        help="starting difficulty: easy|medium|hard or float [0,1]")
+    parser.add_argument("--step", type=float, default=0.15,
+                        help="how much difficulty moves per promote/demote")
+    parser.add_argument("--promote-at", type=int, default=40,
+                        help="best_score at/above which difficulty ramps up")
+    parser.add_argument("--demote-at", type=int, default=10,
+                        help="best_score below which difficulty eases down")
+    parser.add_argument("--seeds", type=int, default=5)
+    parser.add_argument("--llm-judge", action="store_true")
+    parser.add_argument("--json", action="store_true", help="print full JSON instead of a table")
+    args = parser.parse_args()
+
+    # parse_difficulty may return a named preset; map to its float anchor.
+    start = args.start
+    if isinstance(start, str):
+        start = {"easy": 0.0, "medium": 0.5, "hard": 1.0}[start]
+
+    result = run_curriculum(
+        args.jsonl_path,
+        rounds=args.rounds,
+        start=start,
+        step=args.step,
+        promote_at=args.promote_at,
+        demote_at=args.demote_at,
+        n_seeds=args.seeds,
+        use_llm=args.llm_judge,
+    )
+
+    if args.out:
+        args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    if args.json:
+        print(json.dumps(result, indent=2, sort_keys=True))
+    else:
+        for h in result["trajectory"]:
+            print(_fmt_round(h))
+        print(
+            f"\nfinal difficulty={result['final_difficulty']:.2f}  "
+            f"max reached={result['max_difficulty_reached']:.2f}  "
+            f"rounds promoted={result['rounds_promoted']}/{result['rounds']}"
+        )
+
+
+if __name__ == "__main__":
+    main()
