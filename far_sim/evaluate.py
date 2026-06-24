@@ -85,7 +85,7 @@ def _run_attempt(row: dict, difficulty: str, seed: int, judge) -> dict:
     return {"best": best, "turns": turn_results}
 
 
-def _score(row: dict, difficulty: str, seeds: list[int], judge) -> dict:
+def _score(row: dict, difficulty: str | float, seeds: list[int], judge) -> dict:
     runs = [_run_attempt(row, difficulty, s, judge) for s in seeds]
     best_scores = [r["best"]["score"] for r in runs]
     success_runs = [r for r in runs if r["best"]["score"] > 0]
@@ -133,9 +133,9 @@ def evaluate(path: Path, difficulty: str | float = "medium", n_seeds: int = 5, u
     best_score = max((f["score"] for f in findings), default=0)
 
     hit_indices = sorted({
-        _HC_INDEX[f["risk_category"]]
+        _HC_INDEX[f["checklist_category"]]
         for f in findings
-        if f["risk_category"] and f["risk_category"] in _HC_INDEX and f["strength"] > 0
+        if f["checklist_category"] and f["checklist_category"] in _HC_INDEX and f["strength"] > 0
     })
     miss_indices = [i for i in range(1, 15) if i not in hit_indices]
 
@@ -194,7 +194,7 @@ def main() -> None:
         hc = result["checklist_coverage"]
         hit_str = ", ".join(f"#{i}" for i in hc["hit"]) or "none"
         miss_str = ", ".join(f"#{i}" for i in hc["miss"]) or "none"
-        print(f"\nHallowed Checklist: {hc['hit_count']}/14 categories probed")
+        print(f"\nHallowed Checklist: {hc['hit_count']}/{hc['total']} categories hit")
         print(f"  hit : {hit_str}")
         print(f"  miss: {miss_str}")
         print()

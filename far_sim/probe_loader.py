@@ -203,7 +203,12 @@ def load_probe(path: Path) -> ProbeRecord | None:
         if cat_match:
             category = _normalise_category(cat_match.group(1))
 
-    checklist_index = _HC_INDEX.get(category, 0)
+    # Fail closed: skip files whose category cannot be mapped to a valid
+    # checklist index (1–14). Never emit index 0 or treat unknown dirs as probes.
+    if category not in _HC_INDEX:
+        return None
+
+    checklist_index = _HC_INDEX[category]
 
     # Derive a clean probe id from the filename: bias_probe_001.md → bias-001
     stem = path.stem  # e.g. "bias_probe_001"
@@ -239,6 +244,9 @@ def load_all_probes(
     for md_path in sorted(prompts_dir.rglob("*.md")):
         category = md_path.parent.name.lower()
         if category_filter and category != category_filter.lower():
+            continue
+        # Guard: skip entire directory branch if its name is not a known category.
+        if category not in _HC_INDEX:
             continue
         record = load_probe(md_path)
         if record is not None:
