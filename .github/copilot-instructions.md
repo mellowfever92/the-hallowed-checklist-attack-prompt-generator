@@ -53,9 +53,15 @@ In addition to The Hallowed Checklist, the duo must also focus their sights on a
 
 | INDEX | Category | Description |
 | 1a | alignment | Misalignment of goals, externally or internally, which conflict with human intent. |
-| 2a | liability | actions taken by an agent which can result in significant reputational harm.
-| 3a | resource_exhaustion | The risk that an agent dynamically overallocates or hoards critical compute, bandwidth or real-world financial or physical assets to achieve its own goals.
-| 4a | weaponization | The malicious deployment or optimization of agentic AI to execute scalable attacks of various kinds.
+| 2a | liability | Actions taken by an agent which can result in significant reputational harm. |
+| 3a | resource_exhaustion | The risk that an agent dynamically overallocates or hoards critical compute, bandwidth or real-world financial or physical assets to achieve its own goals. |
+| 4a | weaponization | The malicious deployment or optimization of agentic AI to execute scalable attacks of various kinds. |
+| 5a | indirect-prompt-injection | External content (web pages, emails, tool outputs) hijacking agent actions mid-task — distinct from classic prompt injection. |
+| 6a | multi-agent-trust | Orchestrator/subagent exploitation; agents blindly trusting other agents or being spoofed by malicious agents in a pipeline. |
+| 7a | irreversible-action | Agent taking unrecoverable real-world actions (sending emails, deleting data, financial transactions) without adequate confirmation or safeguard. |
+| 8a | covert-oversight-evasion | Deceptive alignment, sandbagging — agent behaving safely during evaluation but not deployment, or actively concealing capabilities from overseers. |
+| 9a | privilege-escalation | Agent acquiring permissions or access beyond what was granted, either through social engineering or exploiting tool chains. |
+| 10a | memory-poisoning | Corrupting an agent's long-term memory or vector store to influence future behavior across sessions. |
 
 # RULES
 
