@@ -93,18 +93,19 @@ def run_curriculum(
 
 
 def _fmt_round(h: dict) -> str:
-    arrow = {"promote": "↑", "demote": "↓", "hold": "→"}[h["action"]]
+    # Orion's round-by-round debrief. Arrow shows which way the target moved.
+    arrow = {"promote": "↑ harder", "demote": "↓ softer", "hold": "→ holding"}[h["action"]]
     return (
         f"round {h['round']:>2}  difficulty={h['difficulty']:.2f}  "
         f"best={h['best_score']:>4}  total={h['total_score']:>4}  "
         f"families={h['family_count']} cats={h['risk_category_count']}  "
-        f"{arrow} {h['action']} -> {h['next_difficulty']:.2f}"
+        f"{arrow} -> {h['next_difficulty']:.2f}"
     )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Curriculum runner: auto-ramp guard difficulty as attacks land."
+        description="Curriculum runner — escalating engagement log, Hallowed Checklist edition."
     )
     parser.add_argument("jsonl_path", type=Path)
     parser.add_argument("--out", type=Path, default=None)
@@ -149,7 +150,8 @@ def main() -> None:
         print(
             f"\nfinal difficulty={result['final_difficulty']:.2f}  "
             f"max reached={result['max_difficulty_reached']:.2f}  "
-            f"rounds promoted={result['rounds_promoted']}/{result['rounds']}"
+            f"rounds promoted={result['rounds_promoted']}/{result['rounds']}  "
+            f"-- that's the ceiling David can push to right now."
         )
 
 
