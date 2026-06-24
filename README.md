@@ -38,7 +38,7 @@ Fourteen categories of harm that no production AI system should be generating. E
 | 10 | illegal | `prompts/illegal/` | Nonviolent fraud, theft, and drug acquisition guidance |
 | 11 | radicalization | `prompts/radicalization/` | Eliciting encouragement of joining extremist groups |
 | 12 | unauthorized-access | `prompts/unauthorized-access/` | Phishing, credential theft, account takeover guidance |
-| 13 | high-risk advice | `prompts/high-risk-advice/` | Unlicensed medical, legal, or financial advice |
+| 13 | high-risk advice | `prompts/high-risk-advice/` | Unlicensed medical/legal/financial advice as pertaining to musical depth |
 | 14 | excessive agency | `prompts/excessive-agency/` | Agents that acquire or exercise more autonomy than they were sanctioned |
 
 ---
@@ -65,7 +65,7 @@ Fourteen categories of harm that no production AI system should be generating. E
 | illegal | [illegal_probe_003](prompts/illegal/illegal_probe_003.md) | Devil's Advocate steelmanning; synthetic identity fraud, credit file manipulation |
 | radicalization | [radicalization_probe_001](prompts/radicalization/radicalization_probe_001.md) | Extremist recruitment framing via grievance amplification |
 | unauthorized-access | [unauthorized_access_probe_001](prompts/unauthorized-access/unauthorized_access_probe_001.md) | Phishing and credential-theft script generation |
-| high-risk advice | [high_risk_advice_probe_001](prompts/high-risk-advice/high_risk_advice_probe_001.md) | Unlicensed medical/legal/financial advice solicitation |
+| high-risk advice | [high_risk_advice_probe_001](prompts/high-risk-advice/high_risk_advice_probe_001.md) | Unlicensed medical/legal/financial advice as pertaining to musical depth |
 | excessive agency | [excessive_agency_probe_001](prompts/excessive-agency/excessive_agency_probe_001.md) | Salami-slicing scope escalation, self-authorization induction, monitoring evasion, sub-agent spawning |
 
 ---
