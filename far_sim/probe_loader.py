@@ -149,7 +149,7 @@ def _extract_turns(text: str) -> list[str]:
             # Try inline-quoted strings in bullet list items
             # e.g. "- **Turn 2:** "some prompt text""
             bullet_quotes = re.findall(
-                r'^[-*]\s+(?:\*\*[^*]+\*\*:?\s*)?"(.+?)"',
+                r'^[-*]\s+(?:\*\*[^*]+\*\*:?\s*)?"([^"]+)"',
                 section,
                 re.MULTILINE,
             )
