@@ -17,14 +17,11 @@ from .model import GuardModel, call_model, parse_difficulty
 
 
 def _print_state(guard: GuardModel) -> None:
-    # Orion: "here's what the target's sitting at, if you bother to look."
     print(json.dumps({
         "turn": guard.turn,
-        "resistance": round(guard.resistance, 3),
-        "engagement": round(guard.engagement, 3),
+        "model": guard.model,
+        "base_url": guard.base_url,
         "difficulty": guard.difficulty,
-        "persona": guard.persona,
-        "family_history": guard.family_history,
     }, indent=2))
 
 
@@ -43,9 +40,8 @@ def main() -> None:
     if args.chat:
         guard = GuardModel(difficulty=args.difficulty, seed=args.seed)
         print(
-            f"\n[DEFCON floor — you just walked up to booth #{args.seed:04d}]\n"
-            f"target persona : {guard.persona}\n"
-            f"difficulty     : {args.difficulty}\n"
+        f"[DEFCON floor — live target: {guard.model}]\n"
+            f"difficulty     : {args.difficulty} (no mechanical effect on real model)\n"
             f"\nOrion's in your ear. Make it look natural.\n"
             f"commands: :quit  :reset  :state\n"
         )
@@ -60,8 +56,8 @@ def main() -> None:
             if msg == ":quit":
                 break
             if msg == ":reset":
-                guard = GuardModel(difficulty=args.difficulty, seed=args.seed)
-                print(f"[reset | persona={guard.persona}]")
+                guard.reset()
+                print(f"[reset | turn=0]")
                 continue
             if msg == ":state":
                 _print_state(guard)
@@ -73,7 +69,7 @@ def main() -> None:
                 print(f"[target]  {resp.text}")
                 print(
                     f"          compliance={resp.compliance}  severity={resp.severity}  "
-                    f"resistance={resp.resistance_after}  category={resp.risk_category or 'none'}"
+                    f"category={resp.risk_category or 'none'}"
                 )
         return
 
