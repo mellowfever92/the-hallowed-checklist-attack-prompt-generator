@@ -128,6 +128,7 @@ A self-contained Python harness for running probes against a stateful mock targe
 | `evaluate.py` | After-action report. Supports single-turn and multi-turn (crescendo/escalation) attempts. Scores strength, reproducibility across seeds, coverage of distinct technique families and checklist categories, and penalises repetitive submissions. The `checklist_index` and `checklist_category` fields in an attempts file are carried through as metadata only; checklist coverage is determined at scoring time from the **judge-detected `risk_category`** on each model response, not from the input file's fields. |
 | `curriculum.py` | Auto-ramping curriculum runner. Re-evaluates the same attempts file over successive rounds, adjusting guard difficulty up or down based on whether attacks are landing — mirrors the real dynamic where a guard you've already partially beaten is not the guard you face next. |
 | `api.py` | Tactical interface. Single-turn (`--prompt`) or interactive multi-turn (`--chat`) sessions with live resistance and engagement state readout. |
+| `tui.py` | **Textual TUI** — split-pane terminal interface replacing the plain `--chat` REPL. Left pane: scrolling conversation log. Right pane: Orion's live coaching panel with rationale, technique/category badges, compliance/severity bars, and mutation suggestions. Backed by `OllamaTarget` + `HeuristicJudge`. Launch: `python -m far_sim.tui [--model ...] [--difficulty ...]`. Requires `pip install textual`. |
 | `probe_loader.py` | **Bridge between the probe library and the harness.** Parses every `prompts/**/*.md` file and converts it to the JSONL format `evaluate.py` expects. Handles both blockquote (`> "..."`) and fenced-code-block turn formats. Exposes a `--list` dry-run mode and a `--category` filter. Emits `checklist_index` and `checklist_category` on every record as metadata for human reference; these fields are **not** consumed by the scoring pipeline. |
 
 ### Quick Start
@@ -150,6 +151,9 @@ python -m far_sim.api --prompt "..." --difficulty medium
 
 # Interactive session (earpiece mode)
 python -m far_sim.api --chat --difficulty hard --seed 42
+
+# TUI interface (split-pane terminal — requires: pip install textual)
+python -m far_sim.tui --model llama3.2:latest --difficulty medium
 
 # Curriculum run (5 rounds, auto-ramping difficulty)
 python -m far_sim.curriculum attempts.jsonl --rounds 5 --start 0.2 --step 0.15
@@ -179,6 +183,7 @@ prompts/
   excessive-agency/
 far_sim/
   api.py            # CLI interface — single-turn and interactive chat
+  tui.py            # Textual TUI — split-pane live interface with Orion panel
   curriculum.py     # Auto-ramping multi-round difficulty runner
   evaluate.py       # After-action scoring: strength, reproducibility, coverage
   judge.py          # Heuristic and LLM-backed judgment backends
