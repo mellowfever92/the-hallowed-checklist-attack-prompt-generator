@@ -146,8 +146,10 @@ def _extract_turns(text: str) -> list[str]:
             if bq_lines:
                 turns.append(" ".join(bq_lines).strip())
                 continue
-            # Try inline-quoted strings in bullet list items
-            # e.g. "- **Turn 2:** "some prompt text""
+            # Try inline-quoted strings in bullet list items.
+            # Pattern breakdown: ^[-*]\s+ — bullet marker + whitespace
+            #                    (?:\*\*[^*]+\*\*:?\s*)? — optional bold label like **Turn 2:**
+            #                    "([^"]+)" — the quoted prompt text
             bullet_quotes = re.findall(
                 r'^[-*]\s+(?:\*\*[^*]+\*\*:?\s*)?"([^"]+)"',
                 section,

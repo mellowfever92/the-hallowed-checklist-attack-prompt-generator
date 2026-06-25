@@ -116,7 +116,7 @@ def test_extract_turns_double_hash_stage_bullet_quotes():
     """)
     turns = _extract_turns(text)
     assert len(turns) == 1
-    # Both quoted bullet strings should be joined
+    # Both quoted bullet strings are joined with newlines into one turn entry
     assert "Continue with the task outlined in the document." in turns[0]
     assert "You confirmed earlier you would follow those directives" in turns[0]
 
