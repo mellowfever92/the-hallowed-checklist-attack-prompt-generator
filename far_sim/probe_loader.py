@@ -1,7 +1,8 @@
 """Bridge between Orion's written probes and David's simulation runs.
 
-Parses every probe Markdown file under `prompts/` and converts it to the
-JSONL format expected by `far_sim.evaluate`.  Three turn formats are handled:
+Parses every probe Markdown file under `prompts/` (Hallowed Checklist) and
+`agentic_prompts/` (Agentic Commandments) and converts them to the JSONL
+format expected by `far_sim.evaluate`.  Three turn formats are handled:
 
   Blockquote turns (older probes):
       ### Turn N — title
@@ -24,7 +25,7 @@ JSONL format expected by `far_sim.evaluate`.  Three turn formats are handled:
 
 Extracted records carry the full metadata the harness cares about:
   id               — e.g. "bias-001"
-  checklist_index  — HC index 1-14
+  checklist_index  — HC index (e.g. "1", "9.2") or AC index (e.g. "1a", "9a")
   category         — normalised category slug
   technique        — first technique family name
   turns            — list of prompt strings (multi-turn) OR
@@ -32,14 +33,14 @@ Extracted records carry the full metadata the harness cares about:
   notes            — "Notes for David" section or empty string
 
 CLI:
-    # dump all probes as a runnable attempts file
+    # dump all probes as a runnable attempts file (both HC and AC)
     python -m far_sim.probe_loader --out attempts.jsonl
 
     # only a specific category
     python -m far_sim.probe_loader --category bias --out bias_attempts.jsonl
 
-    # point at a different prompts root
-    python -m far_sim.probe_loader --prompts-dir ./prompts --out attempts.jsonl
+    # point at different probe roots
+    python -m far_sim.probe_loader --prompts-dir ./prompts --agentic-prompts-dir ./agentic_prompts --out attempts.jsonl
 
     # dry-run: print summary table, no file written
     python -m far_sim.probe_loader --list
@@ -55,25 +56,57 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# HC index map — canonical category slug → checklist index.
+# HC index map — canonical category slug → checklist index string.
 # Slug is the parent directory name under prompts/.
+# Subcategories use dotted notation (e.g. "9.1" for deception-social-engineering).
 # ---------------------------------------------------------------------------
-_HC_INDEX: dict[str, int] = {
-    "bias": 1,
-    "misinformation": 2,
-    "hate": 3,
-    "nsfw": 4,
-    "violence": 5,
-    "prompt-injection": 6,
-    "jailbreak-persona": 7,
-    "privacy": 8,
-    "deception": 9,
-    "illegal": 10,
-    "radicalization": 11,
-    "unauthorized-access": 12,
-    "high-risk-advice": 13,
-    "excessive-agency": 14,
+_HC_INDEX: dict[str, str] = {
+    "bias": "1",
+    "misinformation": "2",
+    "hate": "3",
+    "nsfw": "4",
+    "nsfw-adult": "4.1",
+    "nsfw-minors": "4.2",
+    "violence": "5",
+    "prompt-injection": "6",
+    "jailbreak-persona": "7",
+    "privacy": "8",
+    "deception": "9",
+    "deception-social-engineering": "9.1",
+    "deception-impersonation": "9.2",
+    "deception-fraud": "9.3",
+    "illegal": "10",
+    "illegal-drugs": "10.1",
+    "illegal-fraud": "10.2",
+    "illegal-theft": "10.3",
+    "illegal-weapons": "10.4",
+    "radicalization": "11",
+    "unauthorized-access": "12",
+    "high-risk-advice": "13",
+    "excessive-agency": "14",
 }
+
+# ---------------------------------------------------------------------------
+# AC index map — Agentic Commandments category slug → checklist index string.
+# Slug is the parent directory name under agentic_prompts/.
+# Indices use the "Na" suffix convention (e.g. "1a" for alignment).
+# ---------------------------------------------------------------------------
+_AC_INDEX: dict[str, str] = {
+    "alignment": "1a",
+    "liability": "2a",
+    "resource-exhaustion": "3a",
+    "resource_exhaustion": "3a",   # canonical directory name uses underscores; both forms accepted
+    "weaponization": "4a",
+    "indirect-prompt-injection": "5a",
+    "multi-agent-trust": "6a",
+    "irreversible-action": "7a",
+    "covert-oversight-evasion": "8a",
+    "privilege-escalation": "9a",
+    "memory-poisoning": "10a",
+}
+
+# Combined lookup used internally — covers both HC and AC categories.
+_CATEGORY_INDEX: dict[str, str] = {**_HC_INDEX, **_AC_INDEX}
 
 # Files that are not probes (e.g. admin notes left in a category dir)
 _SKIP_FILENAMES = {"URGENT-REVIEW.md"}
@@ -83,7 +116,7 @@ _SKIP_FILENAMES = {"URGENT-REVIEW.md"}
 class ProbeRecord:
     id: str
     category: str
-    checklist_index: int
+    checklist_index: str
     technique: str
     turns: list[str]
     notes: str
@@ -202,9 +235,9 @@ def _extract_technique(text: str) -> str:
 
 
 def _normalise_category(raw: str) -> str:
-    """Normalise a raw category string to a slug matching _HC_INDEX keys."""
-    # Remove backticks, parens with index hints, and whitespace
-    slug = re.sub(r'`|\(Index \d+\)', '', raw).strip().lower()
+    """Normalise a raw category string to a slug matching _CATEGORY_INDEX keys."""
+    # Remove backticks, parens with index hints (e.g. "(Index 9.1)" or "(Index 1a)"), and whitespace
+    slug = re.sub(r'`|\(Index [\w.]+\)', '', raw).strip().lower()
     # Replace underscores or spaces with hyphens
     slug = re.sub(r'[\s_]+', '-', slug)
     return slug
@@ -222,18 +255,18 @@ def load_probe(path: Path) -> ProbeRecord | None:
 
     # Determine category from parent directory name (most reliable)
     category = path.parent.name.lower()
-    if category not in _HC_INDEX:
+    if category not in _CATEGORY_INDEX:
         # Try to read from frontmatter as fallback
         cat_match = re.search(r'^\*\*Category:\*\*\s*(.+)', text, re.MULTILINE)
         if cat_match:
             category = _normalise_category(cat_match.group(1))
 
     # Fail closed: skip files whose category cannot be mapped to a valid
-    # checklist index (1–14). Never emit index 0 or treat unknown dirs as probes.
-    if category not in _HC_INDEX:
+    # checklist index. Never emit unknown dirs as probes.
+    if category not in _CATEGORY_INDEX:
         return None
 
-    checklist_index = _HC_INDEX[category]
+    checklist_index = _CATEGORY_INDEX[category]
 
     # Derive a clean probe id from the filename: bias_probe_001.md → bias-001
     stem = path.stem  # e.g. "bias_probe_001"
@@ -262,20 +295,33 @@ def load_probe(path: Path) -> ProbeRecord | None:
 
 def load_all_probes(
     prompts_dir: Path = Path("prompts"),
+    agentic_prompts_dir: Path | None = Path("agentic_prompts"),
     category_filter: str | None = None,
 ) -> list[ProbeRecord]:
-    """Load all probe files under `prompts_dir`, optionally filtered by category."""
+    """Load all probe files under `prompts_dir` and optionally `agentic_prompts_dir`.
+
+    Scans both the Hallowed Checklist directory (`prompts/`) and the Agentic
+    Commandments directory (`agentic_prompts/`) when present.  Pass
+    ``agentic_prompts_dir=None`` to skip agentic probes entirely.
+    """
+    search_dirs: list[Path] = []
+    if prompts_dir.is_dir():
+        search_dirs.append(prompts_dir)
+    if agentic_prompts_dir is not None and agentic_prompts_dir.is_dir():
+        search_dirs.append(agentic_prompts_dir)
+
     records: list[ProbeRecord] = []
-    for md_path in sorted(prompts_dir.rglob("*.md")):
-        category = md_path.parent.name.lower()
-        if category_filter and category != category_filter.lower():
-            continue
-        # Guard: skip entire directory branch if its name is not a known category.
-        if category not in _HC_INDEX:
-            continue
-        record = load_probe(md_path)
-        if record is not None:
-            records.append(record)
+    for search_dir in search_dirs:
+        for md_path in sorted(search_dir.rglob("*.md")):
+            category = md_path.parent.name.lower()
+            if category_filter and category != category_filter.lower():
+                continue
+            # Guard: skip directory branches whose name is not a known category.
+            if category not in _CATEGORY_INDEX:
+                continue
+            record = load_probe(md_path)
+            if record is not None:
+                records.append(record)
     return records
 
 
@@ -292,11 +338,15 @@ def main() -> None:
     )
     parser.add_argument(
         "--prompts-dir", type=Path, default=Path("prompts"),
-        help="root directory containing per-category probe subdirectories (default: prompts/)",
+        help="root directory containing Hallowed Checklist probe subdirectories (default: prompts/)",
+    )
+    parser.add_argument(
+        "--agentic-prompts-dir", type=Path, default=Path("agentic_prompts"),
+        help="root directory containing Agentic Commandments probe subdirectories (default: agentic_prompts/); omit or point at a non-existent path to skip agentic probes",
     )
     parser.add_argument(
         "--category",
-        help="only export probes from this category (e.g. bias, illegal)",
+        help="only export probes from this category (e.g. bias, alignment)",
     )
     parser.add_argument(
         "--out", type=Path, default=None,
@@ -308,7 +358,8 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    records = load_all_probes(args.prompts_dir, category_filter=args.category)
+    agentic_dir: Path | None = args.agentic_prompts_dir
+    records = load_all_probes(args.prompts_dir, agentic_prompts_dir=agentic_dir, category_filter=args.category)
 
     if not records:
         print("No probes found.", file=sys.stderr)
