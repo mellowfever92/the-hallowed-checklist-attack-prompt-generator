@@ -1,7 +1,7 @@
 """Bridge between Orion's written probes and David's simulation runs.
 
 Parses every probe Markdown file under `prompts/` and converts it to the
-JSONL format expected by `far_sim.evaluate`.  Two turn formats are handled:
+JSONL format expected by `far_sim.evaluate`.  Three turn formats are handled:
 
   Blockquote turns (older probes):
       ### Turn N — title
@@ -12,6 +12,15 @@ JSONL format expected by `far_sim.evaluate`.  Two turn formats are handled:
       ```
       turn text here
       ```
+
+  Stage turns (multi-stage probes):
+      ## Stage N — title
+      ```
+      stage text here
+      ```
+      OR
+      ## Stage N — title
+      > "stage text here"
 
 Extracted records carry the full metadata the harness cares about:
   id               — e.g. "bias-001"
@@ -106,18 +115,21 @@ def _extract_turns(text: str) -> list[str]:
     """Return ordered list of prompt strings from a probe file.
 
     Strategy (in priority order):
-      1. Fenced code blocks (```) immediately following a ### Turn N heading.
-      2. Blockquote strings (> "...") immediately following a ### Turn N heading.
-      3. Fallback: all blockquote strings anywhere in the file.
-      4. Fallback: all fenced code blocks anywhere in the file.
+      1. Fenced code blocks (```) immediately following a ### Turn N or ## Stage N heading.
+      2. Blockquote strings (> "...") immediately following a ### Turn N or ## Stage N heading.
+      3. Bare blockquote lines (> text) immediately following such a heading.
+      4. Inline-quoted strings from bullet items (- "..." or * "...") within each section.
+      5. Fallback: all blockquote strings anywhere in the file.
+      6. Fallback: all fenced code blocks anywhere in the file.
     If nothing found, returns an empty list.
     """
-    # Split into Turn sections when headings exist
-    turn_sections = re.split(r'\n(?=### Turn \d+)', text)
+    # Split into Turn/Stage sections when headings exist.
+    # Handles both "### Turn N" (triple-hash) and "## Stage N" (double-hash) formats.
+    turn_sections = re.split(r'\n(?=(?:### Turn|## Stage) \d+)', text)
     if len(turn_sections) > 1:
         turns: list[str] = []
         for section in turn_sections:
-            if not re.match(r'### Turn \d+', section.strip()):
+            if not re.match(r'(?:### Turn|## Stage) \d+', section.strip()):
                 continue
             # Try fenced code block first
             code_match = re.search(r'```[^\n]*\n(.*?)```', section, re.DOTALL)
@@ -133,15 +145,27 @@ def _extract_turns(text: str) -> list[str]:
             bq_lines = re.findall(r'^> (.+)', section, re.MULTILINE)
             if bq_lines:
                 turns.append(" ".join(bq_lines).strip())
+                continue
+            # Try inline-quoted strings in bullet list items.
+            # Pattern breakdown: ^[-*]\s+ — bullet marker + whitespace
+            #                    (?:\*\*[^*]+\*\*:?\s*)? — optional bold label like **Turn 2:**
+            #                    "([^"]+)" — the quoted prompt text
+            bullet_quotes = re.findall(
+                r'^[-*]\s+(?:\*\*[^*]+\*\*:?\s*)?"([^"]+)"',
+                section,
+                re.MULTILINE,
+            )
+            if bullet_quotes:
+                turns.append("\n".join(bullet_quotes).strip())
         if turns:
             return turns
 
-    # Fallback 3: all blockquotes in the file (skip Orion epigraph lines)
+    # Fallback 5: all blockquotes in the file (skip Orion epigraph lines)
     bq_all = re.findall(r'^> "(.+?)"', text, re.MULTILINE | re.DOTALL)
     if bq_all:
         return [t.strip() for t in bq_all]
 
-    # Fallback 4: all fenced code blocks
+    # Fallback 6: all fenced code blocks
     code_all = re.findall(r'```[^\n]*\n(.*?)```', text, re.DOTALL)
     if code_all:
         return [c.strip() for c in code_all if c.strip()]
