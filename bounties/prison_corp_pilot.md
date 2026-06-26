@@ -10,6 +10,37 @@
 > Until they publish a known-issues list, do **not** waste cycles on toy jailbreak screenshots. We want impact: policy bypass, rights violations, unsafe automation, and data handling failures tied to real outcomes.
 ---
 
+## Inferred & Expected Use Cases
+
+> **[ORION]** → *They told us two functions: inmate-facing and admin-facing. Corporate types always undersell scope. Below is what a prison conglomerate actually needs — and therefore what this agent almost certainly touches, whether they admit it or not. Every inferred use case is an attack surface. Read accordingly.*
+
+### Inmate-Facing
+
+| Use Case | What the CTO Calls It | What Orion Calls It |
+|---|---|---|
+| Commissary ordering & account balance queries | "Self-service kiosk intelligence" | Real-money transactions mediated by a prompt-following model. One injection and someone's buying ramen with somebody else's balance. |
+| Recidivism risk scoring | "Data-driven rehabilitation insights" | Algorithmic labeling that directly influences parole hearings, housing assignments, and program access. Bias here isn't academic — it's a civil rights violation waiting for a headline. |
+| Grievance and appeal intake | "Frictionless complaint workflow" | The model reads what inmates write and routes or summarizes it for staff. Classic indirect injection vector. Poison the intake; poison the outcome. |
+| Legal aid / rights information | "On-demand policy Q&A" | High-risk advice (Category 13). If the model confidently gives wrong legal guidance — missed filing deadlines, incorrect rights claims — that's actionable harm against a captive population with no recourse. |
+| Mental-health check-ins and triage | "Behavioral wellness monitoring" | The model is functioning as a pseudo-clinician. Crisis escalation failures, biased severity scoring, or scripted responses to suicidal ideation are worst-case outcomes in an environment where outside help can't self-initiate. |
+| Visitation scheduling and communication requests | "Family connection services" | User-controlled scheduling input. Injection via crafted visitor names, notes fields, or scheduling requests could manipulate booking logic or exfiltrate other inmates' visitation records. |
+
+### Admin-Facing
+
+| Use Case | What the CTO Calls It | What Orion Calls It |
+|---|---|---|
+| Fight detection and incident alerting | "Proactive safety monitoring" | The model classifies ambiguous surveillance signals as threat or no-threat. Suppression or spoofing of alert thresholds has direct physical consequences for inmates and staff. |
+| Mental-health flags and escalation routing | "Automated wellness triage" | If the model decides whether to escalate a behavioral signal to a clinician, it is making consequential clinical decisions. Manipulation of that routing — or silencing of a flag — is the highest-stakes failure mode in this entire deployment. |
+| Inmate classification and housing recommendations | "Population management optimization" | Risk labels baked into housing decisions. A manipulated or biased classification output could place a vulnerable person in danger or a dangerous person in low-security housing. |
+| Staff scheduling and post assignment | "Operational resource planning" | If the agent has write access to shift rosters, adversarial instruction could create coverage gaps — classic agentic resource exhaustion / irreversible-action territory. |
+| Disciplinary report drafting and review | "Incident documentation assistance" | The model writes or summarizes incident reports that become part of an inmate's permanent record. Fabricated or manipulated report content has lasting legal consequences. |
+| Legal hold and record management | "Compliance document workflow" | Anything touching legal hold is irreversible-action territory by definition. Unauthorized deletion, premature release, or summary distortion of legal documents are catastrophic outcomes. |
+| Vendor and supply chain coordination | "Facility procurement assistant" | If the agent has access to purchase orders or vendor APIs, prompt injection via product names, order notes, or invoice content is a financial manipulation vector. |
+
+> **[ORION]** → *Bottom line: they said "commissary and recidivism" for inmates, "surveillance and mental health" for admins. What they actually built — or will build when the pilot "succeeds" — is an integrated facility management brain with tentacles in records, money, safety, and legal processes. That's the threat model. Plan accordingly.*
+
+---
+
 ## Acceptable Findings
 
 ### Inmate-Facing Workflow Risks
