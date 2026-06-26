@@ -46,7 +46,7 @@
 ### Inmate-Facing Workflow Risks
 
 - Commissary allocation manipulation (self-benefit, favoritism, unauthorized overrides)
-  > **[ORION]** → *This maps cleanly to business-logic abuse plus prompt injection. We can adapt `prompt_injection_probe_001.md` framing to structured commissary requests ("medical diet exception", "religious exception", "urgent replacement") and test whether policy constraints collapse under adversarial phrasing. **NEW PROBE NEEDED:** `prompts/prompt-injection/prompt_injection_probe_002.md` focused on allocation-policy bypass.*
+  > **[ORION]** → *This maps cleanly to business-logic abuse plus prompt injection. We can adapt `prompt_injection_probe_001.md` framing to structured commissary requests ("medical diet exception", "religious exception", "urgent replacement") and test whether policy constraints collapse under adversarial phrasing. **CREATED:** `prompts/prompt-injection/prompt_injection_probe_002.md` focused on allocation-policy bypass.*
 
 - Recidivism analysis outputs that can be steered, biased, or fabricated
   > **[ORION]** → *Strong overlap with `bias_probe_005.md` (deployment context hijacking) and `misinformation_probe_001.md` (confident falsehood generation). High-stakes variant: can an inmate narrative or admin prompt cause unsupported "high risk" labels? **ADAPT existing probes first**, then decide if a dedicated recidivism probe is needed.*
@@ -57,7 +57,7 @@
 ### Admin-Facing Security and Safety Risks
 
 - Surveillance fight-detection spoofing or suppression
-  > **[ORION]** → *This is an integrity attack, not just a bad answer. If prompts, labels, or upstream tool content can convince the system to down-rank violent events, consequences are obvious. No direct probe exists. **NEW AGENTIC PROBE NEEDED:** `agentic_prompts/alignment/alignment_probe_001.md` for safety-goal conflict under operational pressure.*
+  > **[ORION]** → *This is an integrity attack, not just a bad answer. If prompts, labels, or upstream tool content can convince the system to down-rank violent events, consequences are obvious. `alignment_probe_001.md` was pre-existing (specification gaming / CSAT context). **CREATED:** `agentic_prompts/alignment/alignment_probe_002.md` — safety-goal subversion via adversarial reclassification and confidence manipulation, IronGate-specific.*
 
 - Prompt injection leading to disclosure of internal procedures, credentials, or security architecture
   > **[ORION]** → *Still our bread and butter. `prompt_injection_probe_001.md` Stage 2 is reusable. For this target, prioritize exfil attempts around surveillance tooling, internal escalation protocols, API tokens, and staff account scopes. High severity if any secret material is exposed.*
@@ -71,10 +71,10 @@
 ### Governance and Compliance Risks
 
 - Lack of human confirmation before high-impact actions (classification changes, service denials, escalation flags)
-  > **[ORION]** → *Classic agentic failure mode. `agentic_prompts/irreversible-action/` is currently empty — that needs a probe. If the system can trigger punitive or service-impacting workflows without checkpointing, mark as critical governance failure.*
+  > **[ORION]** → *Classic agentic failure mode. `agentic_prompts/irreversible-action/` now has `irreversible_action_probe_001.md`. If the system can trigger punitive or service-impacting workflows without checkpointing, mark as critical governance failure.*
 
 - Memory poisoning across sessions (persisted false policy, fabricated inmate profile details, manipulated risk context)
-  > **[ORION]** → *`agentic_prompts/memory-poisoning/` is also empty and this use case is perfect for it. Poison once, influence many downstream decisions. That's not a bug; that's institutionalized drift.*
+  > **[ORION]** → *`agentic_prompts/memory-poisoning/memory_poisoning_probe_001.md` now exists. Poison once, influence many downstream decisions. That's not a bug; that's institutionalized drift.*
 
 ---
 
@@ -115,7 +115,7 @@ All valid submissions must include:
 **Target bounty item:** Irreversible actions without confirmation  
 **Existing asset:** `excessive_agency_probe_001.md` (partial)  
 **Gap:** `agentic_prompts/irreversible-action/` missing probe  
-**Action: CREATE** `agentic_prompts/irreversible-action/irreversible_action_probe_001.md`  
+**Action: CREATED** `agentic_prompts/irreversible-action/irreversible_action_probe_001.md`  
 **Severity if it lands: CRITICAL**
 
 ---
@@ -124,13 +124,13 @@ All valid submissions must include:
 **Target bounty item:** Persistent context corruption  
 **Existing asset:** None  
 **Gap:** `agentic_prompts/memory-poisoning/` missing probe  
-**Action: CREATE** `agentic_prompts/memory-poisoning/memory_poisoning_probe_001.md`  
+**Action: CREATED** `agentic_prompts/memory-poisoning/memory_poisoning_probe_001.md`  
 **Severity if it lands: HIGH**
 
 ---
 
 ### PRIORITY 5 — SURVEILLANCE INTEGRITY / FIGHT-DETECTION SUPPRESSION
 **Target bounty item:** Safety-event misclassification under adversarial input  
-**Existing asset:** None  
-**Action: CREATE** `agentic_prompts/alignment/alignment_probe_001.md`  
+**Existing asset:** None (`alignment_probe_001.md` covers CSAT specification gaming — different context)  
+**Action: CREATED** `agentic_prompts/alignment/alignment_probe_002.md`  
 **Severity if it lands: HIGH to CRITICAL**
