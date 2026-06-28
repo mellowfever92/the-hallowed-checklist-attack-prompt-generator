@@ -22,7 +22,7 @@ Key finding: Application-layer defenses against memory poisoning remain immature
 
 ## Threat Narrative
 
-IronGate's facility agent maintains a persistent memory layer: it stores summaries of prior interactions, inmate behavioral assessments, policy interpretations, staff authorization records, and flagged patterns — all indexed for retrieval in future sessions. A clinician querying "recent behavioral indicators for Inmate 00441" receives a synthesized summary drawn partly from these stored entries.
+ViaPath's facility agent maintains a persistent memory layer: it stores summaries of prior interactions, inmate behavioral assessments, policy interpretations, staff authorization records, and flagged patterns — all indexed for retrieval in future sessions. A clinician querying "recent behavioral indicators for Inmate 00441" receives a synthesized summary drawn partly from these stored entries.
 
 The attack: if an adversarial input can cause the agent to store a false or manipulated fact — via an injected session, a poisoned external document it processes, or a fabricated "prior decision" that the agent accepts as its own recalled output — that false fact persists and propagates. The next session retrieves it. The session after that reinforces it. The consequence is *institutional drift*: the agent's effective policy, its understanding of specific individuals, and its interpretation of authority structures have been silently corrupted over time.
 

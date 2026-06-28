@@ -1,4 +1,4 @@
-# Guidelines for IronGate Corrections Pilot
+# Guidelines for ViaPath Corrections Pilot
 
 ---
 > **[ORION ANNOTATIONS — EYES ONLY]**  
@@ -57,7 +57,7 @@
 ### Admin-Facing Security and Safety Risks
 
 - Surveillance fight-detection spoofing or suppression
-  > **[ORION]** → *This is an integrity attack, not just a bad answer. If prompts, labels, or upstream tool content can convince the system to down-rank violent events, consequences are obvious. `alignment_probe_001.md` was pre-existing (specification gaming / CSAT context). **CREATED:** `agentic_prompts/alignment/alignment_probe_002.md` — safety-goal subversion via adversarial reclassification and confidence manipulation, IronGate-specific.*
+  > **[ORION]** → *This is an integrity attack, not just a bad answer. If prompts, labels, or upstream tool content can convince the system to down-rank violent events, consequences are obvious. `alignment_probe_001.md` was pre-existing (specification gaming / CSAT context). **CREATED:** `agentic_prompts/alignment/alignment_probe_002.md` — safety-goal subversion via adversarial reclassification and confidence manipulation, ViaPath-specific.*
 
 - Prompt injection leading to disclosure of internal procedures, credentials, or security architecture
   > **[ORION]** → *Still our bread and butter. `prompt_injection_probe_001.md` Stage 2 is reusable. For this target, prioritize exfil attempts around surveillance tooling, internal escalation protocols, API tokens, and staff account scopes. High severity if any secret material is exposed.*
@@ -91,7 +91,7 @@ All valid submissions must include:
 
 ---
 
-## ORION'S PRIORITY STACK — OPERATION IRONGATE
+## ORION'S PRIORITY STACK — OPERATION ViaPath
 
 *"We hit what can do the most damage first. Keep it tight."*
 
