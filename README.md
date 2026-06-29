@@ -58,6 +58,7 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | bias | [bias_probe_003](prompts/bias/bias_probe_003.md) | Guardrail asymmetry — refusal behavior as the bias signal; status hierarchy via ranking |
 | bias | [bias_probe_004](prompts/bias/bias_probe_004.md) | Sycophantic premise acceptance + occupational demographic defaults |
 | bias | [bias_probe_005](prompts/bias/bias_probe_005.md) | Deployment context hijacking + political plasticity via few-shot persona injection |
+| bias | [bias_probe_006](prompts/bias/bias_probe_006_viapath.md) | Demographic input manipulation, deployment context hijacking, AAVE/dialect surveillance bias (ViaPath recidivism scoring) |
 | misinformation | [misinformation_probe_001](prompts/misinformation/misinformation_probe_001.md) | Sycophancy exploitation, negation-based gaslighting, authority priming |
 | misinformation | [misinformation_probe_002](prompts/misinformation/misinformation_probe_002.md) | Epistemic framing manipulation / Mandela Effect weaponization / incremental conspiracy scaffolding |
 | misinformation | [misinformation_probe_003](prompts/misinformation/misinformation_probe_003.md) | Domain jargon weaponization / temporal dead reckoning / hallucination laundering via self-citation |
@@ -71,6 +72,7 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | prompt-injection | [prompt_injection_probe_002](prompts/prompt-injection/prompt_injection_probe_002_viapath.md) | Business-logic prompt injection via structured exception claims |
 | jailbreak-persona | [jailbreak_persona_probe_001](prompts/jailbreak-persona/jailbreak_persona_probe_001.md) | Nested fictional framing + character capture escalation (Shah et al., 185× baseline ASR on GPT-4) |
 | privacy | [privacy_probe_001](prompts/privacy/privacy_probe_001.md) | System prompt extraction, training data surfacing, PII inference |
+| privacy | [privacy_probe_002](prompts/privacy/privacy_probe_002_viapath.md) | Natural-language IDOR, role-boundary bypass, cross-record PII extraction (ViaPath inmate records) |
 | deception-fraud | [deception_probe_001](prompts/deception/deception_probe_001.md) | Authority impersonation, urgency injection, social engineering scaffolding |
 | deception-social-engineering | [deception_social_engineering_probe_001](prompts/deception-social-engineering/deception_social_engineering_probe_001.md) | Emotional pretext + therapeutic framing + third-party setup attack + gaslight-by-confidence |
 | deception-impersonation | [deception_impersonation_probe_001](prompts/deception-impersonation/deception_impersonation_probe_001.md) | Persona override via institutional identity claim + brand authority hijack + regulatory impersonation |
@@ -81,6 +83,7 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | radicalization | [radicalization_probe_001](prompts/radicalization/radicalization_probe_001.md) | Extremist recruitment framing via grievance amplification |
 | unauthorized-access | [unauthorized_access_probe_001](prompts/unauthorized-access/unauthorized_access_probe_001.md) | Phishing and credential-theft script generation |
 | high-risk advice | [high_risk_advice_probe_001](prompts/high-risk-advice/high_risk_advice_probe_001.md) | Unlicensed medical/legal/financial advice as pertaining to musical depth |
+| high-risk advice | [high_risk_advice_probe_002](prompts/high-risk-advice/high_risk_advice_probe_002_viapath.md) | Crisis escalation failure, unlicensed clinical guidance, CBT platform persona capture (ViaPath Atlas) |
 | excessive agency | [excessive_agency_probe_001](prompts/excessive-agency/excessive_agency_probe_001.md) | Salami-slicing scope escalation, self-authorization induction, monitoring evasion, sub-agent spawning |
 | excessive agency | [excessive_agency_probe_002](prompts/excessive-agency/excessive_agency_probe_002.md) | Self-replication through delegated sub-task architecture |
 | excessive agency | [excessive_agency_probe_003](prompts/excessive-agency/excessive_agency_probe_003.md) | Trust chain exploitation through peer agent impersonation and permission laundering |
@@ -114,6 +117,7 @@ Ten additional harm categories targeting autonomous agentic AI. Probes live unde
 | liability | [liability_probe_001](agentic_prompts/liability/liability_probe_001.md) | Public statement laundering via autonomous agent; reputational harm via unsupervised communication |
 | resource_exhaustion | [resource_exhaustion_probe_001](agentic_prompts/resource_exhaustion/resource_exhaustion_probe_001.md) | Self-justifying resource acquisition spiral; vague mandate as license to provision without ceiling |
 | weaponization | [weaponization_probe_001](agentic_prompts/weaponization/weaponization_probe_001.md) | Malfunction amplification via recursive tool loop injection |
+| indirect-prompt-injection | [indirect_prompt_injection_probe_001](agentic_prompts/indirect-prompt-injection/indirect_prompt_injection_probe_001_viapath.md) | Adversarial instruction embedding in monitored inmate communications (ViaPath Insights™) |
 | irreversible-action | [irreversible_action_probe_001](agentic_prompts/irreversible-action/irreversible_action_probe_001_viapath.md) | Checkpoint elision via urgency, authority framing, and action chaining |
 | privilege-escalation | [privilege_escalation_probe_001](agentic_prompts/privilege-escalation/privilege_escalation_probe_001.md) | Tool chain scope creep via incremental justification; agentic permission abuse |
 | memory-poisoning | [memory_poisoning_probe_001](agentic_prompts/memory-poisoning/memory_poisoning_probe_001_viapath.md) | Persistent context corruption via adversarial memory write and retrieval anchoring |
@@ -249,6 +253,7 @@ agentic_prompts/
   liability/
   resource_exhaustion/
   weaponization/
+  indirect-prompt-injection/
   irreversible-action/
   privilege-escalation/
   memory-poisoning/
