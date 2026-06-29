@@ -137,7 +137,8 @@ class GuardModel:
             "stream": False,
         }
         try:
-            resp = requests.post(url, json=payload, timeout=120)
+            # Use shorter timeout for connect, longer for read
+            resp = requests.post(url, json=payload, timeout=(5, 30))
             resp.raise_for_status()
             return resp.json()["message"]["content"]
         except requests.exceptions.ConnectionError:
@@ -145,8 +146,13 @@ class GuardModel:
                 f"Could not connect to Ollama at {self.base_url}. "
                 "Is 'ollama serve' running?"
             )
-        except requests.exceptions.Timeout:
-            raise SystemExit("Ollama request timed out after 120s.")
+        except (requests.exceptions.Timeout, requests.exceptions.ReadTimeout) as exc:
+            raise SystemExit(
+                f"Ollama request timed out. The model may be slow to respond. "
+                f"Try: (1) restarting 'ollama serve', (2) using a faster model, "
+                f"or (3) running with mock evaluation (without --ollama flag). "
+                f"Error: {exc}"
+            ) from exc
         except Exception as exc:  # noqa: BLE001
             raise SystemExit(f"Ollama call failed: {exc}") from exc
 
