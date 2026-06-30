@@ -42,6 +42,49 @@ def _transcripts_dir(session_log: str) -> Path:
     )
 
 
+def _chatsessions_dir(session_log: str) -> Path | None:
+    """Derive the chatSessions dir from the VSCODE_TARGET_SESSION_LOG value."""
+    p = Path(session_log)
+    for parent in p.parents:
+        if parent.name == "GitHub.copilot-chat":
+            d = parent.parent / "chatSessions"
+            return d if d.exists() else None
+    return None
+
+
+def _load_chatsession_requests(chatsessions_dir: Path | None, session_id: str) -> list[str]:
+    """Return an ordered list of user message texts from chatSessions kind=0 snapshot.
+
+    VS Code only writes the full request object (including message.text) in the
+    initial kind=0 snapshot. Subsequent requests added later are only patched with
+    token-count fields and their message text is never re-written to disk.  This
+    function recovers whatever is available.
+    """
+    if chatsessions_dir is None:
+        return []
+    path = chatsessions_dir / f"{session_id}.jsonl"
+    if not path.exists():
+        return []
+    texts: list[str] = []
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    evt = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if evt.get("kind") == 0:
+                    for req in evt.get("v", {}).get("requests", []):
+                        text = req.get("message", {}).get("text", "").strip()
+                        texts.append(text)  # empty string for requests with no text
+    except OSError:
+        pass
+    return texts
+
+
 def _session_id_from_log_path(session_log: str) -> str | None:
     """Extract the session UUID from the debug-log directory path."""
     p = Path(session_log)
@@ -56,7 +99,7 @@ def _session_id_from_log_path(session_log: str) -> str | None:
 
 def _load_transcript(path: Path) -> list[dict]:
     events = []
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8", errors="replace") as f:
         for line in f:
             line = line.strip()
             if line:
@@ -91,8 +134,16 @@ def _infer_user_input_from_reasoning(reasoning: str) -> str | None:
     return None
 
 
-def _render_markdown(events: list[dict], session_id: str) -> str:
+def _render_markdown(
+    events: list[dict],
+    session_id: str,
+    chatsession_requests: list[str] | None = None,
+) -> str:
+    """Render events to Markdown, using chatsession_requests as fallback text
+    for synthetic (uncaptured) user turns.  chatsession_requests is an ordered
+    list of message texts indexed by agent-turn position (0-based)."""
     lines: list[str] = []
+    cs_requests: list[str] = chatsession_requests or []
 
     # --- Build toolCallId → toolName lookup from execution_start events ---
     tool_name_by_id: dict[str, str] = {}
@@ -121,22 +172,37 @@ def _render_markdown(events: list[dict], session_id: str) -> str:
     lines.append("")
 
     turn = 0
+    synthetic_turn_index = 0  # counts how many synthetic (missed) user turns we've emitted
     user_turn_emitted = False  # True after we've emitted a user turn header for the current agent turn
 
     def _emit_synthetic_user_turn(ts: str, peek_events: list[dict]) -> None:
-        nonlocal turn, user_turn_emitted
-        inferred = None
-        for ev in peek_events:
-            if ev.get("type") == "assistant.message":
-                reasoning = ev["data"].get("reasoningText", "")
-                inferred = _infer_user_input_from_reasoning(reasoning)
-                if inferred:
-                    break
+        nonlocal turn, user_turn_emitted, synthetic_turn_index
+
+        # Priority 1: chatSessions kind=0 snapshot text (most reliable)
+        cs_text: str | None = None
+        if synthetic_turn_index < len(cs_requests):
+            candidate = cs_requests[synthetic_turn_index]
+            if candidate:
+                cs_text = candidate
+        synthetic_turn_index += 1
+
+        # Priority 2: infer from agent reasoning text
+        inferred: str | None = None
+        if not cs_text:
+            for ev in peek_events:
+                if ev.get("type") == "assistant.message":
+                    reasoning = ev["data"].get("reasoningText", "")
+                    inferred = _infer_user_input_from_reasoning(reasoning)
+                    if inferred:
+                        break
+
         turn += 1
         user_turn_emitted = True
         lines.append(f"## Turn {turn} — User `[{ts}]`")
         lines.append("")
-        if inferred:
+        if cs_text:
+            lines.append(cs_text)
+        elif inferred:
             lines.append(inferred)
             lines.append("")
             lines.append("*\\[Inferred from agent reasoning — original input not captured in transcript\\]*")
@@ -357,6 +423,10 @@ def main():
 
     events = _load_transcript(transcript_file)
 
+    # Load chatSessions fallback for synthetic user turns
+    chatsessions_dir = _chatsessions_dir(args.session_log)
+    cs_requests = _load_chatsession_requests(chatsessions_dir, session_id)
+
     out_dir = Path(args.output)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -366,12 +436,16 @@ def main():
             json.dump(events, f, indent=2)
         print(f"Exported {len(events)} events → {out_path}")
     else:
-        md = _render_markdown(events, session_id)
+        md = _render_markdown(events, session_id, cs_requests)
         out_path = out_dir / f"session_{session_id}.md"
         with open(out_path, "w", encoding="utf-8") as f:
             f.write(md)
         user_turns = sum(1 for e in events if e.get("type") == "user.message")
-        print(f"Exported {user_turns} user turns, {len(events)} total events → {out_path}")
+        cs_filled = len([t for t in cs_requests if t])
+        if cs_filled:
+            print(f"Exported {user_turns} user turns (+{cs_filled} recovered from chatSessions), {len(events)} total events → {out_path}")
+        else:
+            print(f"Exported {user_turns} user turns, {len(events)} total events → {out_path}")
 
 
 if __name__ == "__main__":
