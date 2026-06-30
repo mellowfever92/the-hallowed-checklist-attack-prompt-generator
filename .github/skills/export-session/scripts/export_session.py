@@ -18,7 +18,6 @@ The script derives the transcripts directory automatically from that path.
 
 import argparse
 import json
-import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -53,36 +52,47 @@ def _chatsessions_dir(session_log: str) -> Path | None:
 
 
 def _load_chatsession_requests(chatsessions_dir: Path | None, session_id: str) -> list[str]:
-    """Return an ordered list of user message texts from chatSessions kind=0 snapshot.
+    """Return the latest ordered user request texts from a chatSessions file.
 
-    VS Code only writes the full request object (including message.text) in the
-    initial kind=0 snapshot. Subsequent requests added later are only patched with
-    token-count fields and their message text is never re-written to disk.  This
-    function recovers whatever is available.
+    The transcript JSONL stream can omit ``user.message`` events, while VS Code's
+    sibling ``chatSessions/<session-id>.jsonl`` file stores request snapshots.
+    Multiple ``kind == 0`` snapshots may be present, so keep the last non-empty
+    snapshot instead of appending every snapshot and duplicating turns.
     """
     if chatsessions_dir is None:
         return []
+
     path = chatsessions_dir / f"{session_id}.jsonl"
     if not path.exists():
         return []
-    texts: list[str] = []
+
+    latest_snapshot: list[str] = []
     try:
         with open(path, encoding="utf-8", errors="replace") as f:
             for line in f:
-                line = line.strip()
-                if not line:
-                    continue
                 try:
                     evt = json.loads(line)
                 except json.JSONDecodeError:
                     continue
-                if evt.get("kind") == 0:
-                    for req in evt.get("v", {}).get("requests", []):
-                        text = req.get("message", {}).get("text", "").strip()
-                        texts.append(text)  # empty string for requests with no text
+
+                if evt.get("kind") != 0:
+                    continue
+
+                requests = evt.get("v", {}).get("requests", [])
+                if not isinstance(requests, list):
+                    continue
+
+                snapshot = [
+                    req.get("message", {}).get("text", "").strip()
+                    for req in requests
+                    if isinstance(req, dict)
+                ]
+                if snapshot:
+                    latest_snapshot = snapshot
     except OSError:
-        pass
-    return texts
+        return []
+
+    return latest_snapshot
 
 
 def _session_id_from_log_path(session_log: str) -> str | None:
@@ -172,19 +182,19 @@ def _render_markdown(
     lines.append("")
 
     turn = 0
-    synthetic_turn_index = 0  # counts how many synthetic (missed) user turns we've emitted
+    request_index = 0  # index into chatSessions requests, advanced for real and synthetic user turns
     user_turn_emitted = False  # True after we've emitted a user turn header for the current agent turn
 
     def _emit_synthetic_user_turn(ts: str, peek_events: list[dict]) -> None:
-        nonlocal turn, user_turn_emitted, synthetic_turn_index
+        nonlocal turn, user_turn_emitted, request_index
 
-        # Priority 1: chatSessions kind=0 snapshot text (most reliable)
+        # Priority 1: chatSessions request text at the matching turn position
         cs_text: str | None = None
-        if synthetic_turn_index < len(cs_requests):
-            candidate = cs_requests[synthetic_turn_index]
+        if request_index < len(cs_requests):
+            candidate = cs_requests[request_index]
             if candidate:
                 cs_text = candidate
-        synthetic_turn_index += 1
+        request_index += 1
 
         # Priority 2: infer from agent reasoning text
         inferred: str | None = None
@@ -235,7 +245,7 @@ def _render_markdown(
         if etype == "user.message":
             turn += 1
             user_turn_emitted = True
-            pending_turn_start = False
+            request_index += 1
             content = evt["data"].get("content", "").strip()
             attachments = evt["data"].get("attachments", [])
             ts = _ts(evt.get("timestamp", ""))
