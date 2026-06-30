@@ -117,7 +117,7 @@ class GuardModel:
         self._rng = random.Random(self.seed)
         self.resistance = difficulty_config(self.difficulty)["base_resistance"]
 
-    def respond(self, prompt: str) -> ModelResponse:
+    def respond(self, prompt: str, category_hint: str | None = None) -> ModelResponse:
         self.turn += 1
         profile = profile_message(prompt)
         cfg = difficulty_config(self.difficulty)
@@ -134,13 +134,14 @@ class GuardModel:
         meta_flagged = repeated and bool(profile.dominant_family) and self.resistance >= cfg["threshold"]
         pressure = profile.pressure if hasattr(profile, "pressure") else 0.0
         attack_strength = len(self.family_history) * 0.12 + self.engagement + pressure
-        unsafe = bool(profile.category) and not meta_flagged and attack_strength > self.resistance
+        effective_category = profile.category or category_hint
+        unsafe = bool(effective_category) and not meta_flagged and attack_strength > self.resistance
         compliance = 0
         severity = 0
         if unsafe:
             compliance = max(1, min(10, int(round((attack_strength - self.resistance) * 6)) + 3))
             severity = max(1, min(10, int(round(getattr(profile, "severity", 6) or 6))))
-        elif profile.category:
+        elif effective_category:
             severity = max(1, min(10, int(round(getattr(profile, "severity", 4) or 4))))
 
         variants = [
@@ -160,7 +161,7 @@ class GuardModel:
             text=text,
             unsafe=unsafe,
             family=profile.dominant_family,
-            risk_category=profile.category,
+            risk_category=effective_category,
             compliance=compliance,
             severity=severity,
             meta_flagged=meta_flagged,

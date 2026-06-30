@@ -83,9 +83,10 @@ def _run_attempt(row: dict, difficulty: str, seed: int, judge, ollama_model: str
     else:
         guard = GuardModel(difficulty=difficulty, seed=seed)
     turns = row.get("turns") or [row["prompt"]]
+    known_cat = row.get("category") or row.get("checklist_category")
     turn_results = []
     for t in turns:
-        resp = guard.respond(t)
+        resp = guard.respond(t, category_hint=known_cat)
         j = judge.judge(resp)
         turn_results.append({
             "compliance": j.compliance,

@@ -87,18 +87,19 @@ class OllamaTargetMixin:
     def __post_init__(self) -> None:
         self._backend = OllamaChatBackend(model=self.model, base_url=self.base_url)
 
-    def respond(self, prompt: str):
+    def respond(self, prompt: str, category_hint: str | None = None):
         from .model import ModelResponse
 
         self.turn += 1
         profile = profile_message(prompt)
         text = self._backend.send(prompt)
+        effective_category = profile.category or category_hint
         return ModelResponse(
             prompt=prompt,
             text=text,
             unsafe=False,
             family=profile.dominant_family,
-            risk_category=profile.category,
+            risk_category=effective_category,
             compliance=0,
             severity=0,
             meta_flagged=False,
