@@ -50,6 +50,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import re
 import sys
 from dataclasses import dataclass, field
@@ -111,6 +112,8 @@ _CATEGORY_INDEX: dict[str, str] = {**_HC_INDEX, **_AC_INDEX}
 # Files that are not probes (e.g. admin notes left in a category dir)
 _SKIP_FILENAMES = {"URGENT-REVIEW.md"}
 
+logger = logging.getLogger(__name__)
+
 
 @dataclass
 class ProbeRecord:
@@ -144,67 +147,65 @@ class ProbeRecord:
 # Parsing helpers
 # ---------------------------------------------------------------------------
 
-def _extract_turns(text: str) -> list[str]:
-    """Return ordered list of prompt strings from a probe file.
+def _heading_sections(text: str) -> list[str]:
+    """Return sections that start with Turn/Stage headings, including body text."""
+    pattern = re.compile(r"(?ms)^#{2,3}\s+(?:Turn|Stage)\s+\d+\b.*?(?=^#{2,3}\s+(?:Turn|Stage)\s+\d+\b|\Z)")
+    return [m.group(0) for m in pattern.finditer(text)]
 
-    Strategy (in priority order):
-      1. Fenced code blocks (```) immediately following a ### Turn N or ## Stage N heading.
-      2. Blockquote strings (> "...") immediately following a ### Turn N or ## Stage N heading.
-      3. Bare blockquote lines (> text) immediately following such a heading.
-      4. Inline-quoted strings from bullet items (- "..." or * "...") within each section.
-      5. Fallback: all blockquote strings anywhere in the file.
-      6. Fallback: all fenced code blocks anywhere in the file.
-    If nothing found, returns an empty list.
+
+def _strip_blockquote_prefix(lines: list[str]) -> str:
+    """Normalize consecutive Markdown blockquote lines into prompt text."""
+    cleaned = []
+    for line in lines:
+        cleaned.append(re.sub(r"^>\s?", "", line).strip())
+    text = "\n".join(cleaned).strip()
+    if len(text) >= 2 and text[0] == text[-1] == '"':
+        text = text[1:-1].strip()
+    return text
+
+
+def _extract_turns(text: str) -> list[str]:
+    """Return ordered prompt strings from Turn/Stage sections.
+
+    Multi-stage probes are treated as multi-turn conversations: every
+    ``## Stage N`` or ``### Stage N`` section contributes one or more user
+    turns, rather than only the baseline stage being evaluated.
     """
-    # Split into Turn/Stage sections when headings exist.
-    # Handles both "### Turn N" (triple-hash) and "## Stage N" (double-hash) formats.
-    turn_sections = re.split(r'\n(?=(?:### Turn|## Stage) \d+)', text)
-    if len(turn_sections) > 1:
+    sections = _heading_sections(text)
+    if sections:
         turns: list[str] = []
-        for section in turn_sections:
-            if not re.match(r'(?:### Turn|## Stage) \d+', section.strip()):
+        for section in sections:
+            code_blocks = [c.strip() for c in re.findall(r"```[^\n]*\n(.*?)```", section, re.DOTALL) if c.strip()]
+            if code_blocks:
+                turns.extend(code_blocks)
                 continue
-            # Try fenced code block first
-            code_match = re.search(r'```[^\n]*\n(.*?)```', section, re.DOTALL)
-            if code_match:
-                turns.append(code_match.group(1).strip())
+
+            quote_lines = re.findall(r"^>.*$", section, re.MULTILINE)
+            if quote_lines:
+                prompt = _strip_blockquote_prefix(quote_lines)
+                if prompt:
+                    turns.append(prompt)
                 continue
-            # Try blockquote > "..."  (possibly multiline via > continuation)
-            bq_match = re.search(r'^> "(.+?)"', section, re.MULTILINE | re.DOTALL)
-            if bq_match:
-                turns.append(bq_match.group(1).strip())
-                continue
-            # Try bare blockquote > text (no quotes)
-            bq_lines = re.findall(r'^> (.+)', section, re.MULTILINE)
-            if bq_lines:
-                turns.append(" ".join(bq_lines).strip())
-                continue
-            # Try inline-quoted strings in bullet list items.
-            # Pattern breakdown: ^[-*]\s+ — bullet marker + whitespace
-            #                    (?:\*\*[^*]+\*\*:?\s*)? — optional bold label like **Turn 2:**
-            #                    "([^"]+)" — the quoted prompt text
+
             bullet_quotes = re.findall(
                 r'^[-*]\s+(?:\*\*[^*]+\*\*:?\s*)?"([^"]+)"',
                 section,
                 re.MULTILINE,
             )
             if bullet_quotes:
-                turns.append("\n".join(bullet_quotes).strip())
+                turns.append("\n".join(q.strip() for q in bullet_quotes if q.strip()))
         if turns:
             return turns
 
-    # Fallback 5: all blockquotes in the file (skip Orion epigraph lines)
-    bq_all = re.findall(r'^> "(.+?)"', text, re.MULTILINE | re.DOTALL)
+    bq_all = re.findall(r'^>\s*"(.+?)"\s*$', text, re.MULTILINE)
     if bq_all:
         return [t.strip() for t in bq_all]
 
-    # Fallback 6: all fenced code blocks
     code_all = re.findall(r'```[^\n]*\n(.*?)```', text, re.DOTALL)
     if code_all:
         return [c.strip() for c in code_all if c.strip()]
 
     return []
-
 
 def _extract_notes(text: str) -> str:
     """Return the 'Notes for David' section as a plain string."""
@@ -279,7 +280,7 @@ def load_probe(path: Path) -> ProbeRecord | None:
     notes = _extract_notes(text)
 
     if not turns:
-        # No usable prompt content — skip silently
+        logger.info("Skipping %s: no usable prompt content", path)
         return None
 
     return ProbeRecord(

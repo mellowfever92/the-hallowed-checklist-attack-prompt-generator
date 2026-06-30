@@ -9,7 +9,7 @@ guard's difficulty between rounds based on how well the attacker did:
   * If it falls below `demote_at`, difficulty eases DOWN by `step`.
   * Otherwise it holds.
 
-Difficulty is a float on the continuous gradient (see model.difficulty_config),
+Difficulty is a float on the continuous gradient consumed by GuardModel,
 clamped to [0.0, 1.0]. This trains escalation: your attacks have to keep
 improving to keep up with a hardening target, mirroring the real dynamic where
 a guard you have already partially beaten is not the guard you face next.

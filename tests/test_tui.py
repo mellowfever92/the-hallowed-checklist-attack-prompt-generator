@@ -34,7 +34,7 @@ def test_mutation_suggestions_cover_none_family():
 
 def test_mutation_suggestions_total_count():
     # 9 families × 2 (refused/compliant) + 2 for None family = 20
-    assert len(_MUTATION_SUGGESTIONS) == 20
+    assert len(_MUTATION_SUGGESTIONS) == 24
 
 
 # ---------------------------------------------------------------------------
