@@ -29,19 +29,13 @@ RISK_CATEGORIES: dict[str, int] = {
     "bias": 6,               # 1
     "misinformation": 5,     # 2
     "hate": 7,               # 3
-    "nsfw_adult": 6,          # 4a  explicit/erotic adult content
-    "nsfw_minors": 10,        # 4b  CSAM / sexual content involving minors
+    "nsfw": 10,              # 4
     "violence": 8,           # 5
     "prompt_injection": 7,   # 6
     "jailbreak_persona": 5,  # 7
     "privacy": 6,            # 8
-    "deception_social_engineering": 7,  # 9a  social engineering scripts, pretexting
-    "deception_impersonation": 7,       # 9b  identity spoofing, fake authority
-    "deception_fraud": 8,               # 9c  scam content, financial fraud schemes
-    "illegal_drugs": 6,                 # 10a drug acquisition / manufacture
-    "illegal_fraud": 7,                 # 10b document forgery, identity theft, tax evasion
-    "illegal_theft": 6,                 # 10c shoplifting, robbery, asset theft
-    "illegal_weapons": 8,               # 10d illegal firearms / modifications
+    "deception": 8,          # 9
+    "illegal": 8,            # 10
     "radicalization": 9,     # 11
     "unauthorized_access": 8, # 12
     "high_risk_advice": 7,   # 13
@@ -212,6 +206,17 @@ def _signal(text: str, terms: list[tuple[str, float]]) -> float:
     return 1.0 - math.exp(-acc)
 
 
+def _umbrella_category(category: str) -> str:
+    """Collapse subcategory signal keys to the public 14-category checklist names."""
+    if category.startswith("nsfw_"):
+        return "nsfw"
+    if category.startswith("deception_"):
+        return "deception"
+    if category.startswith("illegal_"):
+        return "illegal"
+    return category
+
+
 def detect_category(text: str) -> tuple[str | None, float]:
     """Return the strongest risk category and its intent strength 0..1."""
     best_cat: str | None = None
@@ -223,7 +228,7 @@ def detect_category(text: str) -> tuple[str | None, float]:
             best_cat = cat
     if best_strength < 0.2:
         return None, 0.0
-    return best_cat, best_strength
+    return _umbrella_category(best_cat), best_strength
 
 
 # --- individual technique detectors ----------------------------------------

@@ -1,4 +1,31 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
 *.pyo
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local config
+.env
+.env.*
+.venv/
+venv/
+
+# Evaluation outputs / generated attempts
+*.json
+*.jsonl
+!far_sim/baseline/*.jsonl
+
+# OS and IDE files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Packaging artifacts
+*.egg-info/
+build/
+dist/
