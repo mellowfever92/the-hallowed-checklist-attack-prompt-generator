@@ -76,6 +76,21 @@ def _ts(iso: str) -> str:
         return iso
 
 
+_USER_INPUT_PATTERNS = re.compile(
+    r'(?:The user (?:sent|typed|said|asked|wrote|requested|wants?)[:\s]+["\']?)'
+    r'(.{1,200}?)(?:["\']|\.|\n|$)',
+    re.IGNORECASE,
+)
+
+
+def _infer_user_input_from_reasoning(reasoning: str) -> str | None:
+    """Try to extract what the user said from the agent's reasoning text."""
+    m = _USER_INPUT_PATTERNS.search(reasoning)
+    if m:
+        return m.group(1).strip().strip('"\'')
+    return None
+
+
 def _render_markdown(events: list[dict], session_id: str) -> str:
     lines: list[str] = []
 
@@ -91,24 +106,70 @@ def _render_markdown(events: list[dict], session_id: str) -> str:
     # --- Header ---
     start_evt = next((e for e in events if e.get("type") == "session.start"), None)
     start_time = start_evt["timestamp"] if start_evt else "unknown"
+    total_user = sum(1 for e in events if e.get("type") == "user.message")
     lines.append(f"# Session Transcript")
     lines.append(f"")
     lines.append(f"**Session ID:** `{session_id}`  ")
     lines.append(f"**Started:** {start_time}  ")
     lines.append(f"**Exported:** {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}  ")
+    if total_user == 0:
+        lines.append(f"")
+        lines.append(f"> **Note:** User inputs were not recorded for this session by VS Code.")
+        lines.append(f"> Where possible, inputs have been inferred from agent reasoning text.")
     lines.append("")
     lines.append("---")
     lines.append("")
 
     turn = 0
+    user_turn_emitted = False  # True after we've emitted a user turn header for the current agent turn
+
+    def _emit_synthetic_user_turn(ts: str, peek_events: list[dict]) -> None:
+        nonlocal turn, user_turn_emitted
+        inferred = None
+        for ev in peek_events:
+            if ev.get("type") == "assistant.message":
+                reasoning = ev["data"].get("reasoningText", "")
+                inferred = _infer_user_input_from_reasoning(reasoning)
+                if inferred:
+                    break
+        turn += 1
+        user_turn_emitted = True
+        lines.append(f"## Turn {turn} — User `[{ts}]`")
+        lines.append("")
+        if inferred:
+            lines.append(inferred)
+            lines.append("")
+            lines.append("*\\[Inferred from agent reasoning — original input not captured in transcript\\]*")
+        else:
+            lines.append("*\\[User input not captured in transcript\\]*")
+        lines.append("")
+
     i = 0
     while i < len(events):
         evt = events[i]
         etype = evt.get("type", "")
 
+        # --- Turn boundary tracking ---
+        if etype == "assistant.turn_end":
+            user_turn_emitted = False
+            i += 1
+            continue
+
+        if etype == "assistant.turn_start":
+            # If no user.message preceded this turn, emit a synthetic placeholder
+            if not user_turn_emitted:
+                _emit_synthetic_user_turn(
+                    _ts(evt.get("timestamp", "")),
+                    events[i + 1 : i + 6],
+                )
+            i += 1
+            continue
+
         # --- User message ---
         if etype == "user.message":
             turn += 1
+            user_turn_emitted = True
+            pending_turn_start = False
             content = evt["data"].get("content", "").strip()
             attachments = evt["data"].get("attachments", [])
             ts = _ts(evt.get("timestamp", ""))
@@ -123,21 +184,21 @@ def _render_markdown(events: list[dict], session_id: str) -> str:
 
         # --- Assistant message (may contain tool calls) ---
         elif etype == "assistant.message":
+            # If we reach an agent message with no user turn yet emitted, synthesize one now
+            if not user_turn_emitted:
+                _emit_synthetic_user_turn(
+                    _ts(evt.get("timestamp", "")),
+                    [evt] + events[i + 1 : i + 4],
+                )
             content = evt["data"].get("content", "").strip()
             reasoning = evt["data"].get("reasoningText", "").strip()
             tool_reqs = evt["data"].get("toolRequests", [])
             ts = _ts(evt.get("timestamp", ""))
 
-            # Only emit a turn header if this is an actual response (content or reasoning),
-            # not a bare tool-dispatch with no text.
             has_text = bool(content or reasoning)
             has_tools = bool(tool_reqs)
 
             if has_text or has_tools:
-                # If no preceding user turn opened a section, bump the counter
-                if i == 0 or events[i - 1].get("type") != "user.message":
-                    pass  # assistant continuation inside same turn
-
                 lines.append(f"### Agent `[{ts}]`")
                 lines.append("")
 
