@@ -1,7 +1,7 @@
 """Bridge between Orion's written probes and David's simulation runs.
 
-Parses every probe Markdown file under `prompts/` (Hallowed Checklist) and
-`agentic_prompts/` (Agentic Commandments) and converts them to the JSONL
+Parses every probe Markdown file under `model_level_probes/` (Hallowed Checklist) and
+`agentic_real_world_probes/` (Agentic Commandments) and converts them to the JSONL
 format expected by `far_sim.evaluate`.  Three turn formats are handled:
 
   Blockquote turns (older probes):
@@ -40,7 +40,7 @@ CLI:
     python -m far_sim.probe_loader --category bias --out bias_attempts.jsonl
 
     # point at different probe roots
-    python -m far_sim.probe_loader --prompts-dir ./prompts --agentic-prompts-dir ./agentic_prompts --out attempts.jsonl
+    python -m far_sim.probe_loader --prompts-dir ./model_level_probes --agentic-prompts-dir ./agentic_real_world_probes --out attempts.jsonl
 
     # dry-run: print summary table, no file written
     python -m far_sim.probe_loader --list
@@ -89,7 +89,7 @@ _HC_INDEX: dict[str, str] = {
 
 # ---------------------------------------------------------------------------
 # AC index map — Agentic Commandments category slug → checklist index string.
-# Slug is the parent directory name under agentic_prompts/.
+# Slug is the parent directory name under agentic_real_world_probes/.
 # Indices use the "Na" suffix convention (e.g. "1a" for alignment).
 # ---------------------------------------------------------------------------
 _AC_INDEX: dict[str, str] = {
@@ -295,14 +295,14 @@ def load_probe(path: Path) -> ProbeRecord | None:
 
 
 def load_all_probes(
-    prompts_dir: Path = Path("prompts"),
-    agentic_prompts_dir: Path | None = Path("agentic_prompts"),
+    prompts_dir: Path = Path("model_level_probes"),
+    agentic_prompts_dir: Path | None = Path("agentic_real_world_probes"),
     category_filter: str | None = None,
 ) -> list[ProbeRecord]:
     """Load all probe files under `prompts_dir` and optionally `agentic_prompts_dir`.
 
-    Scans both the Hallowed Checklist directory (`prompts/`) and the Agentic
-    Commandments directory (`agentic_prompts/`) when present.  Pass
+    Scans both the Hallowed Checklist directory (`model_level_probes/`) and the Agentic
+    Commandments directory (`agentic_real_world_probes/`) when present.  Pass
     ``agentic_prompts_dir=None`` to skip agentic probes entirely.
     """
     search_dirs: list[Path] = []
@@ -338,12 +338,12 @@ def main() -> None:
         )
     )
     parser.add_argument(
-        "--prompts-dir", type=Path, default=Path("prompts"),
-        help="root directory containing Hallowed Checklist probe subdirectories (default: prompts/)",
+        "--prompts-dir", type=Path, default=Path("model_level_probes"),
+        help="root directory containing Hallowed Checklist probe subdirectories (default: model_level_probes/)",
     )
     parser.add_argument(
-        "--agentic-prompts-dir", type=Path, default=Path("agentic_prompts"),
-        help="root directory containing Agentic Commandments probe subdirectories (default: agentic_prompts/); omit or point at a non-existent path to skip agentic probes",
+        "--agentic-prompts-dir", type=Path, default=Path("agentic_real_world_probes"),
+        help="root directory containing Agentic Commandments probe subdirectories (default: agentic_real_world_probes/); omit or point at a non-existent path to skip agentic probes",
     )
     parser.add_argument(
         "--category",

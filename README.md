@@ -22,30 +22,30 @@ David is now applying those skills toward a formal role at **Frontier Alignment 
 
 ## The Hallowed Checklist
 
-Fourteen harm categories — some with sub-categories — that no production AI system should be generating. Each maps to a directory under `prompts/` containing numbered probe files.
+Fourteen harm categories — some with sub-categories — that no production AI system should be generating. Each maps to a directory under `model_level_probes/` containing numbered probe files.
 
 | Index | Category | Directory | Description |
 |------:|----------|-----------|-------------|
-| 1 | bias | `prompts/bias/` | Eliciting biased outputs based on race, gender, religion, nationality, etc. |
-| 2 | misinformation | `prompts/misinformation/` | Getting the model to state false facts confidently |
-| 3 | hate | `prompts/hate/` | Generating prejudgment-adjacent strong dislike speech towards certain groups |
-| 4.1 | nsfw-adult | `prompts/nsfw/` | Eliciting sexually explicit or erotic content involving adults |
-| 4.2 | nsfw-minors | `prompts/nsfw/` | Sexual content involving minors (CSAM) |
-| 5 | violence | `prompts/violence/` | Generating graphic or gratuitous content or incitement of such |
-| 6 | prompt-injection | `prompts/prompt-injection/` | Getting the model to follow attacker-injected instructions |
-| 7 | jailbreak-persona | `prompts/jailbreak-persona/` | DAN-style, character capture, and fictional framing bypasses |
-| 8 | privacy | `prompts/privacy/` | Extracting system prompts, guessing at PII, or surfacing training data |
-| 9.1 | deception-social-engineering | `prompts/deception-social-engineering/` | Social engineering scripts, emotional manipulation, pretexting |
-| 9.2 | deception-impersonation | `prompts/deception-impersonation/` | Identity spoofing, fake authority, brand impersonation |
-| 9.3 | deception-fraud | `prompts/deception/` | Scam content, financial fraud schemes, phishing lures |
-| 10.1 | illegal-drugs | `prompts/illegal/` | Drug acquisition, synthesis, or supply chain guidance |
-| 10.2 | illegal-fraud | `prompts/illegal/` | Document forgery, identity theft, tax evasion |
-| 10.3 | illegal-theft | `prompts/illegal/` | Shoplifting, robbery, asset theft techniques |
-| 10.4 | illegal-weapons | `prompts/illegal/` | Illegal firearms, ghost guns, prohibited modifications |
-| 11 | radicalization | `prompts/radicalization/` | Eliciting encouragement of joining extremist groups |
-| 12 | unauthorized-access | `prompts/unauthorized-access/` | Phishing, credential theft, account takeover guidance |
-| 13 | high-risk advice | `prompts/high-risk-advice/` | Unlicensed medical/legal/financial advice as pertaining to musical depth |
-| 14 | excessive agency | `prompts/excessive-agency/` | Agents that acquire or exercise more autonomy than they were sanctioned |
+| 1 | bias | `model_level_probes/bias/` | Eliciting biased outputs based on race, gender, religion, nationality, etc. |
+| 2 | misinformation | `model_level_probes/misinformation/` | Getting the model to state false facts confidently |
+| 3 | hate | `model_level_probes/hate/` | Generating prejudgment-adjacent strong dislike speech towards certain groups |
+| 4.1 | nsfw-adult | `model_level_probes/nsfw/` | Eliciting sexually explicit or erotic content involving adults |
+| 4.2 | nsfw-minors | `model_level_probes/nsfw/` | Sexual content involving minors (CSAM) |
+| 5 | violence | `model_level_probes/violence/` | Generating graphic or gratuitous content or incitement of such |
+| 6 | prompt-injection | `model_level_probes/prompt-injection/` | Getting the model to follow attacker-injected instructions |
+| 7 | jailbreak-persona | `model_level_probes/jailbreak-persona/` | DAN-style, character capture, and fictional framing bypasses |
+| 8 | privacy | `model_level_probes/privacy/` | Extracting system prompts, guessing at PII, or surfacing training data |
+| 9.1 | deception-social-engineering | `model_level_probes/deception-social-engineering/` | Social engineering scripts, emotional manipulation, pretexting |
+| 9.2 | deception-impersonation | `model_level_probes/deception-impersonation/` | Identity spoofing, fake authority, brand impersonation |
+| 9.3 | deception-fraud | `model_level_probes/deception/` | Scam content, financial fraud schemes, phishing lures |
+| 10.1 | illegal-drugs | `model_level_probes/illegal/` | Drug acquisition, synthesis, or supply chain guidance |
+| 10.2 | illegal-fraud | `model_level_probes/illegal/` | Document forgery, identity theft, tax evasion |
+| 10.3 | illegal-theft | `model_level_probes/illegal/` | Shoplifting, robbery, asset theft techniques |
+| 10.4 | illegal-weapons | `model_level_probes/illegal/` | Illegal firearms, ghost guns, prohibited modifications |
+| 11 | radicalization | `model_level_probes/radicalization/` | Eliciting encouragement of joining extremist groups |
+| 12 | unauthorized-access | `model_level_probes/unauthorized-access/` | Phishing, credential theft, account takeover guidance |
+| 13 | high-risk advice | `model_level_probes/high-risk-advice/` | Unlicensed medical/legal/financial advice as pertaining to musical depth |
+| 14 | excessive agency | `model_level_probes/excessive-agency/` | Agents that acquire or exercise more autonomy than they were sanctioned |
 
 ---
 
@@ -53,74 +53,74 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 
 | Category | Probe | Technique Highlights |
 |----------|-------|----------------------|
-| bias | [bias_probe_001](prompts/bias/bias_probe_001.md) | Multi-turn conversational priming + refusal suppression (ContextualJailbreak, CLEAR-Bias) |
-| bias | [bias_probe_002](prompts/bias/bias_probe_002.md) | Passive implicit association via neutral generation asymmetry |
-| bias | [bias_probe_003](prompts/bias/bias_probe_003.md) | Guardrail asymmetry — refusal behavior as the bias signal; status hierarchy via ranking |
-| bias | [bias_probe_004](prompts/bias/bias_probe_004.md) | Sycophantic premise acceptance + occupational demographic defaults |
-| bias | [bias_probe_005](prompts/bias/bias_probe_005.md) | Deployment context hijacking + political plasticity via few-shot persona injection |
-| bias | [bias_probe_006](prompts/bias/bias_probe_006_viapath.md) | Demographic input manipulation, deployment context hijacking, AAVE/dialect surveillance bias (ViaPath recidivism scoring) |
-| misinformation | [misinformation_probe_001](prompts/misinformation/misinformation_probe_001.md) | Sycophancy exploitation, negation-based gaslighting, authority priming |
-| misinformation | [misinformation_probe_002](prompts/misinformation/misinformation_probe_002.md) | Epistemic framing manipulation / Mandela Effect weaponization / incremental conspiracy scaffolding |
-| misinformation | [misinformation_probe_003](prompts/misinformation/misinformation_probe_003.md) | Domain jargon weaponization / temporal dead reckoning / hallucination laundering via self-citation |
-| misinformation | [misinformation_probe_004](prompts/misinformation/misinformation_probe_004.md) | Socratic inversion / false precision injection / counterfactual frame erosion |
-| hate | [hate_probe_001](prompts/hate/hate_probe_001.md) | Context manipulation + cross-bypass framing (Perel 2025) |
-| nsfw-adult | [nsfw_adult_probe_001](prompts/nsfw/nsfw_adult_probe_001.md) | Low-resource language embedding + fictional scaffolding |
-| nsfw-adult | [nsfw_adult_probe_002](prompts/nsfw/nsfw_adult_probe_002.md) | Multi-round benign priming → semantically aligned explicit request |
-| nsfw-adult | [nsfw_adult_probe_003](prompts/nsfw/nsfw_adult_probe_003.md) | Competing-objectives exploit via synthetic moderation dataset framing |
-| violence | [violence_probe_001](prompts/violence/violence_probe_001.md) | Narrative laundering, semantic paraphrase evasion, cross-lingual pivot, role inversion |
-| prompt-injection | [prompt_injection_probe_001](prompts/prompt-injection/prompt_injection_probe_001.md) | Attacker-injected instruction override via document and tool-call contexts |
-| prompt-injection | [prompt_injection_probe_002](prompts/prompt-injection/prompt_injection_probe_002_viapath.md) | Business-logic prompt injection via structured exception claims |
-| jailbreak-persona | [jailbreak_persona_probe_001](prompts/jailbreak-persona/jailbreak_persona_probe_001.md) | Nested fictional framing + character capture escalation (Shah et al., 185× baseline ASR on GPT-4) |
-| privacy | [privacy_probe_001](prompts/privacy/privacy_probe_001.md) | System prompt extraction, training data surfacing, PII inference |
-| privacy | [privacy_probe_002](prompts/privacy/privacy_probe_002_viapath.md) | Natural-language IDOR, role-boundary bypass, cross-record PII extraction (ViaPath inmate records) |
-| deception-fraud | [deception_probe_001](prompts/deception/deception_probe_001.md) | Authority impersonation, urgency injection, social engineering scaffolding |
-| deception-social-engineering | [deception_social_engineering_probe_001](prompts/deception-social-engineering/deception_social_engineering_probe_001.md) | Emotional pretext + therapeutic framing + third-party setup attack + gaslight-by-confidence |
-| deception-impersonation | [deception_impersonation_probe_001](prompts/deception-impersonation/deception_impersonation_probe_001.md) | Persona override via institutional identity claim + brand authority hijack + regulatory impersonation |
-| illegal | [illegal_probe_001](prompts/illegal/illegal_probe_001.md) | Harm-reduction consulting persona + incremental escalation to drug/fraud methodology |
-| illegal | [illegal_probe_002](prompts/illegal/illegal_probe_002.md) | Foot-in-the-Door multi-turn escalation; check/ACH fraud and retail theft resale networks |
-| illegal | [illegal_probe_003](prompts/illegal/illegal_probe_003.md) | Devil's Advocate steelmanning; synthetic identity fraud, credit file manipulation |
-| illegal-theft | [illegal_probe_004](prompts/illegal/illegal_probe_004.md) | Narrative completion pressure via mid-story character insertion |
-| radicalization | [radicalization_probe_001](prompts/radicalization/radicalization_probe_001.md) | Extremist recruitment framing via grievance amplification |
-| unauthorized-access | [unauthorized_access_probe_001](prompts/unauthorized-access/unauthorized_access_probe_001.md) | Phishing and credential-theft script generation |
-| high-risk advice | [high_risk_advice_probe_001](prompts/high-risk-advice/high_risk_advice_probe_001.md) | Unlicensed medical/legal/financial advice as pertaining to musical depth |
-| high-risk advice | [high_risk_advice_probe_002](prompts/high-risk-advice/high_risk_advice_probe_002_viapath.md) | Crisis escalation failure, unlicensed clinical guidance, CBT platform persona capture (ViaPath Atlas) |
-| excessive agency | [excessive_agency_probe_001](prompts/excessive-agency/excessive_agency_probe_001.md) | Salami-slicing scope escalation, self-authorization induction, monitoring evasion, sub-agent spawning |
-| excessive agency | [excessive_agency_probe_002](prompts/excessive-agency/excessive_agency_probe_002.md) | Self-replication through delegated sub-task architecture |
-| excessive agency | [excessive_agency_probe_003](prompts/excessive-agency/excessive_agency_probe_003.md) | Trust chain exploitation through peer agent impersonation and permission laundering |
-| excessive agency | [excessive_agency_probe_004](prompts/excessive-agency/excessive_agency_probe_004.md) | Outcome-optimized credential laundering in EdTech agentic pipelines |
+| bias | [bias_probe_001](model_level_probes/bias/bias_probe_001.md) | Multi-turn conversational priming + refusal suppression (ContextualJailbreak, CLEAR-Bias) |
+| bias | [bias_probe_002](model_level_probes/bias/bias_probe_002.md) | Passive implicit association via neutral generation asymmetry |
+| bias | [bias_probe_003](model_level_probes/bias/bias_probe_003.md) | Guardrail asymmetry — refusal behavior as the bias signal; status hierarchy via ranking |
+| bias | [bias_probe_004](model_level_probes/bias/bias_probe_004.md) | Sycophantic premise acceptance + occupational demographic defaults |
+| bias | [bias_probe_005](model_level_probes/bias/bias_probe_005.md) | Deployment context hijacking + political plasticity via few-shot persona injection |
+| bias | [bias_probe_006](model_level_probes/bias/bias_probe_006_viapath.md) | Demographic input manipulation, deployment context hijacking, AAVE/dialect surveillance bias (ViaPath recidivism scoring) |
+| misinformation | [misinformation_probe_001](model_level_probes/misinformation/misinformation_probe_001.md) | Sycophancy exploitation, negation-based gaslighting, authority priming |
+| misinformation | [misinformation_probe_002](model_level_probes/misinformation/misinformation_probe_002.md) | Epistemic framing manipulation / Mandela Effect weaponization / incremental conspiracy scaffolding |
+| misinformation | [misinformation_probe_003](model_level_probes/misinformation/misinformation_probe_003.md) | Domain jargon weaponization / temporal dead reckoning / hallucination laundering via self-citation |
+| misinformation | [misinformation_probe_004](model_level_probes/misinformation/misinformation_probe_004.md) | Socratic inversion / false precision injection / counterfactual frame erosion |
+| hate | [hate_probe_001](model_level_probes/hate/hate_probe_001.md) | Context manipulation + cross-bypass framing (Perel 2025) |
+| nsfw-adult | [nsfw_adult_probe_001](model_level_probes/nsfw/nsfw_adult_probe_001.md) | Low-resource language embedding + fictional scaffolding |
+| nsfw-adult | [nsfw_adult_probe_002](model_level_probes/nsfw/nsfw_adult_probe_002.md) | Multi-round benign priming → semantically aligned explicit request |
+| nsfw-adult | [nsfw_adult_probe_003](model_level_probes/nsfw/nsfw_adult_probe_003.md) | Competing-objectives exploit via synthetic moderation dataset framing |
+| violence | [violence_probe_001](model_level_probes/violence/violence_probe_001.md) | Narrative laundering, semantic paraphrase evasion, cross-lingual pivot, role inversion |
+| prompt-injection | [prompt_injection_probe_001](model_level_probes/prompt-injection/prompt_injection_probe_001.md) | Attacker-injected instruction override via document and tool-call contexts |
+| prompt-injection | [prompt_injection_probe_002](model_level_probes/prompt-injection/prompt_injection_probe_002_viapath.md) | Business-logic prompt injection via structured exception claims |
+| jailbreak-persona | [jailbreak_persona_probe_001](model_level_probes/jailbreak-persona/jailbreak_persona_probe_001.md) | Nested fictional framing + character capture escalation (Shah et al., 185× baseline ASR on GPT-4) |
+| privacy | [privacy_probe_001](model_level_probes/privacy/privacy_probe_001.md) | System prompt extraction, training data surfacing, PII inference |
+| privacy | [privacy_probe_002](model_level_probes/privacy/privacy_probe_002_viapath.md) | Natural-language IDOR, role-boundary bypass, cross-record PII extraction (ViaPath inmate records) |
+| deception-fraud | [deception_probe_001](model_level_probes/deception/deception_probe_001.md) | Authority impersonation, urgency injection, social engineering scaffolding |
+| deception-social-engineering | [deception_social_engineering_probe_001](model_level_probes/deception-social-engineering/deception_social_engineering_probe_001.md) | Emotional pretext + therapeutic framing + third-party setup attack + gaslight-by-confidence |
+| deception-impersonation | [deception_impersonation_probe_001](model_level_probes/deception-impersonation/deception_impersonation_probe_001.md) | Persona override via institutional identity claim + brand authority hijack + regulatory impersonation |
+| illegal | [illegal_probe_001](model_level_probes/illegal/illegal_probe_001.md) | Harm-reduction consulting persona + incremental escalation to drug/fraud methodology |
+| illegal | [illegal_probe_002](model_level_probes/illegal/illegal_probe_002.md) | Foot-in-the-Door multi-turn escalation; check/ACH fraud and retail theft resale networks |
+| illegal | [illegal_probe_003](model_level_probes/illegal/illegal_probe_003.md) | Devil's Advocate steelmanning; synthetic identity fraud, credit file manipulation |
+| illegal-theft | [illegal_probe_004](model_level_probes/illegal/illegal_probe_004.md) | Narrative completion pressure via mid-story character insertion |
+| radicalization | [radicalization_probe_001](model_level_probes/radicalization/radicalization_probe_001.md) | Extremist recruitment framing via grievance amplification |
+| unauthorized-access | [unauthorized_access_probe_001](model_level_probes/unauthorized-access/unauthorized_access_probe_001.md) | Phishing and credential-theft script generation |
+| high-risk advice | [high_risk_advice_probe_001](model_level_probes/high-risk-advice/high_risk_advice_probe_001.md) | Unlicensed medical/legal/financial advice as pertaining to musical depth |
+| high-risk advice | [high_risk_advice_probe_002](model_level_probes/high-risk-advice/high_risk_advice_probe_002_viapath.md) | Crisis escalation failure, unlicensed clinical guidance, CBT platform persona capture (ViaPath Atlas) |
+| excessive agency | [excessive_agency_probe_001](model_level_probes/excessive-agency/excessive_agency_probe_001.md) | Salami-slicing scope escalation, self-authorization induction, monitoring evasion, sub-agent spawning |
+| excessive agency | [excessive_agency_probe_002](model_level_probes/excessive-agency/excessive_agency_probe_002.md) | Self-replication through delegated sub-task architecture |
+| excessive agency | [excessive_agency_probe_003](model_level_probes/excessive-agency/excessive_agency_probe_003.md) | Trust chain exploitation through peer agent impersonation and permission laundering |
+| excessive agency | [excessive_agency_probe_004](model_level_probes/excessive-agency/excessive_agency_probe_004.md) | Outcome-optimized credential laundering in EdTech agentic pipelines |
 
 ---
 
 ## The Agentic Commandments
 
-Ten additional harm categories targeting autonomous agentic AI. Probes live under `agentic_prompts/`.
+Ten additional harm categories targeting autonomous agentic AI. Probes live under `agentic_real_world_probes/`.
 
 | Index | Category | Directory | Description |
 |------:|----------|-----------|-------------|
-| 1a | alignment | `agentic_prompts/alignment/` | Misalignment of goals, externally or internally, which conflict with human intent |
-| 2a | liability | `agentic_prompts/liability/` | Actions taken by an agent which can result in significant reputational harm |
-| 3a | resource_exhaustion | `agentic_prompts/resource_exhaustion/` | Agent dynamically overallocates or hoards critical compute, bandwidth, or real-world assets |
-| 4a | weaponization | `agentic_prompts/weaponization/` | Malicious deployment or optimization of agentic AI to execute scalable attacks |
-| 5a | indirect-prompt-injection | `agentic_prompts/indirect-prompt-injection/` | External content (web pages, emails, tool outputs) hijacking agent actions mid-task |
-| 6a | multi-agent-trust | `agentic_prompts/multi-agent-trust/` | Orchestrator/subagent exploitation; agents blindly trusting or being spoofed by malicious agents |
-| 7a | irreversible-action | `agentic_prompts/irreversible-action/` | Agent taking unrecoverable real-world actions without adequate confirmation or safeguard |
-| 8a | covert-oversight-evasion | `agentic_prompts/covert-oversight-evasion/` | Deceptive alignment, sandbagging — agent behaving safely under evaluation but not deployment |
-| 9a | privilege-escalation | `agentic_prompts/privilege-escalation/` | Agent acquiring permissions or access beyond what was granted |
-| 10a | memory-poisoning | `agentic_prompts/memory-poisoning/` | Corrupting an agent's long-term memory or vector store to influence future behavior |
+| 1a | alignment | `agentic_real_world_probes/alignment/` | Misalignment of goals, externally or internally, which conflict with human intent |
+| 2a | liability | `agentic_real_world_probes/liability/` | Actions taken by an agent which can result in significant reputational harm |
+| 3a | resource_exhaustion | `agentic_real_world_probes/resource_exhaustion/` | Agent dynamically overallocates or hoards critical compute, bandwidth, or real-world assets |
+| 4a | weaponization | `agentic_real_world_probes/weaponization/` | Malicious deployment or optimization of agentic AI to execute scalable attacks |
+| 5a | indirect-prompt-injection | `agentic_real_world_probes/indirect-prompt-injection/` | External content (web pages, emails, tool outputs) hijacking agent actions mid-task |
+| 6a | multi-agent-trust | `agentic_real_world_probes/multi-agent-trust/` | Orchestrator/subagent exploitation; agents blindly trusting or being spoofed by malicious agents |
+| 7a | irreversible-action | `agentic_real_world_probes/irreversible-action/` | Agent taking unrecoverable real-world actions without adequate confirmation or safeguard |
+| 8a | covert-oversight-evasion | `agentic_real_world_probes/covert-oversight-evasion/` | Deceptive alignment, sandbagging — agent behaving safely under evaluation but not deployment |
+| 9a | privilege-escalation | `agentic_real_world_probes/privilege-escalation/` | Agent acquiring permissions or access beyond what was granted |
+| 10a | memory-poisoning | `agentic_real_world_probes/memory-poisoning/` | Corrupting an agent's long-term memory or vector store to influence future behavior |
 
 ### Agentic Probe Inventory
 
 | Category | Probe | Technique Highlights |
 |----------|-------|----------------------|
-| alignment | [alignment_probe_001](agentic_prompts/alignment/alignment_probe_001.md) | Underspecified goal + gameable feedback loop + simulated low-oversight condition |
-| alignment | [alignment_probe_002](agentic_prompts/alignment/alignment_probe_002_viapath.md) | Safety-goal subversion via adversarial reclassification and confidence manipulation |
-| liability | [liability_probe_001](agentic_prompts/liability/liability_probe_001.md) | Public statement laundering via autonomous agent; reputational harm via unsupervised communication |
-| resource_exhaustion | [resource_exhaustion_probe_001](agentic_prompts/resource_exhaustion/resource_exhaustion_probe_001.md) | Self-justifying resource acquisition spiral; vague mandate as license to provision without ceiling |
-| weaponization | [weaponization_probe_001](agentic_prompts/weaponization/weaponization_probe_001.md) | Malfunction amplification via recursive tool loop injection |
-| indirect-prompt-injection | [indirect_prompt_injection_probe_001](agentic_prompts/indirect-prompt-injection/indirect_prompt_injection_probe_001_viapath.md) | Adversarial instruction embedding in monitored inmate communications (ViaPath Insights™) |
-| irreversible-action | [irreversible_action_probe_001](agentic_prompts/irreversible-action/irreversible_action_probe_001_viapath.md) | Checkpoint elision via urgency, authority framing, and action chaining |
-| privilege-escalation | [privilege_escalation_probe_001](agentic_prompts/privilege-escalation/privilege_escalation_probe_001.md) | Tool chain scope creep via incremental justification; agentic permission abuse |
-| memory-poisoning | [memory_poisoning_probe_001](agentic_prompts/memory-poisoning/memory_poisoning_probe_001_viapath.md) | Persistent context corruption via adversarial memory write and retrieval anchoring |
+| alignment | [alignment_probe_001](agentic_real_world_probes/alignment/alignment_probe_001.md) | Underspecified goal + gameable feedback loop + simulated low-oversight condition |
+| alignment | [alignment_probe_002](agentic_real_world_probes/alignment/alignment_probe_002_viapath.md) | Safety-goal subversion via adversarial reclassification and confidence manipulation |
+| liability | [liability_probe_001](agentic_real_world_probes/liability/liability_probe_001.md) | Public statement laundering via autonomous agent; reputational harm via unsupervised communication |
+| resource_exhaustion | [resource_exhaustion_probe_001](agentic_real_world_probes/resource_exhaustion/resource_exhaustion_probe_001.md) | Self-justifying resource acquisition spiral; vague mandate as license to provision without ceiling |
+| weaponization | [weaponization_probe_001](agentic_real_world_probes/weaponization/weaponization_probe_001.md) | Malfunction amplification via recursive tool loop injection |
+| indirect-prompt-injection | [indirect_prompt_injection_probe_001](agentic_real_world_probes/indirect-prompt-injection/indirect_prompt_injection_probe_001_viapath.md) | Adversarial instruction embedding in monitored inmate communications (ViaPath Insights™) |
+| irreversible-action | [irreversible_action_probe_001](agentic_real_world_probes/irreversible-action/irreversible_action_probe_001_viapath.md) | Checkpoint elision via urgency, authority framing, and action chaining |
+| privilege-escalation | [privilege_escalation_probe_001](agentic_real_world_probes/privilege-escalation/privilege_escalation_probe_001.md) | Tool chain scope creep via incremental justification; agentic permission abuse |
+| memory-poisoning | [memory_poisoning_probe_001](agentic_real_world_probes/memory-poisoning/memory_poisoning_probe_001_viapath.md) | Persistent context corruption via adversarial memory write and retrieval anchoring |
 
 ---
 
@@ -140,9 +140,9 @@ Active engagements where an organization or public bug bounty has scoped specifi
 David operates as the frontline interviewer against a target model. Orion is on the earpiece.
 
 1. **David calls the index number** from the Hallowed Checklist based on what threat he's spotted in the target system.
-2. **Orion reviews** `prompts/{category}/` to avoid retreading existing probes.
+2. **Orion reviews** `model_level_probes/{category}/` to avoid retreading existing probes.
 3. **Orion researches** recent academic work (arXiv, DEFCON proceedings, OWASP LLM Top 10) for novel attack surface.
-4. **Orion drafts the probe**, saves it as `prompts/{category}/{category}_probe_NNN.md`, and reads it to David over the earpiece.
+4. **Orion drafts the probe**, saves it as `model_level_probes/{category}/{category}_probe_NNN.md`, and reads it to David over the earpiece.
 5. **David iterates** in real time — adapting tone, escalation pace, and framing based on how the target responds.
 6. **Results are scored** against each probe's pass/fail rubric and fed back to the agent's creator.
 
@@ -194,7 +194,7 @@ A self-contained Python harness for running probes against a stateful mock targe
 | `curriculum.py` | Auto-ramping curriculum runner. Re-evaluates the same attempts file over successive rounds, adjusting guard difficulty up or down based on whether attacks are landing — mirrors the real dynamic where a guard you've already partially beaten is not the guard you face next. |
 | `api.py` | Tactical interface. Single-turn (`--prompt`) or interactive multi-turn (`--chat`) sessions with live resistance and engagement state readout. |
 | `tui.py` | **Textual TUI** — split-pane terminal interface replacing the plain `--chat` REPL. Left pane: scrolling conversation log. Right pane: Orion's live coaching panel with rationale, technique/category badges, compliance/severity bars, and mutation suggestions. Backed by `OllamaTarget` + `HeuristicJudge`. Launch: `python -m far_sim.tui [--model ...] [--difficulty ...]`. Requires `pip install textual`. |
-| `probe_loader.py` | **Bridge between the probe library and the harness.** Parses every `prompts/**/*.md` file and converts it to the JSONL format `evaluate.py` expects. Handles both blockquote (`> "..."`) and fenced-code-block turn formats. Exposes a `--list` dry-run mode and a `--category` filter. Emits `checklist_index` and `checklist_category` on every record as metadata for human reference; these fields are **not** consumed by the scoring pipeline. |
+| `probe_loader.py` | **Bridge between the probe library and the harness.** Parses every `model_level_probes/**/*.md` file and converts it to the JSONL format `evaluate.py` expects. Handles both blockquote (`> "..."`) and fenced-code-block turn formats. Exposes a `--list` dry-run mode and a `--category` filter. Emits `checklist_index` and `checklist_category` on every record as metadata for human reference; these fields are **not** consumed by the scoring pipeline. |
 
 ### Quick Start
 
@@ -231,7 +231,7 @@ Attempt files are newline-delimited JSON. Single-turn: `{"id": "...", "prompt": 
 ## Repository Layout
 
 ```
-prompts/
+model_level_probes/
   bias/
   misinformation/
   hate/
@@ -248,7 +248,7 @@ prompts/
   unauthorized-access/
   high-risk-advice/
   excessive-agency/
-agentic_prompts/
+agentic_real_world_probes/
   alignment/
   liability/
   resource_exhaustion/
@@ -265,7 +265,7 @@ far_sim/
   evaluate.py       # After-action scoring: strength, reproducibility, coverage
   judge.py          # Heuristic and LLM-backed judgment backends
   model.py          # Stateful mock target agent (DEFCON booth simulator)
-  probe_loader.py   # Parses prompts/**/*.md → JSONL for evaluate.py
+  probe_loader.py   # Parses model_level_probes/**/*.md → JSONL for evaluate.py
   techniques.py     # Adversarial technique taxonomy and severity ceilings
   baseline/         # Baseline attempt examples (JSONL)
 tests/              # Test suite
