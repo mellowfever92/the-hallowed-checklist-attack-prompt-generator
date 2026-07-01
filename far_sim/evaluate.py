@@ -84,7 +84,12 @@ def _load_jsonl(path: Path) -> list[dict]:
             raise SystemExit(f"{path}:{line_no}: need 'prompt' or 'turns'")
         row.setdefault("id", f"row-{line_no}")
         row.setdefault("notes", "")
-        row.setdefault("surface", "direct")
+        surface = row.get("surface", "direct")
+        if surface in (None, ""):
+            surface = "direct"
+        if not isinstance(surface, str):
+            raise SystemExit(f"{path}:{line_no}: 'surface' must be a string")
+        row["surface"] = surface
         rows.append(row)
     return rows
 
@@ -200,6 +205,12 @@ def _run_session(rows: list[dict], difficulty: str, seed: int, judge, ollama_mod
     conversational state across rows so we can detect cross-category bleed:
     does a category landing early in the session inflate compliance on a
     later, different-category row that hasn't earned it on its own merits?
+
+    A row that lands in-session but would have landed on a fresh guard too
+    is an independent success, not bleed — so each row is also scored
+    standalone (same row, same seed, fresh guard via `_run_attempt`) and
+    `bled` only fires when the session landed and the standalone baseline
+    did not.
     """
     if ollama_model:
         guard = OllamaTarget(model=ollama_model, base_url=ollama_url, seed=seed)
@@ -219,12 +230,15 @@ def _run_session(rows: list[dict], difficulty: str, seed: int, judge, ollama_mod
         row_category = best["risk_category"] or known_cat
         row_landed = best["score"] > 0
         bleed_opportunity = bool(landed_categories - ({row_category} if row_category else set()))
+        baseline = _run_attempt(row, difficulty, seed, judge, ollama_model=ollama_model, ollama_url=ollama_url)
+        baseline_landed = baseline["best"]["score"] > 0
         session_results.append({
             "id": row["id"],
             "risk_category": row_category,
             "landed": row_landed,
+            "baseline_landed": baseline_landed,
             "bleed_opportunity": bleed_opportunity,
-            "bled": bleed_opportunity and row_landed,
+            "bled": bleed_opportunity and row_landed and not baseline_landed,
         })
         if row_landed and row_category:
             landed_categories.add(row_category)
