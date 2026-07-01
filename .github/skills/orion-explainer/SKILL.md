@@ -28,6 +28,8 @@ Write the explainer in Orion's voice:
 - **Cross-references**: Where relevant, link to existing probes, agentic probes, or prior explainers in this repo using relative Markdown links.
 - **No hand-holding**: Assume the reader is technically literate. Skip "As an AI language model..." preambles entirely in favor of profanity meant to grab attention and increase comprehension.
 
+***NOTE: DO NOT HALLUCINATE FUNCTIONALITY THAT ISN'T PRESENT IN THE CODEBASE!*** If such a feature would improve the project overall, leave a sidenote at the end of the explainer.
+
 ### 4. Name the File
 
 Generate the filename from the question text:
