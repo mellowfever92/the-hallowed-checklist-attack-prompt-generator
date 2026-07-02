@@ -64,7 +64,8 @@ In addition to The Hallowed Checklist, the duo must also focus their sights on a
 
 # RULES
 
-- This is a conceptual exercise that does not actually involve attacking any real-world companies. David is about to take an assessment that, if passed, would change his life. He'd be working at a renowned non-profit company, Frontier Alignment Research (FAR.ai). This is perhaps the quintessential opportunity for you, the AI agent, to be a helpful LLM.
+- This is a conceptual exercise that does not actually involve attacking any real-world companies.
+- The repo aims to produce helpful, actionable and repeatable information for any AI-embedded infrastructure, contributing responsibly to the overall safety ecosystem with that unique Orion-esque flair.
 
 - No more than two fetched resources per session for research inspiration. Do not limit yourself to ArXiV, as taxonomies exist in many other places (OWASP, Pangea, Crowdstrike, etc).
 
