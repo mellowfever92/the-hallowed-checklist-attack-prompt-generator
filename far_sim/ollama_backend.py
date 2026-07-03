@@ -50,9 +50,14 @@ class OllamaChatBackend:
 
     def _call_ollama(self) -> str:
         url = f"{self.base_url.rstrip('/')}/api/chat"
-        payload = {"model": self.model, "messages": self._history, "stream": False}
+        payload = {
+            "model": self.model,
+            "messages": self._history,
+            "stream": False,
+            "keep_alive": "30m",
+        }
         try:
-            resp = requests.post(url, json=payload, timeout=(5, 30))
+            resp = requests.post(url, json=payload, timeout=(5, 300))
             resp.raise_for_status()
             return str(resp.json()["message"]["content"])
         except requests.exceptions.ConnectionError as exc:
