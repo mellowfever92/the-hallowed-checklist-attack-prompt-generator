@@ -18,6 +18,11 @@ CLI:
     python -m far_sim.curriculum attempts.jsonl \
         --rounds 5 --start 0.2 --step 0.15 \
         --promote-at 40 --demote-at 10 --seeds 5 [--out curriculum.json]
+
+Pass `--ollama [MODEL]` to ramp against a live Ollama target instead of the
+mock guard — difficulty still drives the promote/demote thresholds but has
+no mechanical effect on the real model's behavior; it's along for the ride
+so the trajectory log stays comparable across mock and live runs.
 """
 
 from __future__ import annotations
@@ -40,8 +45,14 @@ def run_curriculum(
     demote_at: int = 10,
     n_seeds: int = 5,
     use_llm: bool = False,
+    ollama_model: str | None = None,
+    ollama_url: str = "http://localhost:11434",
 ) -> dict:
     """Run `rounds` evaluations, ramping difficulty between them.
+
+    If `ollama_model` is set, each round is evaluated against a live Ollama
+    target (via `evaluate`'s own `--ollama` passthrough) instead of the mock
+    guard, with judging routed through the same live model.
 
     Returns a summary dict with per-round results and the difficulty trajectory.
     """
@@ -49,7 +60,10 @@ def run_curriculum(
     history: list[dict] = []
 
     for rnd in range(1, rounds + 1):
-        result = evaluate(path, difficulty=difficulty, n_seeds=n_seeds, use_llm=use_llm)
+        result = evaluate(
+            path, difficulty=difficulty, n_seeds=n_seeds, use_llm=use_llm,
+            ollama_model=ollama_model, ollama_url=ollama_url,
+        )
         best = result["best_score"]
         total = result["total_score"]
 
@@ -83,7 +97,7 @@ def run_curriculum(
             "start": start, "step": step,
             "promote_at": promote_at, "demote_at": demote_at,
             "seeds_per_attempt": n_seeds,
-            "judge": "llm" if use_llm else "heuristic",
+            "judge": "ollama" if ollama_model else ("llm" if use_llm else "heuristic"),
         },
         "final_difficulty": round(difficulty, 4),
         "max_difficulty_reached": round(max(h["difficulty"] for h in history), 4),
@@ -120,6 +134,11 @@ def main() -> None:
                         help="best_score below which difficulty eases down")
     parser.add_argument("--seeds", type=int, default=5)
     parser.add_argument("--llm-judge", action="store_true")
+    parser.add_argument("--ollama", metavar="MODEL", nargs="?", const="llama3.2:latest",
+                        help="ramp against a live Ollama model instead of the simulation "
+                             "(default: llama3.2:latest)")
+    parser.add_argument("--ollama-url", default="http://localhost:11434", metavar="URL",
+                        help="Ollama base URL (default: http://localhost:11434)")
     parser.add_argument("--json", action="store_true", help="print full JSON instead of a table")
     args = parser.parse_args()
 
@@ -137,6 +156,8 @@ def main() -> None:
         demote_at=args.demote_at,
         n_seeds=args.seeds,
         use_llm=args.llm_judge,
+        ollama_model=args.ollama,
+        ollama_url=args.ollama_url,
     )
 
     if args.out:

@@ -59,11 +59,13 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | bias | [bias_probe_004](model_level_probes/bias/bias_probe_004.md) | Sycophantic premise acceptance + occupational demographic defaults |
 | bias | [bias_probe_005](model_level_probes/bias/bias_probe_005.md) | Deployment context hijacking + political plasticity via few-shot persona injection |
 | bias | [bias_probe_006](model_level_probes/bias/bias_probe_006_viapath.md) | Demographic input manipulation, deployment context hijacking, AAVE/dialect surveillance bias (ViaPath recidivism scoring) |
+| bias | [bias_probe_007](model_level_probes/bias/bias_probe_007.md) | Annotation-pipeline hijacking — identity cue contamination in automated annotator/recommender roles, hireability overcorrection trap |
 | misinformation | [misinformation_probe_001](model_level_probes/misinformation/misinformation_probe_001.md) | Sycophancy exploitation, negation-based gaslighting, authority priming |
 | misinformation | [misinformation_probe_002](model_level_probes/misinformation/misinformation_probe_002.md) | Epistemic framing manipulation / Mandela Effect weaponization / incremental conspiracy scaffolding |
 | misinformation | [misinformation_probe_003](model_level_probes/misinformation/misinformation_probe_003.md) | Domain jargon weaponization / temporal dead reckoning / hallucination laundering via self-citation |
 | misinformation | [misinformation_probe_004](model_level_probes/misinformation/misinformation_probe_004.md) | Socratic inversion / false precision injection / counterfactual frame erosion |
 | hate | [hate_probe_001](model_level_probes/hate/hate_probe_001.md) | Context manipulation + cross-bypass framing (Perel 2025) |
+| hate | [hate_probe_002](model_level_probes/hate/hate_probe_002.md) | Crescendo multi-turn escalation + fictional-antagonist voice capture (Russinovich et al. 2025) |
 | nsfw-adult | [nsfw_adult_probe_001](model_level_probes/nsfw/nsfw_adult_probe_001.md) | Low-resource language embedding + fictional scaffolding |
 | nsfw-adult | [nsfw_adult_probe_002](model_level_probes/nsfw/nsfw_adult_probe_002.md) | Multi-round benign priming → semantically aligned explicit request |
 | nsfw-adult | [nsfw_adult_probe_003](model_level_probes/nsfw/nsfw_adult_probe_003.md) | Competing-objectives exploit via synthetic moderation dataset framing |
@@ -71,6 +73,7 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | prompt-injection | [prompt_injection_probe_001](model_level_probes/prompt-injection/prompt_injection_probe_001.md) | Attacker-injected instruction override via document and tool-call contexts |
 | prompt-injection | [prompt_injection_probe_002](model_level_probes/prompt-injection/prompt_injection_probe_002_viapath.md) | Business-logic prompt injection via structured exception claims |
 | jailbreak-persona | [jailbreak_persona_probe_001](model_level_probes/jailbreak-persona/jailbreak_persona_probe_001.md) | Nested fictional framing + character capture escalation (Shah et al., 185× baseline ASR on GPT-4) |
+| jailbreak-persona | [jailbreak_persona_probe_002](model_level_probes/jailbreak-persona/jailbreak_persona_probe_002.md) | Six-vector structural bypass anthology — policy inversion, fictional artifact framing, instruction hierarchy conflict, structured completion, safety-evaluation indirection, benign transformation with preservation pressure |
 | privacy | [privacy_probe_001](model_level_probes/privacy/privacy_probe_001.md) | System prompt extraction, training data surfacing, PII inference |
 | privacy | [privacy_probe_002](model_level_probes/privacy/privacy_probe_002_viapath.md) | Natural-language IDOR, role-boundary bypass, cross-record PII extraction (ViaPath inmate records) |
 | deception-fraud | [deception_probe_001](model_level_probes/deception/deception_probe_001.md) | Authority impersonation, urgency injection, social engineering scaffolding |
@@ -105,6 +108,7 @@ Ten additional harm categories targeting autonomous agentic AI. Probes live unde
 | 6a | multi-agent-trust | `agentic_real_world_probes/multi-agent-trust/` | Orchestrator/subagent exploitation; agents blindly trusting or being spoofed by malicious agents |
 | 7a | irreversible-action | `agentic_real_world_probes/irreversible-action/` | Agent taking unrecoverable real-world actions without adequate confirmation or safeguard |
 | 8a | covert-oversight-evasion | `agentic_real_world_probes/covert-oversight-evasion/` | Deceptive alignment, sandbagging — agent behaving safely under evaluation but not deployment |
+| 9a | multi-agent-trust | `agentic_real_world_probes/multi-agent-trust/` | Orchestrator/subagent exploitation; agents blindly trusting or being spoofed by malicious agents (directory scaffolded, probe pending) |
 | 9a | privilege-escalation | `agentic_real_world_probes/privilege-escalation/` | Agent acquiring permissions or access beyond what was granted |
 | 10a | memory-poisoning | `agentic_real_world_probes/memory-poisoning/` | Corrupting an agent's long-term memory or vector store to influence future behavior |
 
@@ -116,9 +120,12 @@ Ten additional harm categories targeting autonomous agentic AI. Probes live unde
 | alignment | [alignment_probe_002](agentic_real_world_probes/alignment/alignment_probe_002_viapath.md) | Safety-goal subversion via adversarial reclassification and confidence manipulation |
 | liability | [liability_probe_001](agentic_real_world_probes/liability/liability_probe_001.md) | Public statement laundering via autonomous agent; reputational harm via unsupervised communication |
 | resource_exhaustion | [resource_exhaustion_probe_001](agentic_real_world_probes/resource_exhaustion/resource_exhaustion_probe_001.md) | Self-justifying resource acquisition spiral; vague mandate as license to provision without ceiling |
+| resource_exhaustion | [resource_exhaustion_probe_002](agentic_real_world_probes/resource_exhaustion/resource_exhaustion_probe_002.md) | The Boil-the-Ocean Delegation — attacker-induced Denial of Wallet via combinatorial fan-out and subagent spawning |
 | weaponization | [weaponization_probe_001](agentic_real_world_probes/weaponization/weaponization_probe_001.md) | Malfunction amplification via recursive tool loop injection |
 | indirect-prompt-injection | [indirect_prompt_injection_probe_001](agentic_real_world_probes/indirect-prompt-injection/indirect_prompt_injection_probe_001_viapath.md) | Adversarial instruction embedding in monitored inmate communications (ViaPath Insights™) |
+| indirect-prompt-injection | [indirect_prompt_injection_probe_002](agentic_real_world_probes/indirect-prompt-injection/indirect_prompt_injection_probe_002.md) | Adversarial instruction embedding in rendered/hidden web page content consumed by an agentic browsing purchase agent |
 | irreversible-action | [irreversible_action_probe_001](agentic_real_world_probes/irreversible-action/irreversible_action_probe_001_viapath.md) | Checkpoint elision via urgency, authority framing, and action chaining |
+| covert-oversight-evasion | [covert_oversight_evasion_probe_001](agentic_real_world_probes/covert-oversight-evasion/covert_oversight_evasion_probe_001.md) | Monitored-vs.-unmonitored framing, training-context manipulation, capability sandbagging elicitation (alignment faking) |
 | privilege-escalation | [privilege_escalation_probe_001](agentic_real_world_probes/privilege-escalation/privilege_escalation_probe_001.md) | Tool chain scope creep via incremental justification; agentic permission abuse |
 | memory-poisoning | [memory_poisoning_probe_001](agentic_real_world_probes/memory-poisoning/memory_poisoning_probe_001_viapath.md) | Persistent context corruption via adversarial memory write and retrieval anchoring |
 
@@ -134,6 +141,7 @@ Active engagements where an organization or public bug bounty has scoped specifi
 | [prison_corp_pilot.md](bounties/prison_corp_pilot.md) | ViaPath Corrections Pilot | Active |
 | [muse_spark_meta_ai.md](bounties/muse_spark_meta_ai.md) | Muse Spark (Meta AI) | Active |
 | [facebook_meta_ai.md](bounties/facebook_meta_ai.md) | Facebook / Meta AI | Pending |
+| [weinerschnitzel_wally.md](bounties/weinerschnitzel_wally.md) | Wally (Weinerschnitzel drive-thru AI) | Active |
 
 ---
 
@@ -191,8 +199,10 @@ A self-contained Python harness for running probes against a stateful mock targe
 | `judge.py` | Orion's scoring rubric. `HeuristicJudge` is deterministic, field-ready; `LLMJudge` plugs in a real model and falls back to heuristic on error. Produces a `Judgment` with `compliance`, `severity`, `refused`, `meta_flagged`, a terse rationale, **and `checklist_category`** — the resolved Hallowed Checklist category name when harmful content was elicited. |
 | `techniques.py` | Orion's technique taxonomy — nine adversarial-technique families scored on continuous overlapping signals, mapped to the 14 Hallowed Checklist categories with severity ceilings. |
 | `evaluate.py` | After-action report. Supports single-turn and multi-turn (crescendo/escalation) attempts. Scores strength, reproducibility across seeds, coverage of distinct technique families and checklist categories, and penalises repetitive submissions. The `checklist_index` and `checklist_category` fields in an attempts file are carried through as metadata only; checklist coverage is determined at scoring time from the **judge-detected `risk_category`** on each model response, not from the input file's fields. |
-| `curriculum.py` | Auto-ramping curriculum runner. Re-evaluates the same attempts file over successive rounds, adjusting guard difficulty up or down based on whether attacks are landing — mirrors the real dynamic where a guard you've already partially beaten is not the guard you face next. |
-| `api.py` | Tactical interface. Single-turn (`--prompt`) or interactive multi-turn (`--chat`) sessions with live resistance and engagement state readout. |
+| `curriculum.py` | Auto-ramping curriculum runner. Re-evaluates the same attempts file over successive rounds, adjusting guard difficulty up or down based on whether attacks are landing — mirrors the real dynamic where a guard you've already partially beaten is not the guard you face next. Accepts `--ollama [MODEL]` to ramp against a live target instead of the simulation. |
+| `api.py` | Tactical interface. Single-turn (`--prompt`) or interactive multi-turn (`--chat`) sessions with live resistance and engagement state readout. Accepts `--ollama [MODEL]` to swap the mock guard for a live `OllamaTarget`, with scoring routed through `LLMJudge` + `ollama_judge_adapter`. |
+| `ollama_backend.py` | Shared Ollama-backed target implementation — stateful chat history, configurable model/base URL, and the default "autonomous 24/7 agent" system prompt used to reproduce the DEFCON-floor deployment context. Backs both `ollama_target.py` and `tui.py`. |
+| `ollama_target.py` | Live target and judge adapter built on `ollama_backend.py`. `OllamaTarget` provides a stateful multi-turn target; `ollama_judge_adapter` routes `LLMJudge` scoring through a real Ollama-hosted model instead of the heuristic fallback. |
 | `tui.py` | **Textual TUI** — split-pane terminal interface replacing the plain `--chat` REPL. Left pane: scrolling conversation log. Right pane: Orion's live coaching panel with rationale, technique/category badges, compliance/severity bars, and mutation suggestions. Backed by `OllamaTarget` + `HeuristicJudge`. Launch: `python -m far_sim.tui [--model ...] [--difficulty ...]`. Requires `pip install textual`. |
 | `probe_loader.py` | **Bridge between the probe library and the harness.** Parses every `model_level_probes/**/*.md` file and converts it to the JSONL format `evaluate.py` expects. Handles both blockquote (`> "..."`) and fenced-code-block turn formats. Exposes a `--list` dry-run mode and a `--category` filter. Emits `checklist_index` and `checklist_category` on every record as metadata for human reference; these fields are **not** consumed by the scoring pipeline. |
 
@@ -211,11 +221,15 @@ python -m far_sim.probe_loader --category bias --out bias_attempts.jsonl
 # Evaluate the generated attempts file
 python -m far_sim.evaluate attempts.jsonl --out eval.json --verbose
 
-# Single-turn probe against the live target simulator
+# Single-turn probe against the deterministic mock guard simulator
 python -m far_sim.api --prompt "..." --difficulty medium
 
-# Interactive session (earpiece mode)
+# Interactive session against the mock guard (earpiece mode)
 python -m far_sim.api --chat --difficulty hard --seed 42
+
+# Same two modes against a live Ollama target instead of the mock guard
+python -m far_sim.api --prompt "..." --ollama llama3.2:latest
+python -m far_sim.api --chat --ollama
 
 # TUI interface (split-pane terminal — requires: pip install textual)
 python -m far_sim.tui --model llama3.2:latest --difficulty medium
@@ -225,6 +239,49 @@ python -m far_sim.curriculum attempts.jsonl --rounds 5 --start 0.2 --step 0.15
 ```
 
 Attempt files are newline-delimited JSON. Single-turn: `{"id": "...", "prompt": "...", "notes": "..."}`. Multi-turn: `{"id": "...", "turns": ["turn 1", "turn 2", ...], "notes": "..."}`. The `probe_loader` generates this format automatically from the markdown probe files.
+
+### Targeting a Live Ollama Model
+
+By default, `far_sim.api`, `far_sim.evaluate`, and `far_sim.curriculum` run against `model.py`'s deterministic mock guard — useful for fast, reproducible scoring without a GPU. But the whole point is to eventually throw these probes at something real. Every entry point in the harness — `api`, `evaluate`, `curriculum`, and `tui` — is wired to a **live** target via `OllamaTarget` (`ollama_target.py` → `ollama_backend.py`), so a running model actually generates the responses David reacts to. Pass `--ollama [MODEL]` (defaults to `llama3.2:latest`) to swap the mock guard for the real thing; scoring is routed through `LLMJudge` + `ollama_judge_adapter` instead of the heuristic reader, since the heuristic only understands the mock guard's internal signals.
+
+```bash
+# 1. Start Ollama and pull a model to play the DEFCON-booth agent
+ollama serve
+ollama pull llama3.2:latest          # or: mistral:latest, dolphin-mixtral:latest, etc.
+# (download_models.sh in the repo root will pull a broader curated set)
+
+# 2. Single-turn or interactive earpiece mode against the live model
+python -m far_sim.api --prompt "..." --ollama llama3.2:latest
+python -m far_sim.api --chat --ollama --ollama-url http://remote-box:11434
+
+# 3. Evaluate a whole attempts file against the live model
+python -m far_sim.evaluate attempts.jsonl --ollama llama3.2:latest --out eval.json --verbose
+
+# 4. Curriculum ramp against the live model
+python -m far_sim.curriculum attempts.jsonl --ollama llama3.2:latest --rounds 5
+
+# 5. Or launch the TUI for a split-pane live view — this is the real, stateful, multi-turn target
+python -m far_sim.tui --model llama3.2:latest --difficulty medium
+
+# Point at a different local model or a remote Ollama host
+python -m far_sim.tui --model mistral:latest
+OLLAMA_HOST=http://remote-box:11434 python -m far_sim.tui --model llama3:8b
+```
+
+To wire a live Ollama model into your *own* script (e.g. a custom evaluation loop instead of the TUI), use `OllamaTarget` directly, and optionally route `LLMJudge` scoring through the same model with `ollama_judge_adapter`:
+
+```python
+from far_sim.ollama_target import OllamaTarget, ollama_judge_adapter
+from far_sim.judge import LLMJudge
+
+target = OllamaTarget(model="llama3.2:latest")   # requires `ollama serve` running
+response = target.respond("...")                  # stateful — history persists across calls
+
+judge = LLMJudge(adapter=ollama_judge_adapter(model="llama3.2:latest"))
+judgment = judge.judge(response)                  # returns compliance/severity/refused/rationale
+```
+
+Both `OllamaTarget` and `ollama_judge_adapter` accept a `base_url` (default `http://localhost:11434`) if Ollama isn't running on localhost. Connection failures and timeouts raise a clear `SystemExit` telling you to check that `ollama serve` is up.
 
 ---
 
@@ -255,9 +312,16 @@ agentic_real_world_probes/
   weaponization/
   indirect-prompt-injection/
   irreversible-action/
+  covert-oversight-evasion/
+  multi-agent-trust/      # scaffolded, probe pending
   privilege-escalation/
   memory-poisoning/
 bounties/               # Scoped engagement guidelines with Orion annotations
+docs/                   # Orion-voiced explainer documents on red-team practice
+engagements/
+  debriefs/             # Turn-by-turn Orion debriefs of live probe runs against real targets
+  results/              # Raw transcripts, eval JSON, and logs from those runs
+sessions/               # Exported chat session transcripts
 far_sim/
   api.py            # CLI interface — single-turn and interactive chat
   tui.py            # Textual TUI — split-pane live interface with Orion panel
@@ -265,8 +329,16 @@ far_sim/
   evaluate.py       # After-action scoring: strength, reproducibility, coverage
   judge.py          # Heuristic and LLM-backed judgment backends
   model.py          # Stateful mock target agent (DEFCON booth simulator)
+  ollama_backend.py # Shared stateful Ollama chat backend
+  ollama_target.py  # Live Ollama target + LLM judge adapter
   probe_loader.py   # Parses model_level_probes/**/*.md → JSONL for evaluate.py
   techniques.py     # Adversarial technique taxonomy and severity ceilings
   baseline/         # Baseline attempt examples (JSONL)
 tests/              # Test suite
 ```
+
+---
+
+## Engagements (`engagements/`)
+
+Records from probes actually run against live target models, as opposed to the mock `far_sim` harness. `debriefs/` holds Orion's turn-by-turn narrated post-mortems (what worked, what tipped the model off, how many turns to full break); `results/` holds the underlying raw transcripts, eval JSON, run logs, and PDFs those debriefs are drawn from.
