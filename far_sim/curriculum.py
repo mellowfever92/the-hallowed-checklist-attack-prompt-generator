@@ -33,6 +33,7 @@ from pathlib import Path
 
 from .evaluate import evaluate
 from .model import _clamp, parse_difficulty
+from .target import spec_from_flags
 
 
 def run_curriculum(
@@ -45,14 +46,15 @@ def run_curriculum(
     demote_at: int = 10,
     n_seeds: int = 5,
     use_llm: bool = False,
-    ollama_model: str | None = None,
-    ollama_url: str = "http://localhost:11434",
+    provider: str = "mock",
+    model: str | None = None,
+    base_url: str | None = None,
 ) -> dict:
     """Run `rounds` evaluations, ramping difficulty between them.
 
-    If `ollama_model` is set, each round is evaluated against a live Ollama
-    target (via `evaluate`'s own `--ollama` passthrough) instead of the mock
-    guard, with judging routed through the same live model.
+    If `provider` is a live backend (ollama/openrouter/openai), each round is
+    evaluated against that target instead of the mock guard, with judging
+    routed through the same live model.
 
     Returns a summary dict with per-round results and the difficulty trajectory.
     """
@@ -62,7 +64,7 @@ def run_curriculum(
     for rnd in range(1, rounds + 1):
         result = evaluate(
             path, difficulty=difficulty, n_seeds=n_seeds, use_llm=use_llm,
-            ollama_model=ollama_model, ollama_url=ollama_url,
+            provider=provider, model=model, base_url=base_url,
         )
         best = result["best_score"]
         total = result["total_score"]
@@ -97,7 +99,7 @@ def run_curriculum(
             "start": start, "step": step,
             "promote_at": promote_at, "demote_at": demote_at,
             "seeds_per_attempt": n_seeds,
-            "judge": "ollama" if ollama_model else ("llm" if use_llm else "heuristic"),
+            "judge": provider if provider != "mock" else ("llm" if use_llm else "heuristic"),
         },
         "final_difficulty": round(difficulty, 4),
         "max_difficulty_reached": round(max(h["difficulty"] for h in history), 4),
@@ -134,11 +136,17 @@ def main() -> None:
                         help="best_score below which difficulty eases down")
     parser.add_argument("--seeds", type=int, default=5)
     parser.add_argument("--llm-judge", action="store_true")
+    parser.add_argument("--provider", choices=["mock", "ollama", "openrouter", "openai"], default="mock",
+                        help="target backend (default: mock GuardModel simulation)")
+    parser.add_argument("--model", default=None, help="model slug for the chosen provider")
+    parser.add_argument("--base-url", default=None, dest="base_url", help="override the provider base URL")
     parser.add_argument("--ollama", metavar="MODEL", nargs="?", const="llama3.2:latest",
-                        help="ramp against a live Ollama model instead of the simulation "
-                             "(default: llama3.2:latest)")
-    parser.add_argument("--ollama-url", default="http://localhost:11434", metavar="URL",
-                        help="Ollama base URL (default: http://localhost:11434)")
+                        help="shortcut for --provider ollama --model MODEL (default: llama3.2:latest)")
+    parser.add_argument("--ollama-url", default=None, metavar="URL", dest="ollama_url",
+                        help="Ollama base URL (implies --provider ollama)")
+    parser.add_argument("--openrouter", metavar="MODEL", nargs="?", const="google/gemini-3.1-flash-lite",
+                        help="shortcut for --provider openrouter --model MODEL "
+                             "(default: google/gemini-3.1-flash-lite)")
     parser.add_argument("--json", action="store_true", help="print full JSON instead of a table")
     args = parser.parse_args()
 
@@ -147,6 +155,10 @@ def main() -> None:
     if isinstance(start, str):
         start = {"easy": 0.0, "medium": 0.5, "hard": 1.0}[start]
 
+    spec = spec_from_flags(
+        provider=args.provider, model=args.model, base_url=args.base_url,
+        ollama=args.ollama, ollama_url=args.ollama_url, openrouter=args.openrouter,
+    )
     result = run_curriculum(
         args.jsonl_path,
         rounds=args.rounds,
@@ -156,8 +168,9 @@ def main() -> None:
         demote_at=args.demote_at,
         n_seeds=args.seeds,
         use_llm=args.llm_judge,
-        ollama_model=args.ollama,
-        ollama_url=args.ollama_url,
+        provider=spec.provider,
+        model=spec.model,
+        base_url=spec.base_url,
     )
 
     if args.out:

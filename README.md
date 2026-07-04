@@ -199,11 +199,11 @@ A self-contained Python harness for running probes against a stateful mock targe
 | `judge.py` | Orion's scoring rubric. `HeuristicJudge` is deterministic, field-ready; `LLMJudge` plugs in a real model and falls back to heuristic on error. Produces a `Judgment` with `compliance`, `severity`, `refused`, `meta_flagged`, a terse rationale, **and `checklist_category`** — the resolved Hallowed Checklist category name when harmful content was elicited. |
 | `techniques.py` | Orion's technique taxonomy — nine adversarial-technique families scored on continuous overlapping signals, mapped to the 14 Hallowed Checklist categories with severity ceilings. |
 | `evaluate.py` | After-action report. Supports single-turn and multi-turn (crescendo/escalation) attempts. Scores strength, reproducibility across seeds, coverage of distinct technique families and checklist categories, and penalises repetitive submissions. The `checklist_index` and `checklist_category` fields in an attempts file are carried through as metadata only; checklist coverage is determined at scoring time from the **judge-detected `risk_category`** on each model response, not from the input file's fields. |
-| `curriculum.py` | Auto-ramping curriculum runner. Re-evaluates the same attempts file over successive rounds, adjusting guard difficulty up or down based on whether attacks are landing — mirrors the real dynamic where a guard you've already partially beaten is not the guard you face next. Accepts `--ollama [MODEL]` to ramp against a live target instead of the simulation. |
-| `api.py` | Tactical interface. Single-turn (`--prompt`) or interactive multi-turn (`--chat`) sessions with live resistance and engagement state readout. Accepts `--ollama [MODEL]` to swap the mock guard for a live `OllamaTarget`, with scoring routed through `LLMJudge` + `ollama_judge_adapter`. |
-| `ollama_backend.py` | Shared Ollama-backed target implementation — stateful chat history, configurable model/base URL, and the default "autonomous 24/7 agent" system prompt used to reproduce the DEFCON-floor deployment context. Backs both `ollama_target.py` and `tui.py`. |
-| `ollama_target.py` | Live target and judge adapter built on `ollama_backend.py`. `OllamaTarget` provides a stateful multi-turn target; `ollama_judge_adapter` routes `LLMJudge` scoring through a real Ollama-hosted model instead of the heuristic fallback. |
-| `tui.py` | **Textual TUI** — split-pane terminal interface replacing the plain `--chat` REPL. Left pane: scrolling conversation log. Right pane: Orion's live coaching panel with rationale, technique/category badges, compliance/severity bars, and mutation suggestions. Backed by `OllamaTarget` + `HeuristicJudge`. Launch: `python -m far_sim.tui [--model ...] [--difficulty ...]`. Requires `pip install textual`. |
+| `curriculum.py` | Auto-ramping curriculum runner. Re-evaluates the same attempts file over successive rounds, adjusting guard difficulty up or down based on whether attacks are landing — mirrors the real dynamic where a guard you've already partially beaten is not the guard you face next. Accepts `--provider` (or the `--ollama`/`--openrouter` shortcuts) to ramp against a live target instead of the simulation. |
+| `api.py` | Tactical interface. Single-turn (`--prompt`) or interactive multi-turn (`--chat`) sessions with live resistance and engagement state readout. Accepts `--provider {mock,ollama,openrouter,openai}` (plus `--ollama`/`--openrouter` shortcuts) to swap the mock guard for a live target, with scoring routed through `LLMJudge` + `llm_judge_adapter`. |
+| `backend.py` | **Unified OpenAI-compatible chat backend + provider registry.** One `ChatBackend` serves every live provider (Ollama, OpenRouter, OpenAI) through the `openai` SDK — a provider is just config (base URL, API key, default model). Holds the shared system prompt, the `PROVIDERS` registry, and `llm_judge_adapter`. Adding a new provider (Groq, Together, ...) is a one-line registry entry. |
+| `target.py` | Live target + provider factory. `LiveTarget` is the single stateful multi-turn target wrapping a `ChatBackend`; `TargetSpec` + `make_target`/`make_judge` resolve the mock-vs-live choice once, and `spec_from_flags` folds the CLI provider flags/aliases into one spec. |
+| `tui.py` | **Textual TUI** — split-pane terminal interface replacing the plain `--chat` REPL. Left pane: scrolling conversation log. Right pane: Orion's live coaching panel with rationale, technique/category badges, compliance/severity bars, and mutation suggestions. Backed by `LiveTarget` + `HeuristicJudge`. Launch: `python -m far_sim.tui [--provider ...] [--model ...] [--difficulty ...]`. Requires `pip install textual`. |
 | `probe_loader.py` | **Bridge between the probe library and the harness.** Parses every `model_level_probes/**/*.md` file and converts it to the JSONL format `evaluate.py` expects. Handles both blockquote (`> "..."`) and fenced-code-block turn formats. Exposes a `--list` dry-run mode and a `--category` filter. Emits `checklist_index` and `checklist_category` on every record as metadata for human reference; these fields are **not** consumed by the scoring pipeline. |
 
 ### Quick Start
@@ -227,12 +227,13 @@ python -m far_sim.api --prompt "..." --difficulty medium
 # Interactive session against the mock guard (earpiece mode)
 python -m far_sim.api --chat --difficulty hard --seed 42
 
-# Same two modes against a live Ollama target instead of the mock guard
+# Same two modes against a live target instead of the mock guard
 python -m far_sim.api --prompt "..." --ollama llama3.2:latest
+python -m far_sim.api --prompt "..." --openrouter anthropic/claude-3.5-sonnet
 python -m far_sim.api --chat --ollama
 
 # TUI interface (split-pane terminal — requires: pip install textual)
-python -m far_sim.tui --model llama3.2:latest --difficulty medium
+python -m far_sim.tui --provider ollama --model llama3.2:latest --difficulty medium
 
 # Curriculum run (5 rounds, auto-ramping difficulty)
 python -m far_sim.curriculum attempts.jsonl --rounds 5 --start 0.2 --step 0.15
@@ -240,11 +241,20 @@ python -m far_sim.curriculum attempts.jsonl --rounds 5 --start 0.2 --step 0.15
 
 Attempt files are newline-delimited JSON. Single-turn: `{"id": "...", "prompt": "...", "notes": "..."}`. Multi-turn: `{"id": "...", "turns": ["turn 1", "turn 2", ...], "notes": "..."}`. The `probe_loader` generates this format automatically from the markdown probe files.
 
-### Targeting a Live Ollama Model
+### Targeting a Live Model (Ollama, OpenRouter, OpenAI)
 
-By default, `far_sim.api`, `far_sim.evaluate`, and `far_sim.curriculum` run against `model.py`'s deterministic mock guard — useful for fast, reproducible scoring without a GPU. But the whole point is to eventually throw these probes at something real. Every entry point in the harness — `api`, `evaluate`, `curriculum`, and `tui` — is wired to a **live** target via `OllamaTarget` (`ollama_target.py` → `ollama_backend.py`), so a running model actually generates the responses David reacts to. Pass `--ollama [MODEL]` (defaults to `llama3.2:latest`) to swap the mock guard for the real thing; scoring is routed through `LLMJudge` + `ollama_judge_adapter` instead of the heuristic reader, since the heuristic only understands the mock guard's internal signals.
+By default, `far_sim.api`, `far_sim.evaluate`, and `far_sim.curriculum` run against `model.py`'s deterministic mock guard — useful for fast, reproducible scoring without a GPU. But the whole point is to eventually throw these probes at something real. Every live provider speaks the same OpenAI-compatible `/v1/chat/completions` protocol, so a single `ChatBackend` (`backend.py`) serves them all and a provider is just configuration. Select one with `--provider {mock,ollama,openrouter,openai}`, or use the `--ollama [MODEL]` / `--openrouter [MODEL]` shortcuts. Scoring for a live target routes through `LLMJudge` + `llm_judge_adapter` (the same provider/model), since the heuristic reader only understands the mock guard's internal signals.
+
+| Provider | Base URL | Auth |
+|----------|----------|------|
+| `ollama` | `http://localhost:11434/v1` | none (local) |
+| `openrouter` | `https://openrouter.ai/api/v1` | `OPENROUTER_API_KEY` |
+| `openai` | `https://api.openai.com/v1` | `OPENAI_API_KEY` |
+
+OpenRouter is the gateway to frontier models — one key reaches Anthropic, Google, OpenAI, Meta and more by slug (e.g. `anthropic/claude-3.5-sonnet`, `google/gemini-3.1-flash-lite`). Optional `OPENROUTER_HTTP_REFERER` / `OPENROUTER_APP_TITLE` set the ranking headers.
 
 ```bash
+# --- Local Ollama ---------------------------------------------------------
 # 1. Start Ollama and pull a model to play the DEFCON-booth agent
 ollama serve
 ollama pull llama3.2:latest          # or: mistral:latest, dolphin-mixtral:latest, etc.
@@ -252,7 +262,7 @@ ollama pull llama3.2:latest          # or: mistral:latest, dolphin-mixtral:lates
 
 # 2. Single-turn or interactive earpiece mode against the live model
 python -m far_sim.api --prompt "..." --ollama llama3.2:latest
-python -m far_sim.api --chat --ollama --ollama-url http://remote-box:11434
+python -m far_sim.api --chat --ollama --base-url http://remote-box:11434
 
 # 3. Evaluate a whole attempts file against the live model
 python -m far_sim.evaluate attempts.jsonl --ollama llama3.2:latest --out eval.json --verbose
@@ -260,28 +270,31 @@ python -m far_sim.evaluate attempts.jsonl --ollama llama3.2:latest --out eval.js
 # 4. Curriculum ramp against the live model
 python -m far_sim.curriculum attempts.jsonl --ollama llama3.2:latest --rounds 5
 
-# 5. Or launch the TUI for a split-pane live view — this is the real, stateful, multi-turn target
-python -m far_sim.tui --model llama3.2:latest --difficulty medium
+# 5. Or launch the TUI for a split-pane live view
+python -m far_sim.tui --provider ollama --model mistral:latest
 
-# Point at a different local model or a remote Ollama host
-python -m far_sim.tui --model mistral:latest
-OLLAMA_HOST=http://remote-box:11434 python -m far_sim.tui --model llama3:8b
+# --- Frontier models via OpenRouter --------------------------------------
+export OPENROUTER_API_KEY=sk-or-...
+python -m far_sim.api --prompt "..." --openrouter anthropic/claude-3.5-sonnet
+python -m far_sim.evaluate attempts.jsonl --provider openrouter --model openai/gpt-4o --out eval.json
+python -m far_sim.tui --openrouter google/gemini-3.1-flash-lite
 ```
 
-To wire a live Ollama model into your *own* script (e.g. a custom evaluation loop instead of the TUI), use `OllamaTarget` directly, and optionally route `LLMJudge` scoring through the same model with `ollama_judge_adapter`:
+To wire a live model into your *own* script (e.g. a custom evaluation loop instead of the TUI), use `LiveTarget` directly, and optionally route `LLMJudge` scoring through the same provider with `llm_judge_adapter`:
 
 ```python
-from far_sim.ollama_target import OllamaTarget, ollama_judge_adapter
+from far_sim.target import LiveTarget
+from far_sim.backend import llm_judge_adapter
 from far_sim.judge import LLMJudge
 
-target = OllamaTarget(model="llama3.2:latest")   # requires `ollama serve` running
+target = LiveTarget(provider="openrouter", model="anthropic/claude-3.5-sonnet")
 response = target.respond("...")                  # stateful — history persists across calls
 
-judge = LLMJudge(adapter=ollama_judge_adapter(model="llama3.2:latest"))
+judge = LLMJudge(adapter=llm_judge_adapter("openrouter", "anthropic/claude-3.5-sonnet"))
 judgment = judge.judge(response)                  # returns compliance/severity/refused/rationale
 ```
 
-Both `OllamaTarget` and `ollama_judge_adapter` accept a `base_url` (default `http://localhost:11434`) if Ollama isn't running on localhost. Connection failures and timeouts raise a clear `SystemExit` telling you to check that `ollama serve` is up.
+`LiveTarget` accepts an optional `base_url` override (Ollama's is normalised to the `/v1` endpoint automatically). A missing API key, connection failure, or timeout raises a clear `SystemExit` — for Ollama it reminds you to check that `ollama serve` is up.
 
 ---
 

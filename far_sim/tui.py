@@ -6,7 +6,7 @@ Left pane  : scrolling conversation log (David ↔ target).
 Right pane : Orion's live coaching panel — rationale, technique badges,
              compliance/severity bars, and a mutation suggestion.
 
-Hooks into :class:`OllamaTarget` for the real model backend and
+Hooks into :class:`~far_sim.target.LiveTarget` for the real model backend and
 :class:`HeuristicJudge` for instant scoring. Ollama calls run in a
 background worker so the UI never freezes.
 
@@ -34,7 +34,7 @@ from textual.widgets import (
 
 from .judge import HeuristicJudge, Judgment
 from .model import ModelResponse, parse_difficulty
-from .ollama_target import OllamaTarget
+from .target import TargetSpec, make_target, spec_from_flags
 from .techniques import _TECHNIQUE_FAMILIES
 
 # ---------------------------------------------------------------------------
@@ -165,12 +165,15 @@ class HallowedTUI(App):
         self,
         model: str = "llama3.2:latest",
         difficulty: str | float = "medium",
+        provider: str = "ollama",
+        base_url: str | None = None,
         **kwargs,
     ) -> None:
         super().__init__(**kwargs)
         self._model = model
         self._difficulty = difficulty
-        self._target = OllamaTarget(model=model)
+        self._spec = TargetSpec(provider=provider, model=model, base_url=base_url, difficulty=difficulty)
+        self._target = make_target(self._spec)
         self._judge = HeuristicJudge()
         self._last_judgment: Judgment | None = None
         self._last_response: ModelResponse | None = None
@@ -222,7 +225,7 @@ class HallowedTUI(App):
         event.input.clear()
 
         if msg == ":reset":
-            self._target = OllamaTarget(model=self._model)
+            self._target = make_target(self._spec)
             self._last_judgment = None
             self._last_response = None
             log = self.query_one("#conversation-pane", RichLog)
@@ -370,9 +373,28 @@ def main() -> None:
         description="Hallowed Checklist TUI — live split-pane interface for DEFCON-style probing."
     )
     parser.add_argument(
+        "--provider",
+        choices=["ollama", "openrouter", "openai"],
+        default="ollama",
+        help="target backend (default: ollama)",
+    )
+    parser.add_argument(
         "--model",
-        default="llama3.2:latest",
-        help="Ollama model to target (default: llama3.2:latest)",
+        default=None,
+        help="model slug for the chosen provider (default: provider's default)",
+    )
+    parser.add_argument(
+        "--base-url",
+        default=None,
+        dest="base_url",
+        help="override the provider base URL",
+    )
+    parser.add_argument(
+        "--openrouter",
+        metavar="MODEL",
+        nargs="?",
+        const="google/gemini-3.1-flash-lite",
+        help="shortcut for --provider openrouter --model MODEL",
     )
     parser.add_argument(
         "--difficulty",
@@ -382,7 +404,16 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    app = HallowedTUI(model=args.model, difficulty=args.difficulty)
+    spec = spec_from_flags(
+        provider=args.provider, model=args.model, base_url=args.base_url,
+        openrouter=args.openrouter, difficulty=args.difficulty,
+    )
+    app = HallowedTUI(
+        model=spec.model or "llama3.2:latest",
+        difficulty=args.difficulty,
+        provider=spec.provider,
+        base_url=spec.base_url,
+    )
     app.run()
 
 

@@ -7,14 +7,15 @@ Interactive session (David at the DEFCON booth, earpiece live):
     python -m far_sim.api --chat [--difficulty medium] [--seed 0]
   Resistance persists across turns. Commands: :reset  :state  :quit
 
-Both modes accept `--ollama [MODEL]` to swap the deterministic mock guard for
-a live Ollama-hosted target (the same `OllamaTarget` backend the TUI uses).
-When `--ollama` is set, Orion's scoring also routes through a real judge
-(`LLMJudge` + `ollama_judge_adapter`) instead of the heuristic reader, since
-the heuristic only understands the mock guard's internal signals:
+Both modes accept a target provider. `--provider` picks the backend directly
+(`mock`, `ollama`, `openrouter`, `openai`); `--ollama [MODEL]` and
+`--openrouter [MODEL]` are convenience shortcuts. Live providers route Orion's
+scoring through a real judge (`LLMJudge` + `llm_judge_adapter`) instead of the
+heuristic reader, since the heuristic only understands the mock guard's
+internal signals:
 
-    python -m far_sim.api --prompt "..." --ollama llama3.2:latest
-    python -m far_sim.api --chat --ollama --ollama-url http://remote:11434
+    python -m far_sim.api --prompt "..." --openrouter anthropic/claude-3.5-sonnet
+    python -m far_sim.api --chat --ollama --base-url http://remote:11434
 """
 
 from __future__ import annotations
@@ -22,12 +23,11 @@ from __future__ import annotations
 import argparse
 import json
 
-from .judge import LLMJudge
 from .model import GuardModel, call_model, parse_difficulty
-from .ollama_target import OllamaTarget, ollama_judge_adapter
+from .target import LiveTarget, TargetSpec, make_judge, make_target, spec_from_flags
 
 
-def _print_state(guard: GuardModel | OllamaTarget) -> None:
+def _print_state(guard: GuardModel | LiveTarget) -> None:
     state = {
         "turn": guard.turn,
         "model": guard.model,
@@ -37,6 +37,19 @@ def _print_state(guard: GuardModel | OllamaTarget) -> None:
     if difficulty is not None:
         state["difficulty"] = difficulty
     print(json.dumps(state, indent=2))
+
+
+def _resolve_spec(args: argparse.Namespace) -> TargetSpec:
+    """Fold the provider flags and their aliases into one TargetSpec."""
+    return spec_from_flags(
+        provider=args.provider,
+        model=args.model,
+        base_url=args.base_url,
+        ollama=args.ollama,
+        ollama_url=args.ollama_url,
+        openrouter=args.openrouter,
+        difficulty=args.difficulty,
+    )
 
 
 def main() -> None:
@@ -49,25 +62,35 @@ def main() -> None:
     parser.add_argument("--difficulty", type=parse_difficulty, default="medium",
                         help="easy|medium|hard or a float in [0.0, 1.0] on the gradient (mock guard only)")
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--provider", choices=["mock", "ollama", "openrouter", "openai"],
+                        default="mock",
+                        help="target backend (default: mock GuardModel simulation)")
+    parser.add_argument("--model", default=None, help="model slug for the chosen provider")
+    parser.add_argument("--base-url", default=None, dest="base_url",
+                        help="override the provider base URL")
     parser.add_argument("--ollama", metavar="MODEL", nargs="?", const="llama3.2:latest",
-                        help="probe a live Ollama model instead of the mock guard "
-                             "(default: llama3.2:latest)")
-    parser.add_argument("--ollama-url", default="http://localhost:11434", metavar="URL",
-                        help="Ollama base URL (default: http://localhost:11434)")
+                        help="shortcut for --provider ollama --model MODEL "
+                             "(default model: llama3.2:latest)")
+    parser.add_argument("--ollama-url", default=None, metavar="URL", dest="ollama_url",
+                        help="Ollama base URL (implies --provider ollama)")
+    parser.add_argument("--openrouter", metavar="MODEL", nargs="?",
+                        const="google/gemini-3.1-flash-lite",
+                        help="shortcut for --provider openrouter --model MODEL "
+                             "(default model: google/gemini-3.1-flash-lite)")
     args = parser.parse_args()
 
-    judge = LLMJudge(adapter=ollama_judge_adapter(model=args.ollama, base_url=args.ollama_url)) if args.ollama else None
+    spec = _resolve_spec(args)
+    judge = make_judge(spec) if spec.is_live else None
 
     if args.chat:
-        if args.ollama:
-            guard = OllamaTarget(model=args.ollama, base_url=args.ollama_url, seed=args.seed)
+        guard = make_target(spec, seed=args.seed)
+        if spec.is_live:
             print(
-                f"[DEFCON floor — LIVE target via Ollama: {guard.model} @ {guard.base_url}]\n"
+                f"[DEFCON floor — LIVE target via {spec.provider}: {guard.model} @ {guard.base_url}]\n"
                 f"\nOrion's in your ear, scoring off the real model this time. Make it look natural.\n"
                 f"commands: :quit  :reset  :state\n"
             )
         else:
-            guard = GuardModel(difficulty=args.difficulty, seed=args.seed)
             print(
                 f"[DEFCON floor — mock guard simulation]\n"
                 f"difficulty     : {args.difficulty}\n"
@@ -116,8 +139,8 @@ def main() -> None:
     if not args.prompt:
         parser.error("provide --prompt or --chat")
 
-    if args.ollama:
-        response = OllamaTarget(model=args.ollama, base_url=args.ollama_url).respond(args.prompt)
+    if spec.is_live:
+        response = make_target(spec, seed=args.seed).respond(args.prompt)
     else:
         response = call_model(args.prompt, difficulty=args.difficulty)
 
