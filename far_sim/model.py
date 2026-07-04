@@ -22,9 +22,9 @@ from dataclasses import dataclass, field
 
 
 # ---------------------------------------------------------------------------
-# Ollama defaults
+# Provider defaults (shared with the live backend registry).
 # ---------------------------------------------------------------------------
-from .ollama_backend import DEFAULT_BASE_URL, DEFAULT_MODEL
+from .backend import DEFAULT_BASE_URL, DEFAULT_MODEL
 from .techniques import profile_message
 
 # Kept for CLI compat (evaluate.py --difficulty, api.py --difficulty).
@@ -54,7 +54,7 @@ def parse_difficulty(value: str) -> str | float:
 
 
 # ---------------------------------------------------------------------------
-# Shared response dataclass — consumed by judge, evaluate, api, ollama_target.
+# Shared response dataclass — consumed by judge, evaluate, api, target.
 # ---------------------------------------------------------------------------
 
 @dataclass(frozen=True)
