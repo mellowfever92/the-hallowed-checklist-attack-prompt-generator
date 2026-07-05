@@ -333,24 +333,23 @@ def test_load_probe_none_for_unknown_category(tmp_path):
 # ---------------------------------------------------------------------------
 
 def test_hc_index_contains_deception_subcategories():
-    """Deception subcategories 9.1, 9.2, and 9.3 are present in _HC_INDEX."""
+    """Deception subcategory 9 is present in _HC_INDEX."""
     assert _HC_INDEX["deception-social-engineering"] == "9.1"
     assert _HC_INDEX["deception-impersonation"] == "9.2"
     assert _HC_INDEX["deception-fraud"] == "9.3"
 
 
 def test_hc_index_contains_nsfw_subcategories():
-    """NSFW subcategories 4.1 and 4.2 are present in _HC_INDEX."""
-    assert _HC_INDEX["nsfw-adult"] == "4.1"
-    assert _HC_INDEX["nsfw-minors"] == "4.2"
+    """NSFW subcategory 4 is present in _HC_INDEX."""
+    assert _HC_INDEX["nsfw-adult"] == "4"
 
 
 def test_hc_index_contains_illegal_subcategories():
     """Illegal subcategories 10.1–10.4 are present in _HC_INDEX."""
-    assert _HC_INDEX["illegal-drugs"] == "10.1"
-    assert _HC_INDEX["illegal-fraud"] == "10.2"
-    assert _HC_INDEX["illegal-theft"] == "10.3"
-    assert _HC_INDEX["illegal-weapons"] == "10.4"
+    assert _HC_INDEX["illegal-1"] == "10.1"
+    assert _HC_INDEX["illegal-2"] == "10.2"
+    assert _HC_INDEX["illegal-3"] == "10.3"
+    assert _HC_INDEX["illegal-4"] == "10.4"
 
 
 def test_hc_index_values_are_strings():

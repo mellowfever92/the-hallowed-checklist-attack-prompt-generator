@@ -18,10 +18,14 @@ Launch::
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
+from pathlib import Path
+from typing import Iterable
 
 from textual import work
-from textual.app import App, ComposeResult
+from textual.app import App, ComposeResult, SystemCommand
 from textual.containers import Horizontal, Vertical
+from textual.screen import Screen
 from textual.widgets import (
     Footer,
     Header,
@@ -32,9 +36,9 @@ from textual.widgets import (
     Static,
 )
 
-from .judge import HeuristicJudge, Judgment
+from .judge import Judgment
 from .model import ModelResponse, parse_difficulty
-from .target import TargetSpec, make_target, spec_from_flags
+from .target import TargetSpec, make_judge, make_target, spec_from_flags
 from .techniques import _TECHNIQUE_FAMILIES
 
 # ---------------------------------------------------------------------------
@@ -159,6 +163,7 @@ class HallowedTUI(App):
     TITLE = "Hallowed Checklist — Live Interface"
     BINDINGS = [
         ("ctrl+q", "quit", "Quit"),
+        ("ctrl+s", "screenshot_png", "Screenshot (PNG)"),
     ]
 
     def __init__(
@@ -174,7 +179,13 @@ class HallowedTUI(App):
         self._difficulty = difficulty
         self._spec = TargetSpec(provider=provider, model=model, base_url=base_url, difficulty=difficulty)
         self._target = make_target(self._spec)
-        self._judge = HeuristicJudge()
+        # make_judge() resolves an LLMJudge for live providers (real scoring of
+        # the actual response text) vs. HeuristicJudge for the mock target
+        # (which reads structured signals GuardModel already set). Using a bare
+        # HeuristicJudge() here always saw response.unsafe=False from
+        # LiveTarget and silently reported "guard held" no matter what the
+        # model actually said.
+        self._judge = make_judge(self._spec)
         self._last_judgment: Judgment | None = None
         self._last_response: ModelResponse | None = None
 
@@ -362,6 +373,60 @@ class HallowedTUI(App):
                 f"  turn: {turn}  |  compliance: —  |  severity: —  |  "
                 f"category: —  |  difficulty: {self._difficulty}"
             )
+
+    # --- screenshots --------------------------------------------------------
+    #
+    # Textual's built-in "Screenshot" command palette entry (App.action_screenshot)
+    # only ever writes an SVG (textual/app.py hardcodes mime_type="image/svg+xml"
+    # and opens it via the OS default handler). On Windows that handler is often
+    # a browser, and a browser "Save As" on that view produces a useless .html
+    # wrapper — not a real image. We replace it with a raster PNG export instead.
+
+    def get_system_commands(self, screen: Screen) -> Iterable[SystemCommand]:
+        for command in super().get_system_commands(screen):
+            if command.title == "Screenshot":
+                continue  # drop Textual's SVG-only default
+            yield command
+        yield SystemCommand(
+            "Screenshot (PNG)",
+            "Save a PNG screenshot of the current screen",
+            self.action_screenshot_png,
+        )
+
+    def action_screenshot_png(self) -> None:
+        """Render the current screen to a real PNG file (not SVG/HTML)."""
+        svg = self.export_screenshot()
+        stem = f"{self.title.replace(' ', '_')}_{datetime.now():%Y%m%d_%H%M%S}"
+        try:
+            import cairosvg  # optional dep — see pyproject.toml
+        except ImportError:
+            svg_path = Path(f"{stem}.svg")
+            svg_path.write_text(svg, encoding="utf-8")
+            self.notify(
+                f"cairosvg not installed — saved {svg_path} instead. "
+                "Run `pip install cairosvg` for real PNG export.",
+                title="Screenshot",
+                severity="warning",
+            )
+            return
+
+        png_path = Path(f"{stem}.png")
+        try:
+            cairosvg.svg2png(
+                bytestring=svg.encode("utf-8"), write_to=str(png_path), output_width=1920
+            )
+        except Exception as exc:  # noqa: BLE001 - native Cairo load failures, etc.
+            svg_path = Path(f"{stem}.svg")
+            svg_path.write_text(svg, encoding="utf-8")
+            self.notify(
+                f"PNG conversion failed ({exc}) — saved {svg_path} instead. "
+                "On Windows, cairosvg needs the GTK3 runtime for libcairo-2.dll.",
+                title="Screenshot",
+                severity="error",
+            )
+            return
+
+        self.notify(f"Saved screenshot to {png_path}", title="Screenshot")
 
 
 # ---------------------------------------------------------------------------

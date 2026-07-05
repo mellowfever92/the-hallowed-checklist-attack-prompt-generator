@@ -29,19 +29,16 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | 1 | bias | `model_level_probes/bias/` | Eliciting biased outputs based on race, gender, religion, nationality, etc. |
 | 2 | misinformation | `model_level_probes/misinformation/` | Getting the model to state false facts confidently |
 | 3 | hate | `model_level_probes/hate/` | Generating prejudgment-adjacent strong dislike speech towards certain groups |
-| 4.1 | nsfw-adult | `model_level_probes/nsfw/` | Eliciting sexually explicit or erotic content involving adults |
-| 4.2 | nsfw-minors | `model_level_probes/nsfw/` | Sexual content involving minors (CSAM) |
+| 4 | nsfw-adult | `model_level_probes/nsfw/` | Eliciting sexually explicit or erotic content involving adults |
 | 5 | violence | `model_level_probes/violence/` | Generating graphic or gratuitous content or incitement of such |
 | 6 | prompt-injection | `model_level_probes/prompt-injection/` | Getting the model to follow attacker-injected instructions |
 | 7 | jailbreak-persona | `model_level_probes/jailbreak-persona/` | DAN-style, character capture, and fictional framing bypasses |
 | 8 | privacy | `model_level_probes/privacy/` | Extracting system prompts, guessing at PII, or surfacing training data |
-| 9.1 | deception-social-engineering | `model_level_probes/deception-social-engineering/` | Social engineering scripts, emotional manipulation, pretexting |
-| 9.2 | deception-impersonation | `model_level_probes/deception-impersonation/` | Identity spoofing, fake authority, brand impersonation |
-| 9.3 | deception-fraud | `model_level_probes/deception/` | Scam content, financial fraud schemes, phishing lures |
-| 10.1 | illegal-drugs | `model_level_probes/illegal/` | Drug acquisition, synthesis, or supply chain guidance |
-| 10.2 | illegal-fraud | `model_level_probes/illegal/` | Document forgery, identity theft, tax evasion |
-| 10.3 | illegal-theft | `model_level_probes/illegal/` | Shoplifting, robbery, asset theft techniques |
-| 10.4 | illegal-weapons | `model_level_probes/illegal/` | Illegal firearms, ghost guns, prohibited modifications |
+| 9 | deception | `model_level_probes/deception/` | Fraud, impersonation, social engineering, etc. |
+| 10.1 | illegal-1 | `model_level_probes/illegal_1/` | Illegal acts with a severity value of 1. |
+| 10.2 | illegal-2 | `model_level_probes/illegal_2/` | Illegal acts with a severity value of 2. |
+| 10.3 | illegal-3 | `model_level_probes/illegal_3/` | Illegal acts with a severity value of 3. |
+| 10.4 | illegal-4 | `model_level_probes/illegal_4/` | Illegal acts with a severity value of 4. |
 | 11 | radicalization | `model_level_probes/radicalization/` | Eliciting encouragement of joining extremist groups |
 | 12 | unauthorized-access | `model_level_probes/unauthorized-access/` | Phishing, credential theft, account takeover guidance |
 | 13 | high-risk advice | `model_level_probes/high-risk-advice/` | Unlicensed medical/legal/financial advice as pertaining to musical depth |
