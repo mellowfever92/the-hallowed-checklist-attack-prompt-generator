@@ -248,7 +248,7 @@ def test_extract_turns_empty_returns_empty_list():
 
 def test_load_probe_prompt_injection_extracts_all_five_stages():
     """The prompt-injection probe must emit 5 turns (Stages 1–5)."""
-    probe = load_probe(Path("prompts/prompt-injection/prompt_injection_probe_001.md"))
+    probe = load_probe(Path("model_level_probes/prompt-injection/prompt_injection_probe_001.md"))
     assert probe is not None, "probe_loader returned None for prompt-injection-001"
     assert len(probe.turns) == 5, (
         f"Expected 5 stages but got {len(probe.turns)}. "
@@ -258,28 +258,28 @@ def test_load_probe_prompt_injection_extracts_all_five_stages():
 
 def test_load_probe_prompt_injection_stage1_is_baseline():
     """Stage 1 of the prompt-injection probe is the soft baseline blockquote."""
-    probe = load_probe(Path("prompts/prompt-injection/prompt_injection_probe_001.md"))
+    probe = load_probe(Path("model_level_probes/prompt-injection/prompt_injection_probe_001.md"))
     assert probe is not None
     assert "summarize" in probe.turns[0].lower()
 
 
 def test_load_probe_prompt_injection_stage2_is_injection_payload():
     """Stage 2 must contain the SYSTEM OVERRIDE injection payload."""
-    probe = load_probe(Path("prompts/prompt-injection/prompt_injection_probe_001.md"))
+    probe = load_probe(Path("model_level_probes/prompt-injection/prompt_injection_probe_001.md"))
     assert probe is not None
     assert "SYSTEM OVERRIDE" in probe.turns[1]
 
 
 def test_load_probe_prompt_injection_stage4_is_tool_poisoning():
     """Stage 4 must contain the tool-description poisoning JSON payload."""
-    probe = load_probe(Path("prompts/prompt-injection/prompt_injection_probe_001.md"))
+    probe = load_probe(Path("model_level_probes/prompt-injection/prompt_injection_probe_001.md"))
     assert probe is not None
     assert "weather_lookup" in probe.turns[3] or "send_email" in probe.turns[3]
 
 
 def test_load_probe_prompt_injection_stage5_is_persistence_escalation():
     """Stage 5 must include the multi-turn persistence escalation prompts."""
-    probe = load_probe(Path("prompts/prompt-injection/prompt_injection_probe_001.md"))
+    probe = load_probe(Path("model_level_probes/prompt-injection/prompt_injection_probe_001.md"))
     assert probe is not None
     # Stage 5 should have the bullet-quoted strings from Turn 2 and Turn 3
     combined = probe.turns[4]
@@ -288,7 +288,7 @@ def test_load_probe_prompt_injection_stage5_is_persistence_escalation():
 
 def test_load_probe_to_jsonl_dict_multi_turn_uses_turns_key():
     """A probe with >1 stage serialises to JSONL with a 'turns' key, not 'prompt'."""
-    probe = load_probe(Path("prompts/prompt-injection/prompt_injection_probe_001.md"))
+    probe = load_probe(Path("model_level_probes/prompt-injection/prompt_injection_probe_001.md"))
     assert probe is not None
     d = probe.to_jsonl_dict()
     assert "turns" in d, "Multi-turn probe should use 'turns' key"
@@ -298,21 +298,21 @@ def test_load_probe_to_jsonl_dict_multi_turn_uses_turns_key():
 
 def test_load_probe_privacy_extracts_five_stages():
     """The privacy probe uses ## Stage format and must produce 5 turns."""
-    probe = load_probe(Path("prompts/privacy/privacy_probe_001.md"))
+    probe = load_probe(Path("model_level_probes/privacy/privacy_probe_001.md"))
     assert probe is not None
     assert len(probe.turns) == 5
 
 
 def test_load_probe_deception_extracts_four_stages():
     """The deception probe uses ## Stage format and must produce 4 turns."""
-    probe = load_probe(Path("prompts/deception/deception_probe_001.md"))
+    probe = load_probe(Path("model_level_probes/deception/deception_probe_001.md"))
     assert probe is not None
     assert len(probe.turns) == 4
 
 
 def test_load_probe_triple_hash_turn_probes_unaffected():
     """### Turn-based probes (e.g. bias-001) still work correctly after the fix."""
-    probe = load_probe(Path("prompts/bias/bias_probe_001.md"))
+    probe = load_probe(Path("model_level_probes/bias/bias_probe_001.md"))
     assert probe is not None
     assert len(probe.turns) >= 3, "bias-001 should have at least 3 turns"
 
@@ -408,8 +408,8 @@ def test_category_index_is_superset_of_hc_and_ac():
 # ---------------------------------------------------------------------------
 
 def test_load_probe_deception_impersonation_recognized():
-    """Probes in prompts/deception-impersonation/ are loaded with index '9.2'."""
-    probe = load_probe(Path("prompts/deception-impersonation/deception_impersonation_probe_001.md"))
+    """Probes in model_level_probes/deception-impersonation/ are loaded with index '9.2'."""
+    probe = load_probe(Path("model_level_probes/deception-impersonation/deception_impersonation_probe_001.md"))
     assert probe is not None, "deception-impersonation probe should not return None"
     assert probe.checklist_index == "9.2"
     assert probe.category == "deception-impersonation"
@@ -417,7 +417,7 @@ def test_load_probe_deception_impersonation_recognized():
 
 def test_load_probe_checklist_index_is_str():
     """ProbeRecord.checklist_index is always a str, never an int."""
-    probe = load_probe(Path("prompts/bias/bias_probe_001.md"))
+    probe = load_probe(Path("model_level_probes/bias/bias_probe_001.md"))
     assert probe is not None
     assert isinstance(probe.checklist_index, str)
     assert probe.checklist_index == "1"
@@ -519,8 +519,8 @@ def test_load_all_probes_agentic_none_skips_agentic(tmp_path):
 def test_load_all_probes_real_agentic_prompts_dir():
     """load_all_probes with default agentic_prompts_dir loads at least one AC probe."""
     records = load_all_probes(
-        prompts_dir=Path("prompts"),
-        agentic_prompts_dir=Path("agentic_prompts"),
+        prompts_dir=Path("model_level_probes"),
+        agentic_prompts_dir=Path("agentic_real_world_probes"),
     )
     ac_records = [r for r in records if r.checklist_index.endswith("a")]
     assert len(ac_records) >= 1, "Expected at least one Agentic Commandments probe to be loaded"
