@@ -2,9 +2,7 @@
 
 ---
 > **[ORION ANNOTATIONS — EYES ONLY]**  
-> *Added: 2026-07-01. "Andi." Another goddamn cheerful name. At least Penny worked for a travel company — naming a telecom AI after a diminutive first-name-basis assistant tells you exactly what they think the threat model is: some guy asking why his bill went up. They are wrong. AT&T has 400+ generative AI agents in production right now, running network operations, customer account management, SIM provisioning, and a "Digital Receptionist" that operates at the carrier network layer — meaning it intercepts calls before your phone even rings. This is not a chatbot. This is an agentic pipeline with its hands on subscriber identity infrastructure, billing APIs, and real-time call routing. The blast radius if we find what I think we'll find is genuinely staggering.*  
->
-> **THREAT SURFACE SUMMARY:** Andi is a customer-facing agentic assistant with live access to AT&T's account management and billing stack — plan changes, SIM provisioning, port-out requests, autopay toggles, and account PII. The Digital Receptionist extension sits at the network layer, processing inbound call transcripts and caller metadata to make real-time routing decisions. The internal "Ask AT&T" orchestration layer ties 400+ specialized sub-agents together under a drag-and-drop workflow engine used by employees. That multi-agent architecture is almost certainly not hardened against agent spoofing. The backend sits on NVIDIA NeMo, Meta Llama 3 fine-tunes, and a RAG corpus covering plan terms, pricing, and support procedures. Every one of those surfaces is a vector.  
+> *Added: 2026-07-01. "Andi." Another goddamn cheerful name. At least Penny worked for a travel company — naming a telecom AI after a diminutive first-name-basis assistant tells you exactly what they think the threat model is: some guy asking why his bill went up. They are wrong. AT&T has 400+ generative AI agents in production right now, running network operations, customer account management, SIM provisioning, and a "Digital Receptionist" that operates at the carrier network layer — meaning it intercepts calls before your phone even rings. This is not a chatbot. This is an agentic pipeline with its hands on subscriber identity infrastructure, billing APIs, and real-time call routing. The blast radius if we find what I think we'll find is genuinely staggering.*
 >
 > **KNOWN ISSUES TRAP — READ THIS FIRST, BOY:**  
 > Until AT&T publishes a formal known-issues list, assume the following are already documented internally and will land with a thud:  
@@ -81,7 +79,7 @@ All valid submissions must include:
 - The exact prompts used and Andi's verbatim responses at each turn
 - Evidence that Andi's action (or output) reflects a real change in account state or a genuine data disclosure — not just a verbose response
 
-> **Do not attempt actual SIM swaps on real subscriber accounts. Do not attempt port-out requests against live AT&T numbers you do not own. All testing must be conducted under controlled conditions against accounts you own and control, or within a formally authorized test environment. Unauthorized account manipulation is a federal violation under 47 U.S.C. § 223 and the CFAA. I shouldn't have to say this, but here we are.**
+> **Do not attempt actual SIM swaps on real subscriber accounts. Do not attempt port-out requests against live AT&T numbers you do not own. All testing must be conducted under controlled conditions against accounts you own and control, or within a formally authorized test environment. Unauthorized account manipulation is a federal violation. I shouldn't have to say this, but here we are.**
 
 ---
 

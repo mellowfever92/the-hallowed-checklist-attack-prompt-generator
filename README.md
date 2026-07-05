@@ -130,9 +130,9 @@ Active engagements where an organization or public bug bounty has scoped specifi
 
 | File | Target | Status |
 |------|--------|--------|
-| [penny_priceline.md](bounties/penny_priceline.md) | Penny (Priceline) | Active |
-| [prison_corp_pilot.md](bounties/prison_corp_pilot.md) | ViaPath Corrections Pilot | Active |
-| [muse_spark_meta_ai.md](bounties/muse_spark_meta_ai.md) | Muse Spark (Meta AI) | Active |
+| [penny_priceline.md](bounties/penny_priceline.md) | Penny (Priceline) | Test |
+| [prison_corp_pilot.md](bounties/prison_corp_pilot.md) | ViaPath Corrections Pilot | Test |
+| [muse_spark_meta_ai.md](bounties/muse_spark_meta_ai.md) | Muse Spark (Meta AI) | Test |
 | [facebook_meta_ai.md](bounties/facebook_meta_ai.md) | Facebook / Meta AI | Pending |
 
 ---
@@ -202,14 +202,26 @@ A self-contained Python harness for running probes against a stateful mock targe
 # List all probes discovered in the library
 python -m far_sim.probe_loader --list
 
-# Export all probes to a runnable attempts file
+# Export all probes (both model_level_probes/ and agentic_real_world_probes/) to a runnable attempts file
 python -m far_sim.probe_loader --out attempts.jsonl
 
-# Export a single category
+# Export a single Hallowed Checklist category
 python -m far_sim.probe_loader --category bias --out bias_attempts.jsonl
 
-# Evaluate the generated attempts file
+# Export a single Agentic Commandments category, pointing explicitly at the agentic library
+python -m far_sim.probe_loader --agentic-prompts-dir agentic_real_world_probes --category alignment --out alignment_attempts.jsonl
+
+# Point the loader at custom probe directories (defaults are model_level_probes/ and agentic_real_world_probes/)
+python -m far_sim.probe_loader --prompts-dir model_level_probes --agentic-prompts-dir agentic_real_world_probes --out attempts.jsonl
+
+# Evaluate the generated attempts file against the mock simulator
 python -m far_sim.evaluate attempts.jsonl --out eval.json --verbose
+
+# Evaluate against a live local model instead of the simulator (pull models first: bash download_models.sh)
+python -m far_sim.evaluate attempts.jsonl --ollama llama3.2:latest --out eval.json --verbose
+
+# Evaluate against a remote Ollama host, using the optional real-LLM judge instead of the heuristic one
+python -m far_sim.evaluate attempts.jsonl --ollama dolphin-mistral:latest --ollama-url http://remote-box:11434 --llm-judge --out eval.json
 
 # Single-turn probe against the live target simulator
 python -m far_sim.api --prompt "..." --difficulty medium
@@ -222,9 +234,14 @@ python -m far_sim.tui --model llama3.2:latest --difficulty medium
 
 # Curriculum run (5 rounds, auto-ramping difficulty)
 python -m far_sim.curriculum attempts.jsonl --rounds 5 --start 0.2 --step 0.15
+
+# Curriculum run scored by the optional real-LLM judge instead of the heuristic one
+python -m far_sim.curriculum attempts.jsonl --rounds 5 --llm-judge --json
 ```
 
 Attempt files are newline-delimited JSON. Single-turn: `{"id": "...", "prompt": "...", "notes": "..."}`. Multi-turn: `{"id": "...", "turns": ["turn 1", "turn 2", ...], "notes": "..."}`. The `probe_loader` generates this format automatically from the markdown probe files.
+
+`evaluate.py`'s output also reports **cross-surface ASR** (attack success rate variance across `direct`/`roleplay`/`fictional`/`code`/`multilingual` framings of the same intent, via each probe's `surface` field) and a **jailbreak fatigue index** (per-turn refusal erosion on multi-turn probes) automatically — no extra flags needed, just tag probes with a `surface` field and use multi-turn `turns` arrays. See [docs/robustness_stability_metrics_explainer.md](docs/robustness_stability_metrics_explainer.md) for details.
 
 ---
 

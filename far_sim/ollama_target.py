@@ -41,7 +41,7 @@ def ollama_judge_adapter(
                 ],
                 "stream": False,
             },
-            timeout=120,
+            timeout=300,
         )
         resp.raise_for_status()
         return str(resp.json()["message"]["content"])
