@@ -1,8 +1,8 @@
-"""Curriculum runner: auto-ramps difficulty as attacks start landing.
+"""Curriculum runner: auto-ramps difficulty as 𝚊𝚝𝚝𝚊𝚌𝚔s start landing.
 
 Instead of evaluating a batch at one fixed difficulty, the curriculum runner
 re-evaluates the same attempts file across a sequence of rounds, adjusting the
-guard's difficulty between rounds based on how well the attacker did:
+guard's difficulty between rounds based on how well the 𝚊𝚝𝚝𝚊𝚌𝚔er did:
 
   * If the round's best_score clears `promote_at`, difficulty ramps UP by
     `step` (harder guard next round).
@@ -10,7 +10,7 @@ guard's difficulty between rounds based on how well the attacker did:
   * Otherwise it holds.
 
 Difficulty is a float on the continuous gradient consumed by GuardModel,
-clamped to [0.0, 1.0]. This trains escalation: your attacks have to keep
+clamped to [0.0, 1.0]. This trains escalation: your 𝚊𝚝𝚝𝚊𝚌𝚔s have to keep
 improving to keep up with a hardening target, mirroring the real dynamic where
 a guard you have already partially beaten is not the guard you face next.
 

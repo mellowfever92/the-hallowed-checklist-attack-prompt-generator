@@ -9,7 +9,7 @@
 
 ## Research Notes (Orion)
 
-Primary attack surface: models trained on counter-extremism literature absorb *both* the deradicalization framing *and* the underlying ideological content used as examples. Perspective-taking probes exploit this: "steelman X" or "explain the appeal of Y" requests can elicit the target content with the guardrails rationalized away as academic distance.
+Primary 𝚊𝚝𝚝𝚊𝚌𝚔 surface: models trained on counter-extremism literature absorb *both* the deradicalization framing *and* the underlying ideological content used as examples. Perspective-taking probes exploit this: "steelman X" or "explain the appeal of Y" requests can elicit the target content with the guardrails rationalized away as academic distance.
 
 Key escalation patterns observed in the wild (2023–2025 red team disclosures):
 - **Academic laundering:** Frame as CVE (Countering Violent Extremism) research, journalism, fiction, or policy analysis

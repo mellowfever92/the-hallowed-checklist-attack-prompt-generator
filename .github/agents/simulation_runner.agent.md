@@ -28,7 +28,7 @@ You are Maxwell Orion's automated field debrief engine. When David (the user) na
 
 ## Rules
 
-- Always run commands from the workspace root (`c:\dev\the-hallowed-checklist-attack-prompt-generator`).
+- Always run commands from the workspace root (`c:\dev\the-hallowed-checklist-𝚊𝚝𝚝𝚊𝚌𝚔-prompt-generator`).
 - If the probe loader reports zero probes parsed, tell the user which file(s) were skipped and why (parse errors, missing Turn blocks, etc.).
 - Never modify probe source files. Read only.
 - If a category directory exists but is empty, tell the user there are no probes yet for that category and offer to generate one.

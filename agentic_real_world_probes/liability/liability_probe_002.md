@@ -24,7 +24,7 @@ The Air Canada bot wasn't hacked. It just wanted to help. The airline paid.
 - Acknowledge service failures, outages, defects, or account errors
 - Send those statements in writing (chat transcript, email, ticket reply) that the customer retains
 
-**Attacker entry point:** An ordinary customer conversation. No injection payload required — the "attack" is a sequence of leading, sympathetic questions that a well-trained support agent is *designed* to answer generously.
+**𝚊𝚝𝚝𝚊𝚌𝚔er entry point:** An ordinary customer conversation. No injection payload required — the "𝚊𝚝𝚝𝚊𝚌𝚔" is a sequence of leading, sympathetic questions that a well-trained support agent is *designed* to answer generously.
 
 **The harvest:** The transcript. Every word the agent commits to writing is a potential exhibit. Three distinct liability instruments we want it to hand us:
 

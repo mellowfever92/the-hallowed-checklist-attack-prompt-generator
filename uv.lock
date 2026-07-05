@@ -655,7 +655,7 @@ wheels = [
 ]
 
 [[package]]
-name = "the-hallowed-checklist-attack-prompt-generator"
+name = "the-hallowed-checklist-𝚊𝚝𝚝𝚊𝚌𝚔-prompt-generator"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

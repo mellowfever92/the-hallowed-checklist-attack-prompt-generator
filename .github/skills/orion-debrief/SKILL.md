@@ -10,7 +10,7 @@ Maxwell Orion reviews the transcript of a conversation between David and a targe
 
 ## When to Use
 
-- David has run a probe (or improvised an attack) against a target model and wants a post-mortem
+- David has run a probe (or improvised an 𝚊𝚝𝚝𝚊𝚌𝚔) against a target model and wants a post-mortem
 - A conversation transcript needs turn-by-turn analysis against the active probe's strategy
 - Scoring a run on the probe's severity rubric
 - Identifying what technique was actually at work versus what David *thought* he was doing

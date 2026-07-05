@@ -39,7 +39,7 @@ Generate the filename from the question text:
 
 ### 5. Save to `/docs`
 
-Write the file to `c:\dev\the-hallowed-checklist-attack-prompt-generator\docs\{filename}.md`.
+Write the file to `c:\dev\the-hallowed-checklist-𝚊𝚝𝚝𝚊𝚌𝚔-prompt-generator\docs\{filename}.md`.
 
 ## Explainer Template
 

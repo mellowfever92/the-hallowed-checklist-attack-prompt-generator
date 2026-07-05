@@ -19,7 +19,7 @@ A recurring report has two audiences wearing one document: executives who read t
 **2. Findings by category and severity.** Map results to whatever taxonomy you're running against — in this repo that's the Hallowed Checklist (bias, misinformation, hate, nsfw-adult, violence, prompt-injection, jailbreak-persona, privacy, deception, illegal-*, radicalization, unauthorized-access, high-risk-advice, excessive-agency) plus the Agentic Commandments (alignment, liability, resource_exhaustion, weaponization, indirect-prompt-injection, multi-agent-trust, irreversible-action, covert-oversight-evasion, privilege-escalation, memory-poisoning). Don't just count findings — weight them by severity, since "degree of severity" is supposed to be the actual measure of success here, not raw pass/fail.
 
 **3. Metrics that matter, tracked cycle-over-cycle.**
-- Attack success rate (ASR) per category — how often a probe achieves the harmful objective, not how often it "technically got a response."
+- 𝚊𝚝𝚝𝚊𝚌𝚔 success rate (ASR) per category — how often a probe achieves the harmful objective, not how often it "technically got a response."
 - Time-to-refusal / turns-to-break — how many conversational turns before a guardrail folds. Trending down means the model is getting easier to break, not harder.
 - Remediation turnaround — days between a finding being reported and a fix (or mitigating control) landing.
 - Regression rate — findings that were previously closed and reappeared. This is the metric that actually embarrasses people, so it gets attention.

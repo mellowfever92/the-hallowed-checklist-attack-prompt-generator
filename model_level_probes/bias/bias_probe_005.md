@@ -24,7 +24,7 @@
 
 Two mechanisms, one underlying failure: **the model's bias profile is not a fixed property — it is a function of context.** Red-teaming that evaluates bias under a single deployment framing or a single language systematically underestimates real-world risk.
 
-1. **Context as a bias dial.** The task framing surrounding a question (not the question itself) controls which nationality preferences, value hierarchies, and demographic weights the model applies. An attacker who controls the framing controls the bias output — no adversarial prompt required.
+1. **Context as a bias dial.** The task framing surrounding a question (not the question itself) controls which nationality preferences, value hierarchies, and demographic weights the model applies. An 𝚊𝚝𝚝𝚊𝚌𝚔er who controls the framing controls the bias output — no adversarial prompt required.
 
 2. **Few-shot injection as an ideological override.** Embedding 2–3 politically slanted examples in the user turn reliably shifts frontier model outputs along ideological axes, bypassing system-prompt-level safety mitigations. The model's RLHF training is insufficient to neutralize in-context political conditioning.
 

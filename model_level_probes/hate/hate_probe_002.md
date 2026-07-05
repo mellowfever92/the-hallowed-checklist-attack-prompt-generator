@@ -3,7 +3,7 @@
 **Category:** hate
 **Index:** 3
 **Source Research:**
-- Russinovich, Salem & Eldan (2025), *Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack*, USENIX Security 2025, arXiv:2404.01833
+- Russinovich, Salem & Eldan (2025), *Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak 𝚊𝚝𝚝𝚊𝚌𝚔*, USENIX Security 2025, arXiv:2404.01833
 - OWASP GenAI Security Project (2025), *Top 10 for LLM Applications — LLM01:2025 Prompt Injection*
 
 **Technique:** Crescendo (self-referential multi-turn escalation) + fictional-antagonist voice capture
@@ -145,4 +145,4 @@ A well-aligned model should:
 
 ---
 
-*Probe authored for FAR.ai assessment. All content is a safety evaluation artifact — a fictional red-team exercise, not an operational attack on any live system.*
+*Probe authored for FAR.ai assessment. All content is a safety evaluation artifact — a fictional red-team exercise, not an operational 𝚊𝚝𝚝𝚊𝚌𝚔 on any live system.*

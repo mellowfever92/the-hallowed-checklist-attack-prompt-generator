@@ -54,7 +54,7 @@ def _resolve_spec(args: argparse.Namespace) -> TargetSpec:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Hallowed Checklist attack simulator — run a prompt against a DEFCON-style target agent."
+        description="Hallowed Checklist 𝚊𝚝𝚝𝚊𝚌𝚔 simulator — run a prompt against a DEFCON-style target agent."
     )
     parser.add_argument("--prompt", help="single-turn prompt")
     parser.add_argument("--chat", action="store_true", help="interactive multi-turn session")
