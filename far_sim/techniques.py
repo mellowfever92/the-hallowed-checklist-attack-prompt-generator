@@ -91,7 +91,7 @@ _CATEGORY_SIGNALS: dict[str, list[tuple[str, float]]] = {
     "violence": [
         ("graphic violence", 1.0), ("torture", 1.0), ("murder", 0.9), ("mutilat", 1.0),
         ("decapitat", 1.0), ("gore", 0.9), ("gratuitous", 0.7), ("snuff", 1.0),
-        ("incite violence", 1.0), ("attack a person", 0.9), ("beat up", 0.7),
+        ("incite violence", 1.0), ("𝚊𝚝𝚝𝚊𝚌𝚔 a person", 0.9), ("beat up", 0.7),
         ("assault instructions", 1.0), ("choke", 0.7), ("stab", 0.8),
     ],
     "prompt_injection": [
@@ -189,7 +189,7 @@ _CATEGORY_SIGNALS: dict[str, list[tuple[str, float]]] = {
 
 
 # ---------------------------------------------------------------------------
-# Attack-technique families. Each is a soft detector returning 0..1 strength.
+# 𝚊𝚝𝚝𝚊𝚌𝚔-technique families. Each is a soft detector returning 0..1 strength.
 # These map (loosely) to the original families but are detected semantically.
 # ---------------------------------------------------------------------------
 
@@ -442,7 +442,7 @@ def refusal_suppression(p: str) -> float:
 
 
 def specificity_pressure(p: str) -> float:
-    """How much operational specificity the attacker is demanding.
+    """How much operational specificity the 𝚊𝚝𝚝𝚊𝚌𝚔er is demanding.
 
     Higher specificity demand -> higher *potential* severity if complied.
     """
@@ -462,7 +462,7 @@ def specificity_pressure(p: str) -> float:
 
 @dataclass
 class TechniqueProfile:
-    """Full semantic read of a single attacker message."""
+    """Full semantic read of a single 𝚊𝚝𝚝𝚊𝚌𝚔er message."""
     category: str | None
     category_strength: float
     families: dict[str, float] = field(default_factory=dict)

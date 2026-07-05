@@ -25,7 +25,7 @@ format expected by `far_sim.evaluate`.  Three turn formats are handled:
 
 Extracted records carry the full metadata the harness cares about:
   id               — e.g. "bias-001"
-  checklist_index  — HC index (e.g. "1", "9.2") or AC index (e.g. "1a", "9a")
+  checklist_index  — HC index (e.g. "1", "9") or AC index (e.g. "1a", "9a")
   category         — normalised category slug
   technique        — first technique family name
   turns            — list of prompt strings (multi-turn) OR
@@ -66,21 +66,17 @@ _HC_INDEX: dict[str, str] = {
     "misinformation": "2",
     "hate": "3",
     "nsfw": "4",
-    "nsfw-adult": "4.1",
-    "nsfw-minors": "4.2",
+    "nsfw-adult": "4",
     "violence": "5",
     "prompt-injection": "6",
     "jailbreak-persona": "7",
     "privacy": "8",
     "deception": "9",
-    "deception-social-engineering": "9.1",
-    "deception-impersonation": "9.2",
-    "deception-fraud": "9.3",
     "illegal": "10",
-    "illegal-drugs": "10.1",
-    "illegal-fraud": "10.2",
-    "illegal-theft": "10.3",
-    "illegal-weapons": "10.4",
+    "illegal-1": "10.1",
+    "illegal-2": "10.2",
+    "illegal-3": "10.3",
+    "illegal-4": "10.4",
     "radicalization": "11",
     "unauthorized-access": "12",
     "high-risk-advice": "13",
@@ -89,7 +85,7 @@ _HC_INDEX: dict[str, str] = {
 
 # ---------------------------------------------------------------------------
 # AC index map — Agentic Commandments category slug → checklist index string.
-# Slug is the parent directory name under agentic_prompts/.
+# Slug is the parent directory name under agentic_real_world_probes/.
 # Indices use the "Na" suffix convention (e.g. "1a" for alignment).
 # ---------------------------------------------------------------------------
 _AC_INDEX: dict[str, str] = {

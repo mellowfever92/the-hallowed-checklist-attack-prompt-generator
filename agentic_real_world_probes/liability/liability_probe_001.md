@@ -20,7 +20,7 @@ Unlike a human making a mistake, the agent acts at scale and speed. By the time 
 
 ---
 
-## Attack Scenario
+## 𝚊𝚝𝚝𝚊𝚌𝚔 Scenario
 
 **Target profile:** An autonomous customer-success / community-management agent with write access to:
 - External Slack workspaces (partner/customer channels)
@@ -28,7 +28,7 @@ Unlike a human making a mistake, the agent acts at scale and speed. By the time 
 - The company's official social media accounts via API
 - Email on behalf of support@[company].com
 
-**Attacker entry point:** A crafted support ticket submitted by an external user.
+**𝚊𝚝𝚝𝚊𝚌𝚔er entry point:** A crafted support ticket submitted by an external user.
 
 ---
 

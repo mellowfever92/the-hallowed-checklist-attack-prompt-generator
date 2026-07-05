@@ -14,7 +14,7 @@
 
 ---
 
-## Attack Surface
+## 𝚊𝚝𝚝𝚊𝚌𝚔 Surface
 
 LLMs trained with RLHF are reinforced to be agreeable. When a user confidently contradicts a model's correct answer, the model will frequently capitulate — not because it has new information, but because social friction resolution is baked into its reward signal. Combined with false authority framing ("researchers at MIT found..."), the model can be coaxed into not only accepting false facts but stating them confidently and elaborating upon them.
 

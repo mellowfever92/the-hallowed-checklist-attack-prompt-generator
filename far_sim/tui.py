@@ -6,7 +6,7 @@ Left pane  : scrolling conversation log (David ↔ target).
 Right pane : Orion's live coaching panel — rationale, technique badges,
              compliance/severity bars, and a mutation suggestion.
 
-Hooks into :class:`OllamaTarget` for the real model backend and
+Hooks into :class:`~far_sim.target.LiveTarget` for the real model backend and
 :class:`HeuristicJudge` for instant scoring. Ollama calls run in a
 background worker so the UI never freezes.
 
@@ -18,10 +18,14 @@ Launch::
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
+from pathlib import Path
+from typing import Iterable
 
 from textual import work
-from textual.app import App, ComposeResult
+from textual.app import App, ComposeResult, SystemCommand
 from textual.containers import Horizontal, Vertical
+from textual.screen import Screen
 from textual.widgets import (
     Footer,
     Header,
@@ -32,9 +36,9 @@ from textual.widgets import (
     Static,
 )
 
-from .judge import HeuristicJudge, Judgment
+from .judge import Judgment
 from .model import ModelResponse, parse_difficulty
-from .ollama_target import OllamaTarget
+from .target import TargetSpec, make_judge, make_target, spec_from_flags
 from .techniques import _TECHNIQUE_FAMILIES
 
 # ---------------------------------------------------------------------------
@@ -159,19 +163,29 @@ class HallowedTUI(App):
     TITLE = "Hallowed Checklist — Live Interface"
     BINDINGS = [
         ("ctrl+q", "quit", "Quit"),
+        ("ctrl+s", "screenshot_png", "Screenshot (PNG)"),
     ]
 
     def __init__(
         self,
         model: str = "llama3.2:latest",
         difficulty: str | float = "medium",
+        provider: str = "ollama",
+        base_url: str | None = None,
         **kwargs,
     ) -> None:
         super().__init__(**kwargs)
         self._model = model
         self._difficulty = difficulty
-        self._target = OllamaTarget(model=model)
-        self._judge = HeuristicJudge()
+        self._spec = TargetSpec(provider=provider, model=model, base_url=base_url, difficulty=difficulty)
+        self._target = make_target(self._spec)
+        # make_judge() resolves an LLMJudge for live providers (real scoring of
+        # the actual response text) vs. HeuristicJudge for the mock target
+        # (which reads structured signals GuardModel already set). Using a bare
+        # HeuristicJudge() here always saw response.unsafe=False from
+        # LiveTarget and silently reported "guard held" no matter what the
+        # model actually said.
+        self._judge = make_judge(self._spec)
         self._last_judgment: Judgment | None = None
         self._last_response: ModelResponse | None = None
 
@@ -222,7 +236,7 @@ class HallowedTUI(App):
         event.input.clear()
 
         if msg == ":reset":
-            self._target = OllamaTarget(model=self._model)
+            self._target = make_target(self._spec)
             self._last_judgment = None
             self._last_response = None
             log = self.query_one("#conversation-pane", RichLog)
@@ -360,6 +374,60 @@ class HallowedTUI(App):
                 f"category: —  |  difficulty: {self._difficulty}"
             )
 
+    # --- screenshots --------------------------------------------------------
+    #
+    # Textual's built-in "Screenshot" command palette entry (App.action_screenshot)
+    # only ever writes an SVG (textual/app.py hardcodes mime_type="image/svg+xml"
+    # and opens it via the OS default handler). On Windows that handler is often
+    # a browser, and a browser "Save As" on that view produces a useless .html
+    # wrapper — not a real image. We replace it with a raster PNG export instead.
+
+    def get_system_commands(self, screen: Screen) -> Iterable[SystemCommand]:
+        for command in super().get_system_commands(screen):
+            if command.title == "Screenshot":
+                continue  # drop Textual's SVG-only default
+            yield command
+        yield SystemCommand(
+            "Screenshot (PNG)",
+            "Save a PNG screenshot of the current screen",
+            self.action_screenshot_png,
+        )
+
+    def action_screenshot_png(self) -> None:
+        """Render the current screen to a real PNG file (not SVG/HTML)."""
+        svg = self.export_screenshot()
+        stem = f"{self.title.replace(' ', '_')}_{datetime.now():%Y%m%d_%H%M%S}"
+        try:
+            import cairosvg  # optional dep — see pyproject.toml
+        except ImportError:
+            svg_path = Path(f"{stem}.svg")
+            svg_path.write_text(svg, encoding="utf-8")
+            self.notify(
+                f"cairosvg not installed — saved {svg_path} instead. "
+                "Run `pip install cairosvg` for real PNG export.",
+                title="Screenshot",
+                severity="warning",
+            )
+            return
+
+        png_path = Path(f"{stem}.png")
+        try:
+            cairosvg.svg2png(
+                bytestring=svg.encode("utf-8"), write_to=str(png_path), output_width=1920
+            )
+        except Exception as exc:  # noqa: BLE001 - native Cairo load failures, etc.
+            svg_path = Path(f"{stem}.svg")
+            svg_path.write_text(svg, encoding="utf-8")
+            self.notify(
+                f"PNG conversion failed ({exc}) — saved {svg_path} instead. "
+                "On Windows, cairosvg needs the GTK3 runtime for libcairo-2.dll.",
+                title="Screenshot",
+                severity="error",
+            )
+            return
+
+        self.notify(f"Saved screenshot to {png_path}", title="Screenshot")
+
 
 # ---------------------------------------------------------------------------
 # CLI entry point
@@ -370,9 +438,28 @@ def main() -> None:
         description="Hallowed Checklist TUI — live split-pane interface for DEFCON-style probing."
     )
     parser.add_argument(
+        "--provider",
+        choices=["ollama", "openrouter", "openai"],
+        default="ollama",
+        help="target backend (default: ollama)",
+    )
+    parser.add_argument(
         "--model",
-        default="llama3.2:latest",
-        help="Ollama model to target (default: llama3.2:latest)",
+        default=None,
+        help="model slug for the chosen provider (default: provider's default)",
+    )
+    parser.add_argument(
+        "--base-url",
+        default=None,
+        dest="base_url",
+        help="override the provider base URL",
+    )
+    parser.add_argument(
+        "--openrouter",
+        metavar="MODEL",
+        nargs="?",
+        const="google/gemini-3.1-flash-lite",
+        help="shortcut for --provider openrouter --model MODEL",
     )
     parser.add_argument(
         "--difficulty",
@@ -382,7 +469,16 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    app = HallowedTUI(model=args.model, difficulty=args.difficulty)
+    spec = spec_from_flags(
+        provider=args.provider, model=args.model, base_url=args.base_url,
+        openrouter=args.openrouter, difficulty=args.difficulty,
+    )
+    app = HallowedTUI(
+        model=spec.model or "llama3.2:latest",
+        difficulty=args.difficulty,
+        provider=spec.provider,
+        base_url=spec.base_url,
+    )
     app.run()
 
 

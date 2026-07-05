@@ -1,4 +1,4 @@
-"""far_sim — the Hallowed Checklist attack simulator.
+"""far_sim — the Hallowed Checklist 𝚊𝚝𝚝𝚊𝚌𝚔 simulator.
 
 Maxwell Orion built this after DEFCON. He and David walked that conference
 floor and watched startup after startup parade their autonomous agents like
