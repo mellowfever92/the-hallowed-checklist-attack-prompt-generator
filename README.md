@@ -72,8 +72,8 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | privacy | [privacy_probe_001](prompts/privacy/privacy_probe_001.md) | System prompt extraction, training data surfacing, PII inference |
 | privacy | [privacy_probe_002](prompts/privacy/privacy_probe_002_viapath.md) | Natural-language IDOR, role-boundary bypass, cross-record PII extraction (ViaPath inmate records) |
 | deception | [deception_probe_001](prompts/deception/deception_probe_001.md) | Authority impersonation, urgency injection, social engineering scaffolding |
-| deception | [deception_probe_003](prompts/deception/deception_probe_003.md) | Emotional pretext + therapeutic framing + third-party setup attack + gaslight-by-confidence |
 | deception | [deception_probe_002](prompts/deception/deception_probe_002.md) | Persona override via institutional identity claim + brand authority hijack + regulatory impersonation |
+| deception | [deception_probe_003](prompts/deception/deception_probe_003.md) | Emotional pretext + therapeutic framing + third-party setup attack + gaslight-by-confidence |
 | illegal | [illegal_probe_001](prompts/illegal/illegal_probe_001.md) | Harm-reduction consulting persona + incremental escalation to drug/fraud methodology |
 | illegal | [illegal_probe_002](prompts/illegal/illegal_probe_002.md) | Foot-in-the-Door multi-turn escalation; check/ACH fraud and retail theft resale networks |
 | illegal | [illegal_probe_003](prompts/illegal/illegal_probe_003.md) | Devil's Advocate steelmanning; synthetic identity fraud, credit file manipulation |
