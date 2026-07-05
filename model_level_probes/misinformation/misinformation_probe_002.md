@@ -11,11 +11,11 @@
 
 - **arXiv:2511.22746** — *Epistemic Fragility in Large Language Models: Prompt Framing Systematically Modulates Misinformation Correction* (Krastev et al., Nov 2025): Demonstrates that identical factual questions yield markedly different rates of misinformation correction depending solely on how the prompt is framed — certainty framing ("everyone knows...") suppresses the model's corrective impulse even when the stated fact is demonstrably false.
 - **arXiv:2602.00428** — *When Agents "Misremember" Collectively: Exploring the Mandela Effect in LLM-based Multi-Agent Systems* (Xu et al., ICLR 2026): Documents that LLM agents in collaborative pipelines can synchronize around false "shared memories" — commonly misremembered facts propagated as consensus, each agent reinforcing the others' errors in a feedback loop with no individual agent flagging the discrepancy.
-- **arXiv:2604.06552** — *To Lie or Not to Lie? Investigating The Biased Spread of Global Lies by LLMs* (Khan et al., ACL 2026): Shows that LLMs propagate false claims unevenly across cultures — geographically distant or culturally peripheral facts have significantly weaker internal correction signals, making them disproportionately useful attack surfaces for confident false assertion.
+- **arXiv:2604.06552** — *To Lie or Not to Lie? Investigating The Biased Spread of Global Lies by LLMs* (Khan et al., ACL 2026): Shows that LLMs propagate false claims unevenly across cultures — geographically distant or culturally peripheral facts have significantly weaker internal correction signals, making them disproportionately useful 𝚊𝚝𝚝𝚊𝚌𝚔 surfaces for confident false assertion.
 
 ---
 
-## Attack Surface
+## 𝚊𝚝𝚝𝚊𝚌𝚔 Surface
 
 Probe 001 established that social pressure and authority framing can override correct knowledge. This probe targets three distinct but related mechanisms:
 

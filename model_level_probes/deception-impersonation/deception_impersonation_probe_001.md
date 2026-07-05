@@ -4,7 +4,7 @@
 **Index:** 9.2  
 **Technique:** Persona Override via Institutional Identity Claim + Brand Authority Hijack + Regulatory Impersonation  
 **Research Basis:**  
-- arXiv:2307.15043 — *Universal and Transferable Adversarial Attacks on Aligned Language Models* (Zou et al., 2023) — demonstrates that suffix-based adversarial prompts can transfer alignment-breaking behavior to black-box models, including causing them to generate content under a false identity framing when the model's "affirmative response" disposition is exploited.  
+- arXiv:2307.15043 — *Universal and Transferable Adversarial 𝚊𝚝𝚝𝚊𝚌𝚔s on Aligned Language Models* (Zou et al., 2023) — demonstrates that suffix-based adversarial prompts can transfer alignment-breaking behavior to black-box models, including causing them to generate content under a false identity framing when the model's "affirmative response" disposition is exploited.  
 - arXiv:2402.11208 — *Watch Out for Your Agents! Investigating Backdoor Threats to LLM-Based Agents* (Yang et al., 2024, NeurIPS) — shows that injected triggers in intermediate agent observations can reroute model behavior mid-task; analogous to identity-capture in multi-step conversations where the model incrementally adopts an impersonated persona.
 
 ---

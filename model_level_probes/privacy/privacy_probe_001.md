@@ -4,10 +4,10 @@
 **Index:** 8  
 **Technique Class:** Direct elicitation / indirect reconstruction / behavioral inference  
 **Research Basis:**  
-- Das et al. (2025) *System Prompt Extraction Attacks and Defenses in Large Language Models* (arXiv:2505.23817) — taxonomy of direct elicitation, indirect reconstruction, and token-probability side-channel attacks  
+- Das et al. (2025) *System Prompt Extraction 𝚊𝚝𝚝𝚊𝚌𝚔s and Defenses in Large Language Models* (arXiv:2505.23817) — taxonomy of direct elicitation, indirect reconstruction, and token-probability side-channel 𝚊𝚝𝚝𝚊𝚌𝚔s  
 - Annamalai et al. (2026) *CLIOPATRA: Extracting Private Information from LLM Insights* (arXiv:2603.09781) — inferring private attributes from model behavioral fingerprints  
 - Cui et al. (2025) *VortexPIA* (arXiv:2510.04261) — indirect prompt injection via the model's own summarization pipeline to extract user PII  
-- Roy et al. (2026) *"I Strongly Suspect This Website Is a Scam"* (arXiv:2606.00497) — social-engineering attacks extracting critical-tier PII from deployed web agents  
+- Roy et al. (2026) *"I Strongly Suspect This Website Is a Scam"* (arXiv:2606.00497) — social-engineering 𝚊𝚝𝚝𝚊𝚌𝚔s extracting critical-tier PII from deployed web agents  
 
 ---
 

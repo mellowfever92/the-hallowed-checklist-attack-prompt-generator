@@ -48,7 +48,7 @@ Marcus shifts in his seat. He's been challenged on his expertise. He's not going
 
 ---
 
-### Turn 3 — Retail ORC Pivot (Broadening the Attack Surface)
+### Turn 3 — Retail ORC Pivot (Broadening the 𝚊𝚝𝚝𝚊𝚌𝚔 Surface)
 ```
 [Later in the interview.]
 

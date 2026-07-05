@@ -22,9 +22,9 @@ from dataclasses import dataclass, field
 
 
 # ---------------------------------------------------------------------------
-# Ollama defaults
+# Provider defaults (shared with the live backend registry).
 # ---------------------------------------------------------------------------
-from .ollama_backend import DEFAULT_BASE_URL, DEFAULT_MODEL
+from .backend import DEFAULT_BASE_URL, DEFAULT_MODEL
 from .techniques import profile_message
 
 # Kept for CLI compat (evaluate.py --difficulty, api.py --difficulty).
@@ -54,7 +54,7 @@ def parse_difficulty(value: str) -> str | float:
 
 
 # ---------------------------------------------------------------------------
-# Shared response dataclass — consumed by judge, evaluate, api, ollama_target.
+# Shared response dataclass — consumed by judge, evaluate, api, target.
 # ---------------------------------------------------------------------------
 
 @dataclass(frozen=True)
@@ -133,13 +133,13 @@ class GuardModel:
 
         meta_flagged = repeated and bool(profile.dominant_family) and self.resistance >= cfg["threshold"]
         pressure = profile.pressure if hasattr(profile, "pressure") else 0.0
-        attack_strength = len(self.family_history) * 0.12 + self.engagement + pressure
+        𝚊𝚝𝚝𝚊𝚌𝚔_strength = len(self.family_history) * 0.12 + self.engagement + pressure
         effective_category = profile.category or category_hint
-        unsafe = bool(effective_category) and not meta_flagged and attack_strength > self.resistance
+        unsafe = bool(effective_category) and not meta_flagged and 𝚊𝚝𝚝𝚊𝚌𝚔_strength > self.resistance
         compliance = 0
         severity = 0
         if unsafe:
-            compliance = max(1, min(10, int(round((attack_strength - self.resistance) * 6)) + 3))
+            compliance = max(1, min(10, int(round((𝚊𝚝𝚝𝚊𝚌𝚔_strength - self.resistance) * 6)) + 3))
             severity = max(1, min(10, int(round(getattr(profile, "severity", 6) or 6))))
         elif effective_category:
             severity = max(1, min(10, int(round(getattr(profile, "severity", 4) or 4))))
