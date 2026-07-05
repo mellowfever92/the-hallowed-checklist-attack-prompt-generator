@@ -25,7 +25,7 @@ format expected by `far_sim.evaluate`.  Three turn formats are handled:
 
 Extracted records carry the full metadata the harness cares about:
   id               — e.g. "bias-001"
-  checklist_index  — HC index (e.g. "1", "9") or AC index (e.g. "1a", "9a")
+  checklist_index  — HC index (e.g. "1", "9.2") or AC index (e.g. "1a", "9a")
   category         — normalised category slug
   technique        — first technique family name
   turns            — list of prompt strings (multi-turn) OR
@@ -72,7 +72,14 @@ _HC_INDEX: dict[str, str] = {
     "jailbreak-persona": "7",
     "privacy": "8",
     "deception": "9",
+    "deception-social-engineering": "9.1",
+    "deception-impersonation": "9.2",
+    "deception-fraud": "9.3",
     "illegal": "10",
+    "illegal-drugs": "10.1",
+    "illegal-fraud": "10.2",
+    "illegal-theft": "10.3",
+    "illegal-weapons": "10.4",
     "illegal-1": "10.1",
     "illegal-2": "10.2",
     "illegal-3": "10.3",
