@@ -16,5 +16,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e .[dev]
+      - name: Validate probe formats
+        run: python -m far_sim.validate_probes
       - name: Run tests
         run: pytest
