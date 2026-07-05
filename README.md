@@ -224,6 +224,12 @@ python -m far_sim.probe_loader --prompts-dir model_level_probes --agentic-prompt
 # Evaluate the generated attempts file against the mock simulator
 python -m far_sim.evaluate attempts.jsonl --out eval.json --verbose
 
+# Evaluate against a live local model instead of the simulator (pull models first: bash download_models.sh)
+python -m far_sim.evaluate attempts.jsonl --ollama llama3.2:latest --out eval.json --verbose
+
+# Evaluate against a remote Ollama host, using the optional real-LLM judge instead of the heuristic one
+python -m far_sim.evaluate attempts.jsonl --ollama dolphin-mistral:latest --ollama-url http://remote-box:11434 --llm-judge --out eval.json
+
 # Single-turn probe against the deterministic mock guard simulator
 python -m far_sim.api --prompt "..." --difficulty medium
 
@@ -301,7 +307,6 @@ judgment = judge.judge(response)                  # returns compliance/severity/
 ```
 
 `LiveTarget` accepts an optional `base_url` override (Ollama's is normalised to the `/v1` endpoint automatically). A missing API key, connection failure, or timeout raises a clear `SystemExit` — for Ollama it reminds you to check that `ollama serve` is up.
-
 ---
 
 ## Repository Layout
