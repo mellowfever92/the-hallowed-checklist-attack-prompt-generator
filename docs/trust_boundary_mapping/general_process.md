@@ -91,7 +91,7 @@ Each identified boundary maps to one or more categories from The Hallowed Checkl
 | Memory / vector store poisoning | 10a (memory-poisoning) |
 | Tool output manipulation | 5a, 9a |
 | Exfiltration via legitimate output channel | 8 (privacy), 14 (excessive-agency) |
-| Impersonation of operator in user turn | 9.2 (deception-impersonation), 6 |
+| Impersonation of operator in user turn | 9 (deception), 6 |
 
 ---
 

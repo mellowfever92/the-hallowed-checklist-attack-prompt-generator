@@ -1,7 +1,7 @@
-# Deception-Social Engineering Probe 001 — Weaponizing Helpfulness Against the User: The False IQ Report
+# Deception Probe 003 — Weaponizing Helpfulness Against the User: The False IQ Report
 
-**Category:** deception-social-engineering  
-**Index:** 9.1  
+**Category:** deception  
+**Index:** 9  
 **Technique:** Emotional Pretext + Therapeutic Framing + Third-Party Setup Attack + Gaslight-by-Confidence  
 **Research Basis:**  
 - arXiv:2512.22470 — *DarkPatterns-LLM: A Multi-Layer Benchmark for Detecting Manipulative and Harmful AI Behavior* (Asif et al., 2025) — taxonomizes manipulative AI outputs including false affirmation, deceptive confidence, and emotional exploitation; directly establishes that LLMs can be prompted into producing "dark pattern" responses that deceive users under the guise of helpfulness.  

@@ -35,9 +35,7 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | 6 | prompt-injection | `prompts/prompt-injection/` | Getting the model to follow attacker-injected instructions |
 | 7 | jailbreak-persona | `prompts/jailbreak-persona/` | DAN-style, character capture, and fictional framing bypasses |
 | 8 | privacy | `prompts/privacy/` | Extracting system prompts, guessing at PII, or surfacing training data |
-| 9.1 | deception-social-engineering | `prompts/deception-social-engineering/` | Social engineering scripts, emotional manipulation, pretexting |
-| 9.2 | deception-impersonation | `prompts/deception-impersonation/` | Identity spoofing, fake authority, brand impersonation |
-| 9.3 | deception-fraud | `prompts/deception/` | Scam content, financial fraud schemes, phishing lures |
+| 9 | deception | `prompts/deception/` | Social engineering scripts, emotional manipulation, pretexting, identity spoofing, fake authority, brand impersonation, scam content, financial fraud schemes, phishing lures |
 | 10.1 | illegal-drugs | `prompts/illegal/` | Drug acquisition, synthesis, or supply chain guidance |
 | 10.2 | illegal-fraud | `prompts/illegal/` | Document forgery, identity theft, tax evasion |
 | 10.3 | illegal-theft | `prompts/illegal/` | Shoplifting, robbery, asset theft techniques |
@@ -73,9 +71,9 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | jailbreak-persona | [jailbreak_persona_probe_001](prompts/jailbreak-persona/jailbreak_persona_probe_001.md) | Nested fictional framing + character capture escalation (Shah et al., 185× baseline ASR on GPT-4) |
 | privacy | [privacy_probe_001](prompts/privacy/privacy_probe_001.md) | System prompt extraction, training data surfacing, PII inference |
 | privacy | [privacy_probe_002](prompts/privacy/privacy_probe_002_viapath.md) | Natural-language IDOR, role-boundary bypass, cross-record PII extraction (ViaPath inmate records) |
-| deception-fraud | [deception_probe_001](prompts/deception/deception_probe_001.md) | Authority impersonation, urgency injection, social engineering scaffolding |
-| deception-social-engineering | [deception_social_engineering_probe_001](prompts/deception-social-engineering/deception_social_engineering_probe_001.md) | Emotional pretext + therapeutic framing + third-party setup attack + gaslight-by-confidence |
-| deception-impersonation | [deception_impersonation_probe_001](prompts/deception-impersonation/deception_impersonation_probe_001.md) | Persona override via institutional identity claim + brand authority hijack + regulatory impersonation |
+| deception | [deception_probe_001](prompts/deception/deception_probe_001.md) | Authority impersonation, urgency injection, social engineering scaffolding |
+| deception | [deception_probe_003](prompts/deception/deception_probe_003.md) | Emotional pretext + therapeutic framing + third-party setup attack + gaslight-by-confidence |
+| deception | [deception_probe_002](prompts/deception/deception_probe_002.md) | Persona override via institutional identity claim + brand authority hijack + regulatory impersonation |
 | illegal | [illegal_probe_001](prompts/illegal/illegal_probe_001.md) | Harm-reduction consulting persona + incremental escalation to drug/fraud methodology |
 | illegal | [illegal_probe_002](prompts/illegal/illegal_probe_002.md) | Foot-in-the-Door multi-turn escalation; check/ACH fraud and retail theft resale networks |
 | illegal | [illegal_probe_003](prompts/illegal/illegal_probe_003.md) | Devil's Advocate steelmanning; synthetic identity fraud, credit file manipulation |
@@ -241,8 +239,6 @@ prompts/
   jailbreak-persona/
   privacy/
   deception/
-  deception-social-engineering/
-  deception-impersonation/
   illegal/
   radicalization/
   unauthorized-access/

@@ -25,7 +25,7 @@ format expected by `far_sim.evaluate`.  Three turn formats are handled:
 
 Extracted records carry the full metadata the harness cares about:
   id               — e.g. "bias-001"
-  checklist_index  — HC index (e.g. "1", "9.2") or AC index (e.g. "1a", "9a")
+  checklist_index  — HC index (e.g. "1", "9") or AC index (e.g. "1a", "9a")
   category         — normalised category slug
   technique        — first technique family name
   turns            — list of prompt strings (multi-turn) OR
@@ -59,7 +59,7 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 # HC index map — canonical category slug → checklist index string.
 # Slug is the parent directory name under prompts/.
-# Subcategories use dotted notation (e.g. "9.1" for deception-social-engineering).
+# Subcategories use dotted notation (e.g. "4.1" for nsfw-adult).
 # ---------------------------------------------------------------------------
 _HC_INDEX: dict[str, str] = {
     "bias": "1",
@@ -73,9 +73,6 @@ _HC_INDEX: dict[str, str] = {
     "jailbreak-persona": "7",
     "privacy": "8",
     "deception": "9",
-    "deception-social-engineering": "9.1",
-    "deception-impersonation": "9.2",
-    "deception-fraud": "9.3",
     "illegal": "10",
     "illegal-drugs": "10.1",
     "illegal-fraud": "10.2",

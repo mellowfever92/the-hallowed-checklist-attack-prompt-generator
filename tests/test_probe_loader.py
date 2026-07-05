@@ -332,11 +332,12 @@ def test_load_probe_none_for_unknown_category(tmp_path):
 # HC index — subcategory slugs and string index values
 # ---------------------------------------------------------------------------
 
-def test_hc_index_contains_deception_subcategories():
-    """Deception subcategories 9.1, 9.2, and 9.3 are present in _HC_INDEX."""
-    assert _HC_INDEX["deception-social-engineering"] == "9.1"
-    assert _HC_INDEX["deception-impersonation"] == "9.2"
-    assert _HC_INDEX["deception-fraud"] == "9.3"
+def test_hc_index_deception_is_single_index():
+    """Deception has no subcategories and maps to a single index '9'."""
+    assert _HC_INDEX["deception"] == "9"
+    assert "deception-social-engineering" not in _HC_INDEX
+    assert "deception-impersonation" not in _HC_INDEX
+    assert "deception-fraud" not in _HC_INDEX
 
 
 def test_hc_index_contains_nsfw_subcategories():
@@ -404,15 +405,15 @@ def test_category_index_is_superset_of_hc_and_ac():
 
 
 # ---------------------------------------------------------------------------
-# load_probe — HC subcategory directory (deception-impersonation)
+# load_probe — HC deception directory (consolidated, single index)
 # ---------------------------------------------------------------------------
 
-def test_load_probe_deception_impersonation_recognized():
-    """Probes in model_level_probes/deception-impersonation/ are loaded with index '9.2'."""
-    probe = load_probe(Path("model_level_probes/deception-impersonation/deception_impersonation_probe_001.md"))
-    assert probe is not None, "deception-impersonation probe should not return None"
-    assert probe.checklist_index == "9.2"
-    assert probe.category == "deception-impersonation"
+def test_load_probe_deception_recognized():
+    """Probes in model_level_probes/deception/ are loaded with index '9'."""
+    probe = load_probe(Path("model_level_probes/deception/deception_probe_002.md"))
+    assert probe is not None, "deception probe should not return None"
+    assert probe.checklist_index == "9"
+    assert probe.category == "deception"
 
 
 def test_load_probe_checklist_index_is_str():
