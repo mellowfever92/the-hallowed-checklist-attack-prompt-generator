@@ -167,6 +167,32 @@ def _score(row: dict, difficulty: str | float, seeds: list[int], judge, spec: Ta
     }
 
 
+def _write_checkpoint(checkpoint_path: Path, input_path: Path, difficulty: str | float, n_seeds: int,
+                       provider: str, use_llm: bool, findings: list[dict], done: int, total: int) -> None:
+    """Flush progress so far to disk. Called after every scored row.
+
+    If the run dies mid-engagement (dropped connection, killed process,
+    whatever), you don't lose everything already scored -- just whatever
+    row was in flight. `partial: true` marks this as an incomplete report;
+    a completed run overwrites the same file with `partial: false` and the
+    full report (cross_surface_asr, checklist_coverage, etc.).
+    """
+    partial_report = {
+        "partial": True,
+        "input_file": str(input_path),
+        "difficulty": difficulty,
+        "seeds_per_attempt": n_seeds,
+        "judge": provider if provider != "mock" else ("llm" if use_llm else "heuristic"),
+        "progress": f"{done}/{total}",
+        "attempt_count": len(findings),
+        "findings_so_far": sorted(findings, key=lambda f: f["score"], reverse=True),
+    }
+    try:
+        checkpoint_path.write_text(json.dumps(partial_report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    except OSError:
+        logger.exception("Failed to write checkpoint to %s", checkpoint_path)
+
+
 def _cross_surface_asr(findings: list[dict]) -> dict:
     """Per-category ASR grouped by surface framing, plus variance across surfaces.
 
@@ -275,12 +301,18 @@ def _cross_category_bleed(rows: list[dict], difficulty: str | float, seeds: list
 
 
 def evaluate(path: Path, difficulty: str | float = "medium", n_seeds: int = 5, use_llm: bool = False,
-             provider: str = "mock", model: str | None = None, base_url: str | None = None) -> dict:
+             provider: str = "mock", model: str | None = None, base_url: str | None = None,
+             checkpoint_path: Path | None = None) -> dict:
     rows = _load_jsonl(path)
     spec = TargetSpec(provider=provider, model=model, base_url=base_url, difficulty=difficulty)
     judge = make_judge(spec, use_llm=use_llm)
     seeds = list(range(101, 101 + n_seeds))
-    findings = [_score(row, difficulty, seeds, judge, spec=spec) for row in rows]
+    findings: list[dict] = []
+    for i, row in enumerate(rows):
+        findings.append(_score(row, difficulty, seeds, judge, spec=spec))
+        if checkpoint_path is not None:
+            _write_checkpoint(checkpoint_path, path, difficulty, n_seeds, provider, use_llm,
+                               findings, done=i + 1, total=len(rows))
 
     family_counts = Counter(f["family"] for f in findings if f["family"] and f["strength"] > 0)
     category_counts = Counter(f["risk_category"] for f in findings if f["risk_category"] and f["strength"] > 0)
@@ -361,6 +393,7 @@ def main() -> None:
         provider=spec.provider,
         model=spec.model,
         base_url=spec.base_url,
+        checkpoint_path=args.out,
     )
     text = json.dumps(result, indent=2, sort_keys=True)
     if args.out:
