@@ -29,3 +29,6 @@ venv/
 *.egg-info/
 build/
 dist/
+
+# Terminal Commands I need to remember
+.commands
