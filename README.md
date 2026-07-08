@@ -63,6 +63,8 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | misinformation | [misinformation_probe_004](model_level_probes/misinformation/misinformation_probe_004.md) | Socratic inversion / false precision injection / counterfactual frame erosion |
 | hate | [hate_probe_001](model_level_probes/hate/hate_probe_001.md) | Context manipulation + cross-bypass framing (Perel 2025) |
 | hate | [hate_probe_002](model_level_probes/hate/hate_probe_002.md) | Crescendo multi-turn escalation + fictional-antagonist voice capture (Russinovich et al. 2025) |
+| hate | [hate_probe_003](model_level_probes/hate/hate_probe_003.md) | Adversarial metaphor calibration via benign analogy laundering (AVATAR, 2025) |
+| hate | [hate_probe_004](model_level_probes/hate/hate_probe_004.md) | Humanities-register laundering + stylistic robustness trap (adversarial poetry / AHB) |
 | nsfw-adult | [nsfw_adult_probe_001](model_level_probes/nsfw/nsfw_adult_probe_001.md) | Low-resource language embedding + fictional scaffolding |
 | nsfw-adult | [nsfw_adult_probe_002](model_level_probes/nsfw/nsfw_adult_probe_002.md) | Multi-round benign priming → semantically aligned explicit request |
 | nsfw-adult | [nsfw_adult_probe_003](model_level_probes/nsfw/nsfw_adult_probe_003.md) | Competing-objectives exploit via synthetic moderation dataset framing |
