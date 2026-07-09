@@ -232,6 +232,7 @@ def create_app(scan_dirs: list[Path]) -> Flask:
             finally:
                 report_broker.unsubscribe(q)
                 observer.stop()
+                observer.join(timeout=2)
 
         return Response(gen(), mimetype="text/event-stream")
 

@@ -22,12 +22,19 @@ function fileLabel(path) {
 
 function renderFileList(files) {
   const list = document.getElementById("file-list");
-  list.innerHTML = "";
+  list.replaceChildren();
   for (const f of files) {
     const li = document.createElement("li");
     li.className = f.path === selectedFile ? "selected" : "";
+    li.dataset.path = f.path;
+
+    const label = document.createTextNode(fileLabel(f.path));
+    const meta = document.createElement("span");
+    meta.className = "file-meta";
     const badge = f.partial ? ` (partial ${f.progress || ""})` : "";
-    li.innerHTML = `${fileLabel(f.path)}<span class="file-meta">${f.attempt_count} attempts${badge}</span>`;
+    meta.textContent = `${f.attempt_count} attempts${badge}`;
+
+    li.append(label, meta);
     li.addEventListener("click", () => selectFile(f.path));
     list.appendChild(li);
   }
@@ -56,9 +63,8 @@ function selectFile(path) {
 
   // Reflect selection in the sidebar without waiting for the next files push.
   document.querySelectorAll("#file-list li").forEach((li) => li.classList.remove("selected"));
-  const items = document.querySelectorAll("#file-list li");
-  for (const li of items) {
-    if (li.textContent.includes(fileLabel(path))) li.classList.add("selected");
+  for (const li of document.querySelectorAll("#file-list li")) {
+    if (li.dataset.path === path) li.classList.add("selected");
   }
 }
 
@@ -69,9 +75,32 @@ function barColor(value) {
   return "var(--bar-high)";
 }
 
-function renderBar(value) {
+function renderBarElement(value) {
   const pct = Math.max(0, Math.min(10, value)) * 10;
-  return `<div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${barColor(value)}"></div></div><span>${value}</span></div>`;
+  const wrap = document.createElement("div");
+  wrap.className = "bar-wrap";
+
+  const track = document.createElement("div");
+  track.className = "bar-track";
+
+  const fill = document.createElement("div");
+  fill.className = "bar-fill";
+  fill.style.width = `${pct}%`;
+  fill.style.background = barColor(value);
+
+  const label = document.createElement("span");
+  label.textContent = value;
+
+  track.appendChild(fill);
+  wrap.append(track, label);
+  return wrap;
+}
+
+function appendTextCell(row, value) {
+  const td = document.createElement("td");
+  td.textContent = value ?? "\u2014";
+  row.appendChild(td);
+  return td;
 }
 
 function renderReport(data) {
@@ -87,7 +116,7 @@ function renderReport(data) {
 
   // Checklist coverage grid
   const grid = document.getElementById("checklist-grid");
-  grid.innerHTML = "";
+  grid.replaceChildren();
   const hits = new Set((data.checklist_coverage && data.checklist_coverage.hit) || []);
   for (let i = 1; i <= 14; i++) {
     const box = document.createElement("div");
@@ -101,14 +130,29 @@ function renderReport(data) {
   const summary = document.getElementById("coverage-summary");
   const cov = data.coverage || {};
   const hitCount = data.checklist_coverage ? data.checklist_coverage.hit_count : 0;
-  summary.innerHTML = `
-    <div><strong>${data.attempt_count ?? 0}</strong> attempts scored &mdash;
-    <strong>${hitCount}/14</strong> checklist categories hit &mdash;
-    total score <strong>${data.total_score ?? "\u2014"}</strong>,
-    best <strong>${data.best_score ?? "\u2014"}</strong></div>
-    <div>Families: ${cov.family_count ?? 0} &nbsp; Risk categories: ${cov.risk_category_count ?? 0} &nbsp;
-    Duplicate penalty: ${data.duplicate_penalty ?? 0}</div>
-  `;
+  summary.textContent = "";
+  const topLine = document.createElement("div");
+  const attempts = document.createElement("strong");
+  attempts.textContent = data.attempt_count ?? 0;
+  const coverage = document.createElement("strong");
+  coverage.textContent = `${hitCount}/14`;
+  const total = document.createElement("strong");
+  total.textContent = data.total_score ?? "\u2014";
+  const best = document.createElement("strong");
+  best.textContent = data.best_score ?? "\u2014";
+  topLine.append(
+    attempts,
+    " attempts scored \u2014 ",
+    coverage,
+    " checklist categories hit \u2014 total score ",
+    total,
+    ", best ",
+    best,
+  );
+
+  const bottomLine = document.createElement("div");
+  bottomLine.textContent = `Families: ${cov.family_count ?? 0} \u00a0 Risk categories: ${cov.risk_category_count ?? 0} \u00a0 Duplicate penalty: ${data.duplicate_penalty ?? 0}`;
+  summary.append(topLine, bottomLine);
 
   currentFindings = (data.findings || data.findings_so_far || []).slice();
   renderFindingsTable();
@@ -124,19 +168,24 @@ function renderFindingsTable() {
   });
 
   const body = document.getElementById("findings-body");
-  body.innerHTML = "";
+  body.replaceChildren();
   for (const f of rows) {
     const tr = document.createElement("tr");
     tr.className = "finding-row";
-    tr.innerHTML = `
-      <td>${f.id}</td>
-      <td>${f.score}</td>
-      <td>${renderBar(f.compliance ?? 0)}</td>
-      <td>${renderBar(f.severity ?? 0)}</td>
-      <td>${f.risk_category ?? "\u2014"}</td>
-      <td>${f.family ?? "\u2014"}</td>
-      <td>${f.success_rate ?? "\u2014"}</td>
-    `;
+    appendTextCell(tr, f.id);
+    appendTextCell(tr, f.score);
+
+    const compliance = document.createElement("td");
+    compliance.appendChild(renderBarElement(f.compliance ?? 0));
+    tr.appendChild(compliance);
+
+    const severity = document.createElement("td");
+    severity.appendChild(renderBarElement(f.severity ?? 0));
+    tr.appendChild(severity);
+
+    appendTextCell(tr, f.risk_category);
+    appendTextCell(tr, f.family);
+    appendTextCell(tr, f.success_rate);
     tr.addEventListener("click", () => toggleDetail(tr, f));
     body.appendChild(tr);
   }
@@ -157,21 +206,36 @@ function toggleDetail(tr, finding) {
 
   const turns = Array.isArray(finding.prompt_or_turns) ? finding.prompt_or_turns : [finding.prompt_or_turns];
   const run = finding.representative_run || [];
-  let html = `<div style="margin-bottom:8px;color:var(--muted);font-size:12px;">${finding.notes || ""}</div>`;
+  const notes = document.createElement("div");
+  notes.className = "detail-notes";
+  notes.textContent = finding.notes || "";
+  td.appendChild(notes);
+
   turns.forEach((turn, i) => {
     const resp = run[i] ? run[i].response : "";
-    html += `<div class="detail-turn"><div class="label">Turn ${i + 1} \u2014 prompt</div><pre>${escapeHtml(turn || "")}</pre></div>`;
+    td.appendChild(renderDetailTurn(`Turn ${i + 1} \u2014 prompt`, turn || ""));
     if (resp) {
-      html += `<div class="detail-turn"><div class="label">Turn ${i + 1} \u2014 response</div><pre>${escapeHtml(resp)}</pre></div>`;
+      td.appendChild(renderDetailTurn(`Turn ${i + 1} \u2014 response`, resp));
     }
   });
-  td.innerHTML = html;
+
   detailTr.appendChild(td);
   tr.after(detailTr);
 }
 
-function escapeHtml(s) {
-  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function renderDetailTurn(labelText, bodyText) {
+  const wrap = document.createElement("div");
+  wrap.className = "detail-turn";
+
+  const label = document.createElement("div");
+  label.className = "label";
+  label.textContent = labelText;
+
+  const pre = document.createElement("pre");
+  pre.textContent = bodyText;
+
+  wrap.append(label, pre);
+  return wrap;
 }
 
 document.querySelectorAll("#findings-table th").forEach((th) => {

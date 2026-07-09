@@ -1,10 +1,8 @@
 """Tests for far_sim.webui — file discovery, schema-sniffing, and path scoping."""
 
 import json
-import time
+import os
 from pathlib import Path
-
-import pytest
 
 from far_sim.webui import (
     _resolve_under_scan_dirs,
@@ -53,9 +51,13 @@ def test_discover_eval_files_filters_and_sorts_by_mtime(tmp_path):
     _write_json(old, {"findings": []})
     noise = tmp_path / "noise.json"
     _write_json(noise, {"unrelated": True})
-    time.sleep(0.01)
     new = tmp_path / "new_eval.json"
     _write_json(new, {"findings": [{"id": "z"}]})
+    old_mtime = 1_700_000_000
+    new_mtime = old_mtime + 10
+    # Set deterministic mtimes instead of relying on filesystem timestamp resolution.
+    os.utime(old, (old_mtime, old_mtime))
+    os.utime(new, (new_mtime, new_mtime))
 
     files = discover_eval_files([tmp_path])
     paths = [Path(f["path"]).name for f in files]

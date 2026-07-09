@@ -99,6 +99,7 @@ tr.finding-row { cursor: pointer; }
 tr.finding-row:hover { background: #20242f; }
 
 tr.detail-row td { background: #171921; }
+.detail-notes { margin-bottom: 8px; color: var(--muted); font-size: 12px; }
 .detail-turn { margin-bottom: 10px; padding: 10px; border-left: 3px solid var(--accent); background: #1a1d26; border-radius: 4px; }
 .detail-turn .label { font-size: 11px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
 .detail-turn pre { white-space: pre-wrap; word-break: break-word; margin: 0; font-family: inherit; font-size: 12px; }
