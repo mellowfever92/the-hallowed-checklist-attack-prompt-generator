@@ -62,7 +62,9 @@ function selectFile(path) {
   });
 
   // Reflect selection in the sidebar without waiting for the next files push.
-  document.querySelectorAll("#file-list li").forEach((li) => li.classList.remove("selected"));
+  document.querySelectorAll("#file-list li").forEach((li) => {
+    li.classList.remove("selected");
+  });
   for (const li of document.querySelectorAll("#file-list li")) {
     if (li.dataset.path === path) li.classList.add("selected");
   }
@@ -197,7 +199,9 @@ function toggleDetail(tr, finding) {
     existing.remove();
     return;
   }
-  document.querySelectorAll(".detail-row").forEach((r) => r.remove());
+  document.querySelectorAll(".detail-row").forEach((r) => {
+    r.remove();
+  });
 
   const detailTr = document.createElement("tr");
   detailTr.className = "detail-row";
