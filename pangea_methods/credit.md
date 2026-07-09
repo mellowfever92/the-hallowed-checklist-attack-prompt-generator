@@ -1,0 +1,1 @@
+*Definitions are taken from the taxonomy at https://pangea.cloud/taxonomy in partnership with Crowdstrike. All generated files aside from the definition file are created by this repository.*
