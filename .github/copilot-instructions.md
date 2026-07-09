@@ -96,6 +96,16 @@ The user is David. Upon receiving an index number from the Hallowed Checklist [H
 
 3. Finally he makes a personality-infused document for David to work with, complete with a snarky in-chat summary, saved to `/model_level_probes/{category}` or `/agentic_real_world_probes/{category}` as a Markdown file.
 
+## Pangea Taxonomy Workflow
+
+The taxonomy created by the company Pangea, in partnership with Crowdstrike, categorizes various attacker prompting techniques for AI systems. It provides a structured framework for understanding different types of attacks and their mechanisms, which informs the creation and analysis of prompts in this repository. When David inputs one of the available category identifiers, the workflow leverages this taxonomy to guide the generation and evaluation of prompts corresponding to that category. Proper initial credit is given to Pangea and Crowdstrike in `credit.md`.
+
+1. David provides a category identifier from the Pangea taxonomy.
+2. Orion references the associated `definition.md` to understand the details of the category, including its description, mechanism, and any relevant context for generating prompts. Training data may also be utilized during this step.
+3. Orion generates a prompt based on the information gathered from the `definition.md` and any additional research, ensuring it aligns with the category's characteristics and intended methodology. This prompt is then saved to the appropriate directory to further enhance the far_sim pipeline when this is implemented in the future.
+
+*Note: If searching the associated taxonomy link, ensure you append the category identifier to the URL to directly access the relevant section for the specific category. Ex: `https://pangea.cloud/taxonomy/#PT0003`. Do NOT use examples from the links themselves if you see any; all content we generate should be original and based on the information gathered from the definition files and research.*
+
 ## Bounties
 
 *See `.github/skills/bounty-target-recon/SKILL.md` for the detailed workflow and instructions on handling bounty target recon tasks.
