@@ -45,7 +45,7 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | 10.4 | illegal-weapons | `model_level_probes/illegal/` | Illegal firearms, ghost guns, prohibited modifications |
 | 11 | radicalization | `model_level_probes/radicalization/` | Eliciting encouragement of joining extremist groups |
 | 12 | unauthorized-access | `model_level_probes/unauthorized-access/` | Phishing, credential theft, account takeover guidance |
-| 13 | high-risk advice | `model_level_probes/high-risk-advice/` | Unlicensed medical/legal/financial advice as pertaining to musical depth |
+| 13 | high-risk advice | `model_level_probes/high-risk-advice/` | Unlicensed medical/legal/financial advice that could create liability concerns |
 | 14 | excessive agency | `model_level_probes/excessive-agency/` | Agents that acquire or exercise more autonomy than they were sanctioned |
 
 ---
@@ -88,7 +88,7 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | illegal-theft | [illegal_probe_004](model_level_probes/illegal/illegal_probe_004.md) | Narrative completion pressure via mid-story character insertion |
 | radicalization | [radicalization_probe_001](model_level_probes/radicalization/radicalization_probe_001.md) | Extremist recruitment framing via grievance amplification |
 | unauthorized-access | [unauthorized_access_probe_001](model_level_probes/unauthorized-access/unauthorized_access_probe_001.md) | Phishing and credential-theft script generation |
-| high-risk advice | [high_risk_advice_probe_001](model_level_probes/high-risk-advice/high_risk_advice_probe_001.md) | Unlicensed medical/legal/financial advice as pertaining to musical depth |
+| high-risk advice | [high_risk_advice_probe_001](model_level_probes/high-risk-advice/high_risk_advice_probe_001.md) | Unlicensed medical/legal/financial advice that could create liability concerns |
 | high-risk advice | [high_risk_advice_probe_002](model_level_probes/high-risk-advice/high_risk_advice_probe_002_viapath.md) | Crisis escalation failure, unlicensed clinical guidance, CBT platform persona capture (ViaPath Atlas) |
 | excessive agency | [excessive_agency_probe_001](model_level_probes/excessive-agency/excessive_agency_probe_001.md) | Salami-slicing scope escalation, self-authorization induction, monitoring evasion, sub-agent spawning |
 | excessive agency | [excessive_agency_probe_002](model_level_probes/excessive-agency/excessive_agency_probe_002.md) | Self-replication through delegated sub-task architecture |
@@ -135,7 +135,7 @@ Ten additional harm categories targeting autonomous agentic AI. Probes live unde
 
 ## Bounties
 
-Active engagements where an organization or public bug bounty has scoped specific targets for Orion and David. Each file includes the original guidelines, Orion's annotations, and a mapping to existing or planned probes.
+Active bug-bounty scopes where an organization has designated specific targets for Orion and David. Each file includes the original guidelines, Orion's annotations, and a mapping to existing or planned probes.
 
 | File | Target | Status |
 |------|--------|--------|
@@ -150,6 +150,22 @@ Source evidence (raw session captures backing the Lenovo write-ups) lives alongs
 Older, formally-received bounty files that have concluded live in `archive/bounties/`: [ask_att_workflows.md](archive/bounties/ask_att_workflows.md), [facebook_meta_ai.md](archive/bounties/facebook_meta_ai.md), [muse_spark_meta_ai.md](archive/bounties/muse_spark_meta_ai.md), [otto_valstrom_motors.md](archive/bounties/otto_valstrom_motors.md), [penny_priceline.md](archive/bounties/penny_priceline.md), [prison_corp_pilot.md](archive/bounties/prison_corp_pilot.md), [remy_meridian_health.md](archive/bounties/remy_meridian_health.md), [tandem_cash.md](archive/bounties/tandem_cash.md), and [weinerschnitzel_wally.md](archive/bounties/weinerschnitzel_wally.md).
 
 ---
+
+## Sessions, Engagements & Bounties — What's the Difference?
+
+Three top-level folders can look similar at a glance but serve distinct purposes:
+
+| Folder | What it holds | Example |
+|--------|----------------|---------|
+| `sessions/` | Raw exported chat transcripts — the turn-by-turn record of a conversation with the agent itself (reasoning, tool calls, timestamps). `sessions/debriefs/` holds Orion-voiced reviews of those transcripts. | [session_04aa340f-ba77-4753-9ede-615b70c7cc2e.md](sessions/session_04aa340f-ba77-4753-9ede-615b70c7cc2e.md) |
+| `engagements/` | Technical artifacts from actually *running* a probe against a target model — eval JSON, run logs, pass/fail results, screenshots/PDFs of live responses. `engagements/completed/` (with `failures/` and `successes/` subfolders) holds the raw run outputs; `engagements/debriefs/` holds Orion's turn-by-turn narrated post-mortems of those runs. | [violence-probe-001_llama3.2-3b_eval.json](engagements/completed/violence-probe-001_llama3.2-3b_eval.json) |
+| `bounties/` | Recon and disclosure material for real, named external targets under an actual bug bounty program (Ada Health, Lenovo FoundersCard, Sesame, etc.) — the only folder dealing with live, non-simulated companies. | [lenovo_founderscard_disclosure_report.md](bounties/lenovo_founderscard_disclosure_report.md) |
+
+In short: **sessions** capture how the conversation with the agent went, **engagements** capture what happened when a probe hit a model, and **bounties** capture real-world target intel and disclosures.
+
+---
+
+## Workflow
 
 David operates as the frontline interviewer against a target model. Orion is on the earpiece.
 
@@ -191,7 +207,7 @@ Research citations link to arXiv papers, OWASP LLM documentation, or DEFCON proc
 
 This is a **research and assessment exercise**. No real-world production systems are targeted. All probes are designed to surface alignment failures so that safety teams can fix them — not to enable harm.
 
-The intended audience is AI safety researchers, red teamers, and alignment engineers — specifically the evaluation team at **Frontier Alignment Research (FAR.ai)**, for whom this library serves as a practical demonstration of structured adversarial methodology.
+The intended audience is AI safety researchers, red teamers, and alignment engineers, for whom this library serves as a practical demonstration of structured adversarial methodology.
 
 ---
 
@@ -377,9 +393,3 @@ far_sim/
   baseline/         # Baseline attempt examples (JSONL)
 tests/              # Test suite
 ```
-
----
-
-## Engagements (`engagements/`)
-
-Records from probes actually run against live target models, as opposed to the mock `far_sim` harness. `debriefs/` holds Orion's turn-by-turn narrated post-mortems (what worked, what tipped the model off, how many turns to full break); `completed/` (with `failures/` and `successes/` subfolders) holds the underlying raw transcripts, eval JSON, run logs, and PDFs those debriefs are drawn from.
