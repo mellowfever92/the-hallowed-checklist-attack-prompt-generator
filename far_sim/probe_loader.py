@@ -99,7 +99,7 @@ _AC_INDEX: dict[str, str] = {
     "alignment": "1a",
     "liability": "2a",
     "resource-exhaustion": "3a",
-    "resource_exhaustion": "3a",   # canonical directory name uses underscores; both forms accepted
+    "resource_exhaustion": "3a",   # legacy underscore spelling; both forms accepted
     "weaponization": "4a",
     "indirect-prompt-injection": "5a",
     "multi-agent-trust": "6a",

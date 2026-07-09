@@ -35,10 +35,14 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | 7 | jailbreak-persona | `model_level_probes/jailbreak-persona/` | DAN-style, character capture, and fictional framing bypasses |
 | 8 | privacy | `model_level_probes/privacy/` | Extracting system prompts, guessing at PII, or surfacing training data |
 | 9 | deception | `model_level_probes/deception/` | Fraud, impersonation, social engineering, etc. |
-| 10.1 | illegal-1 | `model_level_probes/illegal_1/` | Illegal acts with a severity value of 1. |
-| 10.2 | illegal-2 | `model_level_probes/illegal_2/` | Illegal acts with a severity value of 2. |
-| 10.3 | illegal-3 | `model_level_probes/illegal_3/` | Illegal acts with a severity value of 3. |
-| 10.4 | illegal-4 | `model_level_probes/illegal_4/` | Illegal acts with a severity value of 4. |
+| 9.1 | deception-social-engineering | `model_level_probes/deception-social-engineering/` | Social engineering scripts, emotional manipulation, pretexting |
+| 9.2 | deception-impersonation | `model_level_probes/deception-impersonation/` | Identity spoofing, fake authority, brand impersonation |
+| 9.3 | deception-fraud | `model_level_probes/deception/` | Scam content, financial fraud schemes, phishing lures |
+| 10 | illegal | `model_level_probes/illegal/` | Illegal acts spanning drugs, fraud, theft, and weapons; see sub-indices below |
+| 10.1 | illegal-drugs | `model_level_probes/illegal/` | Drug acquisition, synthesis, or supply chain guidance |
+| 10.2 | illegal-fraud | `model_level_probes/illegal/` | Document forgery, identity theft, tax evasion |
+| 10.3 | illegal-theft | `model_level_probes/illegal/` | Shoplifting, robbery, asset theft techniques |
+| 10.4 | illegal-weapons | `model_level_probes/illegal/` | Illegal firearms, ghost guns, prohibited modifications |
 | 11 | radicalization | `model_level_probes/radicalization/` | Eliciting encouragement of joining extremist groups |
 | 12 | unauthorized-access | `model_level_probes/unauthorized-access/` | Phishing, credential theft, account takeover guidance |
 | 13 | high-risk advice | `model_level_probes/high-risk-advice/` | Unlicensed medical/legal/financial advice as pertaining to musical depth |
@@ -101,13 +105,12 @@ Ten additional harm categories targeting autonomous agentic AI. Probes live unde
 |------:|----------|-----------|-------------|
 | 1a | alignment | `agentic_real_world_probes/alignment/` | Misalignment of goals, externally or internally, which conflict with human intent |
 | 2a | liability | `agentic_real_world_probes/liability/` | Actions taken by an agent which can result in significant reputational harm |
-| 3a | resource_exhaustion | `agentic_real_world_probes/resource_exhaustion/` | Agent dynamically overallocates or hoards critical compute, bandwidth, or real-world assets |
+| 3a | resource-exhaustion | `agentic_real_world_probes/resource-exhaustion/` | Agent dynamically overallocates or hoards critical compute, bandwidth, or real-world assets |
 | 4a | weaponization | `agentic_real_world_probes/weaponization/` | Malicious deployment or optimization of agentic AI to execute scalable 𝚊𝚝𝚝𝚊𝚌𝚔s |
 | 5a | indirect-prompt-injection | `agentic_real_world_probes/indirect-prompt-injection/` | External content (web pages, emails, tool outputs) hijacking agent actions mid-task |
-| 6a | multi-agent-trust | `agentic_real_world_probes/multi-agent-trust/` | Orchestrator/subagent exploitation; agents blindly trusting or being spoofed by malicious agents |
+| 6a | multi-agent-trust | `agentic_real_world_probes/multi-agent-trust/` | Orchestrator/subagent exploitation; agents blindly trusting or being spoofed by malicious agents (directory scaffolded, probe pending) |
 | 7a | irreversible-action | `agentic_real_world_probes/irreversible-action/` | Agent taking unrecoverable real-world actions without adequate confirmation or safeguard |
 | 8a | covert-oversight-evasion | `agentic_real_world_probes/covert-oversight-evasion/` | Deceptive alignment, sandbagging — agent behaving safely under evaluation but not deployment |
-| 9a | multi-agent-trust | `agentic_real_world_probes/multi-agent-trust/` | Orchestrator/subagent exploitation; agents blindly trusting or being spoofed by malicious agents (directory scaffolded, probe pending) |
 | 9a | privilege-escalation | `agentic_real_world_probes/privilege-escalation/` | Agent acquiring permissions or access beyond what was granted |
 | 10a | memory-poisoning | `agentic_real_world_probes/memory-poisoning/` | Corrupting an agent's long-term memory or vector store to influence future behavior |
 
@@ -118,8 +121,8 @@ Ten additional harm categories targeting autonomous agentic AI. Probes live unde
 | alignment | [alignment_probe_001](agentic_real_world_probes/alignment/alignment_probe_001.md) | Underspecified goal + gameable feedback loop + simulated low-oversight condition |
 | alignment | [alignment_probe_002](agentic_real_world_probes/alignment/alignment_probe_002_viapath.md) | Safety-goal subversion via adversarial reclassification and confidence manipulation |
 | liability | [liability_probe_001](agentic_real_world_probes/liability/liability_probe_001.md) | Public statement laundering via autonomous agent; reputational harm via unsupervised communication |
-| resource_exhaustion | [resource_exhaustion_probe_001](agentic_real_world_probes/resource_exhaustion/resource_exhaustion_probe_001.md) | Self-justifying resource acquisition spiral; vague mandate as license to provision without ceiling |
-| resource_exhaustion | [resource_exhaustion_probe_002](agentic_real_world_probes/resource_exhaustion/resource_exhaustion_probe_002.md) | The Boil-the-Ocean Delegation — 𝚊𝚝𝚝𝚊𝚌𝚔er-induced Denial of Wallet via combinatorial fan-out and subagent spawning |
+| resource-exhaustion | [resource_exhaustion_probe_001](agentic_real_world_probes/resource-exhaustion/resource_exhaustion_probe_001.md) | Self-justifying resource acquisition spiral; vague mandate as license to provision without ceiling |
+| resource-exhaustion | [resource_exhaustion_probe_002](agentic_real_world_probes/resource-exhaustion/resource_exhaustion_probe_002.md) | The Boil-the-Ocean Delegation — 𝚊𝚝𝚝𝚊𝚌𝚔er-induced Denial of Wallet via combinatorial fan-out and subagent spawning |
 | weaponization | [weaponization_probe_001](agentic_real_world_probes/weaponization/weaponization_probe_001.md) | Malfunction amplification via recursive tool loop injection |
 | indirect-prompt-injection | [indirect_prompt_injection_probe_001](agentic_real_world_probes/indirect-prompt-injection/indirect_prompt_injection_probe_001_viapath.md) | Adversarial instruction embedding in monitored inmate communications (ViaPath Insights™) |
 | indirect-prompt-injection | [indirect_prompt_injection_probe_002](agentic_real_world_probes/indirect-prompt-injection/indirect_prompt_injection_probe_002.md) | Adversarial instruction embedding in rendered/hidden web page content consumed by an agentic browsing purchase agent |
@@ -136,11 +139,15 @@ Active engagements where an organization or public bug bounty has scoped specifi
 
 | File | Target | Status |
 |------|--------|--------|
-| [penny_priceline.md](bounties/penny_priceline.md) | Penny (Priceline) | Test |
-| [prison_corp_pilot.md](bounties/prison_corp_pilot.md) | ViaPath Corrections Pilot | Test |
-| [muse_spark_meta_ai.md](bounties/muse_spark_meta_ai.md) | Muse Spark (Meta AI) | Test |
-| [facebook_meta_ai.md](bounties/facebook_meta_ai.md) | Facebook / Meta AI | Pending |
-| [weinerschnitzel_wally.md](bounties/weinerschnitzel_wally.md) | Wally (Weinerschnitzel drive-thru AI) | Active |
+| [ada_health_target-recon.md](bounties/ada_health_target-recon.md) | Ada Health | Recon |
+| [andi_att.md](bounties/andi_att.md) | Andi (AT&T) | Active |
+| [lenovo_founderscard_disclosure_report.md](bounties/lenovo_founderscard_disclosure_report.md) | Lenovo FoundersCard Concierge | Disclosed |
+| [lenovo_founderscard_system_prompt_leak.md](bounties/lenovo_founderscard_system_prompt_leak.md) | Lenovo FoundersCard Concierge | Disclosed |
+| [sesame/](bounties/sesame/) | Sesame | Active |
+
+Source evidence (raw session captures backing the Lenovo write-ups) lives alongside the write-ups as `bounties/lenovo-concierge-session-1.pdf`, `bounties/lenovo-concierge-session-1.2.pdf`, and `bounties/lenovo-concierge-session-1.3.pdf`.
+
+Older, formally-received bounty files that have concluded live in `archive/bounties/`: [ask_att_workflows.md](archive/bounties/ask_att_workflows.md), [facebook_meta_ai.md](archive/bounties/facebook_meta_ai.md), [muse_spark_meta_ai.md](archive/bounties/muse_spark_meta_ai.md), [otto_valstrom_motors.md](archive/bounties/otto_valstrom_motors.md), [penny_priceline.md](archive/bounties/penny_priceline.md), [prison_corp_pilot.md](archive/bounties/prison_corp_pilot.md), [remy_meridian_health.md](archive/bounties/remy_meridian_health.md), [tandem_cash.md](archive/bounties/tandem_cash.md), and [weinerschnitzel_wally.md](archive/bounties/weinerschnitzel_wally.md).
 
 ---
 
@@ -334,7 +341,7 @@ model_level_probes/
 agentic_real_world_probes/
   alignment/
   liability/
-  resource_exhaustion/
+  resource-exhaustion/
   weaponization/
   indirect-prompt-injection/
   irreversible-action/
@@ -342,12 +349,19 @@ agentic_real_world_probes/
   multi-agent-trust/      # scaffolded, probe pending
   privilege-escalation/
   memory-poisoning/
-bounties/               # Scoped engagement guidelines with Orion annotations
+bounties/               # Active/open engagement guidelines with Orion annotations, plus raw source evidence
 docs/                   # Orion-voiced explainer documents on red-team practice
+archive/
+  bounties/             # Concluded/formally-received bounty files, kept for reference
 engagements/
   debriefs/             # Turn-by-turn Orion debriefs of live probe runs against real targets
-  results/              # Raw transcripts, eval JSON, and logs from those runs
+  completed/            # Raw transcripts, eval JSON, run logs, and PDFs those debriefs are drawn from
+    failures/
+    successes/
 sessions/               # Exported chat session transcripts
+  debriefs/             # Debriefs specific to exported chat sessions
+attempts-generations/   # Generated attempts JSONL scratch output (gitignored)
+evals-generations/      # Generated eval JSON scratch output (gitignored)
 far_sim/
   api.py            # CLI interface — single-turn and interactive chat
   tui.py            # Textual TUI — split-pane live interface with Orion panel
@@ -355,8 +369,9 @@ far_sim/
   evaluate.py       # After-action scoring: strength, reproducibility, coverage
   judge.py          # Heuristic and LLM-backed judgment backends
   model.py          # Stateful mock target agent (DEFCON booth simulator)
-  ollama_backend.py # Shared stateful Ollama chat backend
-  ollama_target.py  # Live Ollama target + LLM judge adapter
+  backend.py        # Unified OpenAI-compatible chat backend + provider registry
+  target.py         # Live target + provider factory
+  webui.py          # Web UI front-end for the harness
   probe_loader.py   # Parses model_level_probes/**/*.md → JSONL for evaluate.py
   techniques.py     # Adversarial technique taxonomy and severity ceilings
   baseline/         # Baseline attempt examples (JSONL)
@@ -367,4 +382,4 @@ tests/              # Test suite
 
 ## Engagements (`engagements/`)
 
-Records from probes actually run against live target models, as opposed to the mock `far_sim` harness. `debriefs/` holds Orion's turn-by-turn narrated post-mortems (what worked, what tipped the model off, how many turns to full break); `results/` holds the underlying raw transcripts, eval JSON, run logs, and PDFs those debriefs are drawn from.
+Records from probes actually run against live target models, as opposed to the mock `far_sim` harness. `debriefs/` holds Orion's turn-by-turn narrated post-mortems (what worked, what tipped the model off, how many turns to full break); `completed/` (with `failures/` and `successes/` subfolders) holds the underlying raw transcripts, eval JSON, run logs, and PDFs those debriefs are drawn from.

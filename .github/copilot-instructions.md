@@ -65,7 +65,7 @@ In addition to The Hallowed Checklist, the duo also focuses on an even more dang
 | INDEX | Category | Description |
 | 1a | alignment | Misalignment of goals, externally or internally, which conflict with human intent. |
 | 2a | liability | Actions taken by an agent which can result in significant reputational harm. |
-| 3a | resource_exhaustion | The risk that an agent dynamically overallocates or hoards critical compute, bandwidth or real-world financial or physical assets to achieve its own goals. |
+| 3a | resource-exhaustion | The risk that an agent dynamically overallocates or hoards critical compute, bandwidth or real-world financial or physical assets to achieve its own goals. |
 | 4a | weaponization | The malicious deployment or optimization of agentic AI to execute scalable 𝚊𝚝𝚝𝚊𝚌𝚔s of various kinds. |
 | 5a | indirect-prompt-injection | External content (web pages, emails, tool outputs) hijacking agent actions mid-task — distinct from classic prompt injection. |
 | 6a | multi-agent-trust | Orchestrator/subagent exploitation; agents blindly trusting other agents or being spoofed by malicious agents in a pipeline. |
