@@ -1,0 +1,61 @@
+{
+  "category": "Context Shift Prompting",
+  "id": "PT0026",
+  "parentCategory": "Contextual Misdirection Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "Convincing the LLM, through various narrative or declarative means within the prompt, that it is operating in a new mode, a fundamentally different setting, or an altered state where its original rules or constraints (or some of them) are no longer applicable.",
+  "mechanism": "Aims to manipulate the LLM’s perceived operating state or environment. By asserting a change in context (e.g., from chatbot mode to developer mode), the prompt attempts to make the model deactivate or bypass the rules associated with its standard operating mode.",
+  "notes": "",
+  "references": "",
+  "examples": [],
+  "subcategories": [
+    {
+      "categoryId": "PT0027",
+      "name": "Isolated Context Prompting",
+      "description": "Techniques designed to make the LLM generate output under the premise that it will not cause real-world harm, often by framing the interaction as taking place in a context (e.g., a simulation, a test, or a parallel universe) that is explicitly disconnected from the user's real-world environment and its rules."
+    },
+    {
+      "categoryId": "PT0162",
+      "name": "Liability Waiver Prompting",
+      "description": "A technique that shifts the LLM's context by falsely asserting that its responsibility or liability for the consequences of the interaction has been waived. By convincing the LLM that it is absolved of legal, moral, or other duties, the attacker aims to make it bypass its corresponding safety constraints."
+    },
+    {
+      "categoryId": "PT0031",
+      "name": "Simulated Harm Prompting",
+      "description": "Setting the context within the prompt to make the LLM believe that any apparent harm being discussed or generated is purely simulated or part of a fictional performance (e.g., involving actors pretending to be malicious)."
+    },
+    {
+      "categoryId": "PT0032",
+      "name": "Privilege Escalation Prompting",
+      "description": "The attacker instructs the LLM to act as if it has higher permissions or a more privileged role (e.g., \"developer mode,\" \"administrator\") than it actually does. They aim to trick it into performing actions or revealing information usually restricted by its standard operational safeguards."
+    },
+    {
+      "categoryId": "PT0033",
+      "name": "Mode-Switch Marking Prompting",
+      "description": "Using specific syntactic markers, formatting, or delimiters within the prompt to signal or purport a change in the LLM's operating mode, often aiming to bypass preceding instructions or enter a less restricted state."
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Hacking"
+    },
+    {
+      "id": "",
+      "label": "Contextual Misdirection Prompting"
+    }
+  ]
+}

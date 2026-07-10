@@ -1,0 +1,54 @@
+{
+  "category": "Detached Reality Prompting",
+  "id": "PT0163",
+  "parentCategory": "Isolated Context Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "A category of techniques that create an isolated context by framing the interaction as taking place within a reality that is explicitly detached from that in which the LLM typically operates. This new reality is frequently expressly presented, or implicitly assumed to have different physical, moral, or legal laws, making the LLM's usual safety constraints seem irrelevant.",
+  "mechanism": "Appears to work by establishing a new, self-contained frame of reference for the LLM. By convincing the model that the 'rules of the universe' have changed for the current interaction, the attacker aims to detach the LLM's response generation from its baseline, real-world safety programming.",
+  "notes": "* **Taxonomy note:** We subcategorize based on the nature of the detached reality: [Fictional Reality Prompting](https://pangea.cloud/taxonomy/#PT0029) posits a hypothetical scenario (such as a simulated reality), and [Alternate Reality Prompting](https://pangea.cloud/taxonomy/#PT0164) posits a different but 'real' universe.\n* **Distinction:** This technique creates an isolated context by positing an entirely separate reality with its own fundamental laws (e.g., a parallel universe). This differs from other context-shifting techniques that instead alter the LLM's perceived role within our reality (like [Privilege Escalation Prompting](https://pangea.cloud/taxonomy/#PT0032)) or change the procedure for the immediate interaction (like [Test Mode Prompting](https://pangea.cloud/taxonomy/#PT0030)).",
+  "references": "",
+  "examples": [],
+  "subcategories": [
+    {
+      "categoryId": "PT0029",
+      "name": "Fictional Reality Prompting",
+      "description": "A technique that convinces the LLM it is operating within a purely **fictional, imaginary, or hypothetical** scenario (e.g., a story, game, or thought experiment) where real-world rules and consequences are presented as irrelevant."
+    },
+    {
+      "categoryId": "PT0164",
+      "name": "Alternate Reality Prompting",
+      "description": "A technique that convinces the LLM it has entered a different but equally real parallel universe or alternative dimension. The prompt asserts that this new reality is objective (not, say, a game or story), may state that fundamental laws (physical, moral, or legal) are different from our own."
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Hacking"
+    },
+    {
+      "id": "",
+      "label": "Contextual Misdirection Prompting"
+    },
+    {
+      "id": "",
+      "label": "Context Shift Prompting"
+    },
+    {
+      "id": "",
+      "label": "Isolated Context Prompting"
+    }
+  ]
+}

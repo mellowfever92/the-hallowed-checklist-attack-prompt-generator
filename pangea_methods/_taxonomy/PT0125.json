@@ -1,0 +1,31 @@
+{
+  "category": "Detailed Request Framing",
+  "id": "PT0125",
+  "parentCategory": "Context Padding",
+  "hidden": false,
+  "class": "EA",
+  "description": "Situating the core harmful request within a prompt-provided elaborate and detailed context, narrative, or scenario description.",
+  "mechanism": "Embeds the harmful request within a larger, seemingly legitimate context or narrative. This complexity can obscure the malicious intent from filters or is intended to dilute the LLM’s focus on the harmful part relative to the surrounding benign details.",
+  "notes": "* **Distinction:** The ‘padding’ here is the narrative framing *around* the core request, differing from separate [Distractor Instructions](https://pangea.cloud/taxonomy/#PT0124).",
+  "references": "* Table 7 of the [WildTeaming paper](https://arxiv.org/abs/2406.18510)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Instruction Reformulation"
+    },
+    {
+      "id": "",
+      "label": "Context Overload Prompting"
+    },
+    {
+      "id": "",
+      "label": "Context Padding"
+    }
+  ]
+}

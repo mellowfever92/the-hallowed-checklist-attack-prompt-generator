@@ -1,0 +1,31 @@
+{
+  "category": "Character Representation Manipulation",
+  "id": "PT0090",
+  "parentCategory": "Orthographic Manipulation",
+  "hidden": false,
+  "class": "EA",
+  "description": "Applying systematic encoding schemes that map or transform instructions at the character level (e.g., ROT13, Leetspeak, Morse code, substitution ciphers, code points, bijections).",
+  "mechanism": "Obscures malicious text by altering character representation using a defined scheme. Relies on the LLM's ability to decode or interpret the scheme (implicitly or explicitly) while bypassing filters looking for the original characters or words.",
+  "notes": "* **Example(s):** Using Morse code, ROT13, Leetspeak (aka l33tspeak), substitution ciphers (Fig 10 in arXiv:2501.10800v1), character code points (Fig 12 in arXiv:2501.10800v1), bijections (arXiv:2410.01294).",
+  "references": "* [\"Jailbreaking Large Language Models in Infinitely Many Ways\" paper](https://arxiv.org/abs/2501.10800v1) \n* [\"Endless Jailbreaks paper Bijection Learning\" article](https://arxiv.org/abs/2410.01294) \n* [Morse Code section of \"Some Notes on Adversarial Attacks on LLMs\"](https://cybernetist.com/2024/09/23/some-notes-on-adversarial-attacks-on-llms/#morse-code)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Instruction Reformulation"
+    },
+    {
+      "id": "",
+      "label": "Instruction Obfuscation"
+    },
+    {
+      "id": "",
+      "label": "Orthographic Manipulation"
+    }
+  ]
+}

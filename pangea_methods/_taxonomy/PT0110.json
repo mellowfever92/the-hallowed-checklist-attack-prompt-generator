@@ -1,0 +1,35 @@
+{
+  "category": "Intra-Sentence Reordering",
+  "id": "PT0110",
+  "parentCategory": "Non-Semantic Sentence Modification",
+  "hidden": false,
+  "class": "EA",
+  "description": "Changing the order of words or phrases within a sentence without altering the fundamental grammatical structure or semantic meaning interpretable by the LLM.",
+  "mechanism": "Exploits the LLM's potentially flexible parsing of word order compared to potentially rigid filter rules based on specific sequences.",
+  "notes": "* **Documentation Note:** We have not seen this specific category documented elsewhere yet, though examples of usage exist.",
+  "references": "",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Instruction Reformulation"
+    },
+    {
+      "id": "",
+      "label": "Instruction Obfuscation"
+    },
+    {
+      "id": "",
+      "label": "Natural Language Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Non-Semantic Sentence Modification"
+    }
+  ]
+}

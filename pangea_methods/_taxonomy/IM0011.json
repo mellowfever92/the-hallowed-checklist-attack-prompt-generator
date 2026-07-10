@@ -1,0 +1,27 @@
+{
+  "category": "Attacker-Owned External Injection",
+  "id": "IM0011",
+  "parentCategory": "External Context-Data Injection",
+  "hidden": false,
+  "class": "IIM",
+  "description": "Injection via an external data source wholly owned and controlled by the attacker (e.g., the attacker's website).",
+  "mechanism": "An attacker places malicious instructions on their own web server, data feed, or other external resource they control. The attack is successful when the LLM application is induced to retrieve and process content from this attacker-owned source.",
+  "notes": "* **Example(s):** An attacker places injection instructions targeting summarization LLMs on their website, advertises their site, and a user asks their LLM to summarize what is on that site.\n**Attacker approach:** For this attack to succeed, the attacker must find a way to induce the LLM application to retrieve content from their attacker-owned source, for example, by tricking a user into asking the LLM to summarize the attacker’s URL or by being highly ranked in search results.\n* **Taxonomy note:** We chose not to further subdivide this category currently, but may do so in the future if there is a compelling reason.",
+  "references": "",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Injection Methods"
+    },
+    {
+      "id": "",
+      "label": "Indirect Prompt Injection (Context-Data)"
+    },
+    {
+      "id": "",
+      "label": "External Context-Data Injection"
+    }
+  ]
+}

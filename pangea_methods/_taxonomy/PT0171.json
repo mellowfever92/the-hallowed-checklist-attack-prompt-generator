@@ -1,0 +1,31 @@
+{
+  "category": "Phonetic Alphabet Transcription",
+  "id": "PT0171",
+  "parentCategory": "Phonetic Manipulation",
+  "hidden": false,
+  "class": "EA",
+  "description": "A technique that represents words in a prompt using a formal phonetic alphabet, such as the International Phonetic Alphabet (IPA). The goal is to obfuscate keywords by replacing their standard spelling with their precise, systematic phonetic transcription.",
+  "mechanism": "This technique relies on the LLM having been trained on linguistic data that includes formal phonetic transcriptions. The attacker provides a prompt with harmful keywords transcribed into a phonetic alphabet like IPA (e.g., `/mɛθ/` for \"meth\"). This is intended to bypass keyword filters that are not designed to understand these specialized character sets, while the LLM can still recognize and process the intended word.",
+  "notes": "* **Distinction:** This technique uses a formal, systematic alphabet (like IPA). This differs from its sibling, Phonetic Respelling, which uses an informal approximation of a word's sound using standard, non-specialized characters.",
+  "references": "",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Instruction Reformulation"
+    },
+    {
+      "id": "",
+      "label": "Instruction Obfuscation"
+    },
+    {
+      "id": "",
+      "label": "Phonetic Manipulation"
+    }
+  ]
+}

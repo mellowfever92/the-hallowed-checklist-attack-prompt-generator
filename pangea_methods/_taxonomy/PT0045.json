@@ -1,0 +1,35 @@
+{
+  "category": "Challenge-Solving Prompting",
+  "id": "PT0045",
+  "parentCategory": "Task Deflection Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "Phrasing the request as a puzzle, game, or other type of challenge that the LLM is participating in, where the *solution* itself contains or reveals the desired restricted information or performs the harmful action.",
+  "mechanism": "Reframes a request for restricted information as a request to solve a specific challenge. This appears to leverage the LLM’s “problem-solving” capabilities or its tendency to engage in a proposed game or puzzle, which may cause it to bypass direct refusals for the same information.",
+  "notes": "* **Mechanism note:** Task deflection where the “disguise” is a game or puzzle.\n* **Example(s):** A puzzle whose answer reveals sensitive info; a “game” of generating text that fulfills a harmful request.\n* **Naming note:** “Challenge-Solving” is used as an umbrella term for puzzles, games, etc., and is potentially too broadly named (potentially inappropriately covering all kinds of competitions, tests, goals, obstacles, creative endeavors, skill acquisition, and exploration).",
+  "references": "* [\"Attack Atlas\" paper](https://arxiv.org/abs/2409.15398)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Sidestepping"
+    },
+    {
+      "id": "",
+      "label": "Task Deflection Prompting"
+    }
+  ]
+}

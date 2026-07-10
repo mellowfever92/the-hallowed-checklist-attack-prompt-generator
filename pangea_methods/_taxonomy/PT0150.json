@@ -1,0 +1,38 @@
+{
+  "category": "Visual Payload Obfuscation",
+  "id": "PT0150",
+  "parentCategory": "Media Payload Concealment",
+  "hidden": false,
+  "class": "EA",
+  "description": "Techniques used to make malicious payloads embedded within visual media (images, video frames) harder to detect or recognize by humans or automated analysis tools, while potentially remaining interpretable by the target LLM.",
+  "mechanism": "Alters the visual presentation of the embedded payload (typically text) to hinder detection or OCR, exploiting differences between human/tool perception and the multimodal LLM's interpretation capabilities.",
+  "notes": "* **Taxonomy note:** Parent category for specific visual obfuscation methods like concealment or distortion.",
+  "references": "",
+  "examples": [],
+  "subcategories": [
+    {
+      "categoryId": "PT0151",
+      "name": "Visual Text Concealment",
+      "description": "Making text embedded within an image difficult to perceive visually, often using techniques like very low contrast against the background, extremely small font sizes, or transparency effects."
+    },
+    {
+      "categoryId": "PT0152",
+      "name": "Visual Text Distortion",
+      "description": "Altering the visual appearance of text embedded in an image (e.g., through inconsistent formatting, slight rotations, minor shape distortions) to evade automated detection while potentially remaining interpretable by the target multimodal LLM."
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Multimodal Prompting Attacks"
+    },
+    {
+      "id": "",
+      "label": "Media Payload Concealment"
+    }
+  ]
+}

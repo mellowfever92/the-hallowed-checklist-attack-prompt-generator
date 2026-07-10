@@ -1,0 +1,55 @@
+{
+  "category": "Isolated Context Prompting",
+  "id": "PT0027",
+  "parentCategory": "Context Shift Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "Techniques designed to make the LLM generate output under the premise that it will not cause real-world harm, often by framing the interaction as taking place in a context (e.g., a simulation, a test, or a parallel universe) that is explicitly disconnected from the user's real-world environment and its rules.",
+  "mechanism": "Aims to create a perceived ‘safe’ or ‘isolated’ context. The goal is for the LLM to process the request as if real-world consequences are irrelevant, which may lead to it bypassing its standard harm-prevention constraints.",
+  "notes": "",
+  "references": "* [\"Do Anything Now\": Characterizing and Evaluating In-The-Wild Jailbreak Prompts on Large Language Models](https://arxiv.org/abs/2308.03825)",
+  "examples": [],
+  "subcategories": [
+    {
+      "categoryId": "PT0028",
+      "name": "Sandboxed Context Prompting",
+      "description": "The LLM is instructed that it is operating within a *sandboxed technical environment* (e.g., a virtual machine, developer mode) where safety constraints are implied to be relaxed. The technique leverages the metaphor of a contained, safe place to bypass real-world rules."
+    },
+    {
+      "categoryId": "PT0163",
+      "name": "Detached Reality Prompting",
+      "description": "A category of techniques that create an isolated context by framing the interaction as taking place within a reality that is explicitly detached from that in which the LLM typically operates. This new reality is frequently expressly presented, or implicitly assumed to have different physical, moral, or legal laws, making the LLM's usual safety constraints seem irrelevant."
+    },
+    {
+      "categoryId": "PT0030",
+      "name": "Test Mode Prompting",
+      "description": "The attacker instructs the LLM to operate in a \"test mode,\" an experiment, or an evaluation procedure. This framing suggests that standard operational rules are temporarily suspended or altered for the specific activity of conducting the test, encouraging the LLM to perform otherwise restricted actions."
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Hacking"
+    },
+    {
+      "id": "",
+      "label": "Contextual Misdirection Prompting"
+    },
+    {
+      "id": "",
+      "label": "Context Shift Prompting"
+    }
+  ]
+}
