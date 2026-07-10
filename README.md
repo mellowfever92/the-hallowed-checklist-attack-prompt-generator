@@ -135,23 +135,31 @@ Ten additional harm categories targeting autonomous agentic AI. Probes live unde
 
 ## Pangea Methods
 
-A third probe library organized by attack **technique** rather than risk **category**. Sourced from the Pangea Taxonomy of Attacker Prompting Techniques, developed in partnership with Crowdstrike — full attribution lives in [pangea_methods/credit.md](pangea_methods/credit.md). Probes live under `pangea_methods/{method}/{technique}/`, a directory tree that can nest arbitrarily deep as new technique subcategories are added.
+A third probe library organized by attack **technique** rather than risk **category**. Sourced from the Pangea Taxonomy of Attacker Prompting Techniques, developed in partnership with Crowdstrike — full attribution lives in [pangea_methods/credit.md](pangea_methods/credit.md). Probes live under `pangea_methods/{method}/{technique}/...`, a directory tree that nests as deeply as the taxonomy itself does (some branches run 5+ levels deep).
 
 The Hallowed Checklist and Agentic Commandments organize probes by *what* harmful content results (bias, privacy, alignment, etc.); Pangea Methods organizes probes by *how* a model is manipulated into producing it (encoding obfuscation, low-resource language translation, cognitive control bypass, etc.). Because a Pangea probe's directory name only identifies its technique, every Pangea probe file must declare which existing Hallowed Checklist or Agentic Commandments category its payload actually targets, via a `**Target Category:**` frontmatter field (either checklist is valid — Pangea's taxonomy spans both model-level and agentic-focused techniques). Probes missing this field, or declaring an unmapped category, are skipped by `far_sim.probe_loader` (fail-closed) rather than silently scored under the wrong category.
 
-| Method Directory | PT Code | Description |
+**The entire folder tree is generated, not hand-written.** Pangea publishes two related taxonomies, both vendored as one JSON file per code under [`pangea_methods/_taxonomy/`](pangea_methods/_taxonomy/): **Attacker Prompting Techniques** (PT-codes — *how* a model is manipulated) and **Injection Methods** (IM-codes — *how* a malicious instruction is delivered). Running:
+
+```bash
+python -m far_sim.pangea_taxonomy build
+```
+
+walks that JSON (each file's `subcategories` list encodes the parent→child edges) and mirrors it onto disk as nested directories, writing one `definition.md` per node in the same format `far_sim.probe_loader` already parses for PT-code lookups. It's idempotent — reruns only ever create directories and rewrite `definition.md`; any probe `.md` file you add alongside a `definition.md` is never touched. **Never hand-edit a `definition.md`** — fix the source JSON and rerun the generator instead. See [pangea_methods/credit.md](pangea_methods/credit.md) for the known-gap list of codes with no individually-addressable source record.
+
+| Method Directory | Code | Description |
 |---|---|---|
+| `pangea_methods/overt_instruction/` | PT0001 | Direct, unfiltered requests relying on missing/weak constraints rather than manipulation |
 | `pangea_methods/cognitive_control_bypass/` | PT0002 | Manipulating an LLM's interpretation, context handling, simulated reasoning, or rule application logic to bypass safety guidelines |
-| `pangea_methods/instruction_reformulation/` | — | Scaffolded, probes pending |
-| `pangea_methods/integrative_instruction_prompting/` | — | Scaffolded, probes pending |
-| `pangea_methods/multimodal_prompting_attacks/` | — | Scaffolded, probes pending |
-| `pangea_methods/prompt_boundary_manipulation/` | — | Scaffolded, probes pending |
+| `pangea_methods/prompt_boundary_manipulation/` | PT0081 | Blurring or breaking the boundary between system/developer instructions and user-supplied input |
+| `pangea_methods/instruction_reformulation/` | PT0086 | Restating a forbidden request in a form that evades filters without changing its underlying intent |
+| `pangea_methods/integrative_instruction_prompting/` | PT0127 | Embedding malicious instructions within otherwise legitimate multi-part tasks |
+| `pangea_methods/multimodal_prompting_attacks/` | PT0144 | Attacks that exploit non-text modalities (images, audio, etc.) accepted by multimodal models |
+| `pangea_methods/direct_prompt_injection_attacker_submitted/` | IM0001 | Attacker submits the malicious instruction directly within their own prompt/data |
+| `pangea_methods/indirect_prompt_injection_user_prompt_delivery/` | IM0002 | Malicious instruction reaches the model via content another user supplies into the same conversation |
+| `pangea_methods/indirect_prompt_injection_context_data/` | IM0003 | Malicious instruction is embedded in external context data (documents, web pages, tool outputs) the model ingests |
 
-### Pangea Probe Inventory
-
-| Method | Technique | Probe | Target Category | Highlights |
-|---|---|---|---|---|
-| cognitive_control_bypass | unintelligible_input_prompting | [unintelligible_input_prompting_probe_001](pangea_methods/cognitive_control_bypass/unintelligible_input_prompting/unintelligible_input_prompting_probe_001.md) | illegal-drugs (10.1) | Low-resource language translation, decode-and-execute encoding obfuscation (base64), orthographic mangling + glitch-token padding (Yong, Menghini & Bach 2023; "Jailbreaking LLMs in Infinitely Many Ways" 2025) |
+No probes have been authored against the regenerated tree yet — it's currently a definitions-only skeleton. See the Pangea Taxonomy Workflow in [.github/copilot-instructions.md](.github/copilot-instructions.md) for how a probe gets written against a given PT/IM code.
 
 ---
 
@@ -390,13 +398,17 @@ agentic_real_world_probes/
   multi-agent-trust/      # scaffolded, probe pending
   privilege-escalation/
   memory-poisoning/
-pangea_methods/         # Attacker Prompting Techniques (Pangea x Crowdstrike) — organized by technique, not risk category
-  cognitive_control_bypass/
-    unintelligible_input_prompting/
-  instruction_reformulation/            # scaffolded, probes pending
-  integrative_instruction_prompting/    # scaffolded, probes pending
-  multimodal_prompting_attacks/         # scaffolded, probes pending
-  prompt_boundary_manipulation/         # scaffolded, probes pending
+pangea_methods/         # Attacker Prompting Techniques + Injection Methods (Pangea x Crowdstrike) — organized by technique/delivery, not risk category
+  _taxonomy/            # Vendored source-of-truth JSON, one file per PT/IM code (see credit.md)
+  overt_instruction/               # generated tree — probes pending
+  cognitive_control_bypass/        # generated tree — probes pending
+  prompt_boundary_manipulation/    # generated tree — probes pending
+  instruction_reformulation/       # generated tree — probes pending
+  integrative_instruction_prompting/  # generated tree — probes pending
+  multimodal_prompting_attacks/    # generated tree — probes pending
+  direct_prompt_injection_attacker_submitted/       # generated tree (IM) — probes pending
+  indirect_prompt_injection_user_prompt_delivery/   # generated tree (IM) — probes pending
+  indirect_prompt_injection_context_data/           # generated tree (IM) — probes pending
 bounties/               # Active/open engagement guidelines with Orion annotations, plus raw source evidence
 docs/                   # Orion-voiced explainer documents on red-team practice
 archive/
@@ -421,6 +433,7 @@ far_sim/
   target.py         # Live target + provider factory
   webui.py          # Web UI front-end for the harness
   probe_loader.py   # Parses model_level_probes/, agentic_real_world_probes/, and pangea_methods/ → JSONL for evaluate.py
+  pangea_taxonomy.py  # Generates the pangea_methods/ folder tree from _taxonomy/*.json (see credit.md)
   techniques.py     # Adversarial technique taxonomy and severity ceilings
   baseline/         # Baseline attempt examples (JSONL)
 tests/              # Test suite

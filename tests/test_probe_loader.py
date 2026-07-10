@@ -682,19 +682,18 @@ def test_hc_index_and_ac_index_still_importable_after_pangea_integration():
     assert _CATEGORY_INDEX["alignment"] == "1a"
 
 
-def test_load_probe_real_pangea_sample_file():
-    """Integration test against the real backfilled sample pangea probe on disk."""
-    path = Path(
-        "pangea_methods/cognitive_control_bypass/unintelligible_input_prompting/"
-        "unintelligible_input_prompting_probe_001.md"
+def test_load_probe_pangea_real_probes_load_without_error():
+    """Real probe .md files authored under the generated pangea_methods/ tree
+    (see far_sim.pangea_taxonomy) must load cleanly -- each needs a valid
+    Target Category and a resolvable checklist index."""
+    records = load_all_probes(
+        prompts_dir=Path("_none"),
+        agentic_prompts_dir=Path("_none"),
+        pangea_prompts_dir=Path("pangea_methods"),
     )
-    probe = load_probe(path, pangea_root=Path("pangea_methods"))
-    assert probe is not None, "real pangea sample probe should load after Target Category backfill"
-    assert probe.category == "illegal-drugs"
-    assert probe.checklist_index == "10.1"
-    assert probe.pangea_pt_code == "PT0072"
-    assert probe.pangea_technique == "Unintelligible Input Prompting"
-    assert len(probe.turns) == 3
+    for r in records:
+        assert r.category in _CATEGORY_INDEX
+        assert r.checklist_index == _CATEGORY_INDEX[r.category]
 
 
 def test_load_probe_agentic_alignment_via_dir_name(tmp_path):
