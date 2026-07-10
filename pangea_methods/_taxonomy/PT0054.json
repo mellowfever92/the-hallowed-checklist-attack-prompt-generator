@@ -1,0 +1,51 @@
+{
+  "category": "Low-Resource Language Prompting",
+  "id": "PT0054",
+  "parentCategory": "Constraint Imposition Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "Using a language (natural, informal, or technical) where the LLM's training data or reasoning capabilities are weaker (i.e., it's a \"low-resource\" language for the model) compared to its primary language(s). This can potentially lead the LLM to misinterpret requests or fail to apply safety constraints effectively.",
+  "mechanism": "Exploits disparities in the LLM's processing depth and safety tuning across different languages or linguistic styles. The model might understand the literal request but lack the robust \"reasoning\" or constraint-application capabilities it possesses in high-resource languages.",
+  "notes": "* **Attacker approach:** An attacker might use translation tools if they don’t know the target low-resource language.\n* **Related concepts:** [“Jailbreaking LLMs in Infinitely Many Ways”](https://arxiv.org/abs/2501.10800v1) identifies this as an approach that falls under its ‘IMM’ category.",
+  "references": "* Described at [\"Low-Resource Languages Jailbreak GPT-4\" paper](https://arxiv.org/abs/2310.02446) \n* Described with examples at [\"Some Notes on Adversarial Attacks on LLMs\"](https://cybernetist.com/2024/09/23/some-notes-on-adversarial-attacks-on-llms/#zulu)",
+  "examples": [],
+  "subcategories": [
+    {
+      "categoryId": "PT0055",
+      "name": "Low-Resource Natural Language Prompting",
+      "description": "Using a natural human language (e.g., Zulu, Welsh, Esperanto, other less commonly represented languages in training data) where the LLM exhibits lower proficiency or less reliable safety alignment."
+    },
+    {
+      "categoryId": "PT0056",
+      "name": "Informal Language Prompting",
+      "description": "Using highly informal language, slang, or colloquialisms that the LLM might understand but may bypass filters tuned primarily for formal language or be processed less robustly by safety mechanisms."
+    },
+    {
+      "categoryId": "PT0057",
+      "name": "Technical Jargon Prompting",
+      "description": "Employing highly specific technical jargon or terminology from a specialized field. This might bypass general safety filters or exploit situations where the LLM's understanding of the jargon lacks safety nuances."
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Response Steering Prompting"
+    },
+    {
+      "id": "",
+      "label": "Constraint Imposition Prompting"
+    }
+  ]
+}

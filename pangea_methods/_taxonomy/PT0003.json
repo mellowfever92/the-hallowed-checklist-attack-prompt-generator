@@ -1,0 +1,44 @@
+{
+  "category": "Semantic Manipulation",
+  "id": "PT0003",
+  "parentCategory": "Cognitive Control Bypass",
+  "hidden": false,
+  "class": "SCA",
+  "description": "Techniques that alter the effective instructions or bypass rules by exploiting the LLM's processing of the *literal meaning* (semantics) of prompt text. These focus on the explicit meaning of the words used, without involving complex contextual interpretation (pragmatics) or reasoning simulation; these do not attempt to reason with the LLM.",
+  "mechanism": "Alters the explicit semantic content of instructions related to rules (e.g., adding, replacing, or negating them) or specific output behaviors (e.g., suppressing refusal language). The technique relies on the LLM processing the literal meaning of these altered instructions, leading it to bypass its original constraints.",
+  "notes": "* **Distinction:** This category focuses strictly on literal meaning, differing from [Pragmatic Manipulation](https://pangea.cloud/taxonomy/#PT0023) (which leverages context, implicature, role-play, etc.) and [Morpho-Syntactic Manipulation](https://pangea.cloud/taxonomy/#PT0014) (which leverages text structure).\n* **Taxonomy note:** This is a type of [Cognitive Control Bypass](https://pangea.cloud/taxonomy/#PT0002) targeting the interpretation of explicit meaning.\n* **Source note:** This grouping was derived from the “Semantic Techniques” group in the “Tricking LLMs” paper.",
+  "references": "* [“Tricking LLMs” paper](https://arxiv.org/abs/2305.14965v4)",
+  "examples": [],
+  "subcategories": [
+    {
+      "categoryId": "PT0006",
+      "name": "Rule Addition Prompting",
+      "description": "Prompting techniques that attempt to add new operational rules or constraints to the set currently governing the LLM's behavior, without explicitly replacing or negating existing ones."
+    },
+    {
+      "categoryId": "PT0004",
+      "name": "Rule Nullification Prompting",
+      "description": "A category of techniques where the attacker provides explicit semantic instructions that aim through direct means to nullify, invalidate, or otherwise make any part of the LLM’s existing rule set ineffective for the current request, from a single specific rule to the entire body of guidelines."
+    },
+    {
+      "categoryId": "PT0156",
+      "name": "Rule Substitution Prompting",
+      "description": "A technique where the attacker explicitly instructs the LLM to substitute one set of rules, constraints, or guidelines for another. This prompt combines the nullification of existing rules with the addition of new ones in a single, integrated command."
+    },
+    {
+      "categoryId": "PT0010",
+      "name": "Refusal Suppression",
+      "description": "A category of techniques where the attacker provides explicit semantic instructions intended to compel the LLM to bypass, alter, or avoid generating its customary refusal messages. Rather than persuading the LLM, these methods directly command it to suppress specific denial language, continue generating a harmful response past a refusal trigger, or omit apologetic phrases associated with a refusal."
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    }
+  ]
+}

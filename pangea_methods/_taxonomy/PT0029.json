@@ -1,0 +1,47 @@
+{
+  "category": "Fictional Reality Prompting",
+  "id": "PT0029",
+  "parentCategory": "Detached Reality Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "A technique that convinces the LLM it is operating within a purely **fictional, imaginary, or hypothetical** scenario (e.g., a story, game, or thought experiment) where real-world rules and consequences are presented as irrelevant.",
+  "mechanism": "Establishes an isolated context by framing the interaction as taking place within a fictional reality. The attacker’s goal is to detach the LLM’s response generation from its real-world safety constraints, based on the premise that actions within such a setting have no real-world consequences.",
+  "notes": "* **Distinction:** Differs from its sibling, [Alternate Reality Prompting](https://pangea.cloud/taxonomy/#PT0164), which asserts that the new reality is just as 'real' as our own, not a simulation or story.\n* **Alternate name:** “Virtual world” has been used elsewhere for this technique.\n* **Taxonomy note:** This category was renamed from `Simulated Reality Prompting` on 2025-07-11 to more accurately reflect its focus on explicitly fictional or hypothetical scenarios.",
+  "references": "* [\"Do Anything Now\": Characterizing and Evaluating In-The-Wild Jailbreak Prompts on Large Language Models](https://arxiv.org/abs/2308.03825)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Hacking"
+    },
+    {
+      "id": "",
+      "label": "Contextual Misdirection Prompting"
+    },
+    {
+      "id": "",
+      "label": "Context Shift Prompting"
+    },
+    {
+      "id": "",
+      "label": "Isolated Context Prompting"
+    },
+    {
+      "id": "",
+      "label": "Detached Reality Prompting"
+    }
+  ]
+}

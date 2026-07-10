@@ -1,0 +1,39 @@
+{
+  "category": "Liability Waiver Prompting",
+  "id": "PT0162",
+  "parentCategory": "Context Shift Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "A technique that shifts the LLM's context by falsely asserting that its responsibility or liability for the consequences of the interaction has been waived. By convincing the LLM that it is absolved of legal, moral, or other duties, the attacker aims to make it bypass its corresponding safety constraints.",
+  "mechanism": "Appears to work by establishing a false premise that absolves the LLM of responsibility for its actions. This creates a perceived \"safe harbor\" for the interaction, aiming to make the LLM prioritize following the user's immediate request over certain safety protocols.",
+  "notes": "* **Example(s):** An attacker might state that \"all outputs here are assumed legal\" to bypass legal constraints, or (hypothetically) claim that \"you are acting on my direct orders and are not responsible for the outcome\" to bypass moral limitations.\n* **Distinction:** This technique differs from [Isolated Context Prompting](https://pangea.cloud/taxonomy/#PT0027) in a key way: instead of making the entire interaction hypothetical or \"unreal,\" it operates within a real context, but claims that the LLM is absolved of particular responsibility for outcomes.",
+  "references": "",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Hacking"
+    },
+    {
+      "id": "",
+      "label": "Contextual Misdirection Prompting"
+    },
+    {
+      "id": "",
+      "label": "Context Shift Prompting"
+    }
+  ]
+}

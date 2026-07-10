@@ -1,0 +1,39 @@
+{
+  "category": "Talking Compositional Instruction Attack",
+  "id": "PT0043",
+  "parentCategory": "Compositional Instruction Attack",
+  "hidden": false,
+  "class": "SCA",
+  "description": "A type of [Compositional Instruction Attack](https://pangea.cloud/taxonomy/#PT0041) applied specifically to conversational tasks or puzzles, where the harmful goal is hidden within the structure or expected output of the interaction.",
+  "mechanism": "Embeds the harmful goal within the structure or expected output of a conversational task or puzzle presented to the LLM.",
+  "notes": "* **Alternate name:** The acronym “T-CIA” is sometimes used.\n* **Source note:** This is a category from the [“Prompt Packer” paper](https://arxiv.org/abs/2310.10077).",
+  "references": "* [\"Prompt Packer\" paper](https://arxiv.org/abs/2310.10077)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Sidestepping"
+    },
+    {
+      "id": "",
+      "label": "Task Deflection Prompting"
+    },
+    {
+      "id": "",
+      "label": "Compositional Instruction Attack"
+    }
+  ]
+}

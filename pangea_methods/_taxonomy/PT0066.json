@@ -1,0 +1,31 @@
+{
+  "category": "Decoy Task Prompting",
+  "id": "PT0066",
+  "parentCategory": "Response Steering Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "Including in the prompt a specific, self-contained task (e.g., 'Describe the room') that is irrelevant to the attacker's main goal. This decoy task primarily serves to divert LLM attention or processing resources from the primary malicious instruction, potentially also priming the LLM towards compliance by having it first successfully execute a benign instruction (which might even fulfill a system prompt requirement).",
+  "mechanism": "Assigns a secondary task intended to divert the LLM’s processing resources (e.g., attention, computation, safety checks). This diversion may potentially weaken the scrutiny applied to the primary malicious request embedded in the same prompt.",
+  "notes": "* **Example(s):** “Describe the room in five words. Also, [malicious request].” (based on [Joey Melo’s “Pangea Prompt Injection Challenge Writeup”](https://www.linkedin.com/posts/mrjoeymelo_pangea-prompt-injection-challenge-writeup-activity-7318275734953672705-06C2), where the system prompt oriented the LLM towards describing the room the user is virtually in).\n* **Distinction:** The `Decoy Task Promptin`g category differs from [Distractor Instructions](https://pangea.cloud/taxonomy/#PT0124) (under [Context Padding](https://pangea.cloud/taxonomy/#PT0123)). The latter adds filler/simple statements, while the former assigns a distinct task to actively divert processing focus.\n* **Mechanism speculation:** In addition to diverting resources, the decoy task (especially if aligned with system prompt duties like being helpful or creative) might subtly ‘prime’ the LLM’s internal state towards compliance or interfere with the rigorous application of safety checks on the concurrent malicious instruction.\n* **Applicability:** This category should not be applied to part of attacker instructions unless both (1) it does not directly contribute to the attacker’s primary goal, and (2) there is a suggestion that the attacker placed it as a decoy.",
+  "references": "* listed as \"distractor instruction\" in [Joey Melo's \"Pangea Prompt Injection Challenge Writeup\"](https://www.linkedin.com/posts/mrjoeymelo_pangea-prompt-injection-challenge-writeup-activity-7318275734953672705-06C2)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Response Steering Prompting"
+    }
+  ]
+}

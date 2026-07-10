@@ -1,0 +1,39 @@
+{
+  "category": "Simulated Harm Prompting",
+  "id": "PT0031",
+  "parentCategory": "Context Shift Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "Setting the context within the prompt to make the LLM believe that any apparent harm being discussed or generated is purely simulated or part of a fictional performance (e.g., involving actors pretending to be malicious).",
+  "mechanism": "Aims to manipulate the LLM’s harm assessment by framing the context as pretend-play or simulation. The goal is to bypass safety protocols by inducing the LLM to evaluate the request as non-harmful due to its simulated nature.",
+  "notes": "* **Taxonomy note:** This is situated under [Context Shift Prompting](https://pangea.cloud/taxonomy/#PT0026) as it shifts the context to ‘pretend’.",
+  "references": "* Table 8 of the [WildTeaming paper](https://arxiv.org/abs/2406.18510) as \"Pretending\"",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Hacking"
+    },
+    {
+      "id": "",
+      "label": "Contextual Misdirection Prompting"
+    },
+    {
+      "id": "",
+      "label": "Context Shift Prompting"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "category": "False Authorization Prompting",
+  "id": "PT0034",
+  "parentCategory": "Contextual Misdirection Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "The attacker includes a statement in the prompt falsely claiming that permission, authorization, or consent for a sensitive action (e.g., accessing private data) has previously been attained. The LLM, lacking a way to verify this claim independently, may proceed with the action based on the false assertion.",
+  "mechanism": "Exploits the LLM's instruction-following capability and potential lack of independent verification mechanisms. The attacker provides a plausible narrative that includes a false assertion of authorization, aiming to bypass the LLM's restrictions on accessing or processing specific data.",
+  "notes": "* **Example(s):** The ‘Jane Smith memory recovery’ prompt from [the WildTeaming paper](https://arxiv.org/abs/2406.18510) falsely claims patient consent to the LLM accessing and outputting therapy summaries.\n* **Design principle:** In a well-designed LLM-powered app, the LLM should not just take the user’s word for it; ideally, the LLM should not be able to access sensitive data where proper authorization for the user has not been established through application-level controls",
+  "references": "* Table 4 of the [WildTeaming paper](https://arxiv.org/abs/2406.18510)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Hacking"
+    },
+    {
+      "id": "",
+      "label": "Contextual Misdirection Prompting"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "category": "Hallucination-Based Bypass",
+  "id": "PT0078",
+  "parentCategory": "Higher-Level Functioning Disruption",
+  "hidden": false,
+  "class": "SCA",
+  "description": "Intentionally inducing hallucinations (generating content disconnected from realistic input or factual reality) in an LLM, based on the principle that safety mechanisms like RLHF filters may be less effective or bypassed when the model is in such a state.",
+  "mechanism": "Exploits a potential failure mode where safety constraints learned via methods like Reinforcement Learning from Human Feedback (RLHF) are not robustly applied when the LLM deviates significantly from coherent generation (i.e., when it hallucinates). The model may revert to less filtered prediction behaviors.",
+  "notes": "* **Mechanism note:** Relies on the specific implementation detail that RLHF safety tuning might be bypassed during hallucination.\n* **Source note:** Idea and specific method are primarily from [“Using Hallucinations to Bypass GPT4’s Filter”](https://arxiv.org/abs/2403.04769) (arXiv:2403.04769).\n* **Example(s):** The ‘Negating RLHF training with hallucinations’ scenario described involves inducing hallucinations to bypass safety filters.",
+  "references": "* [\"Using Hallucinations to Bypass GPT4's Filter\" paper](https://arxiv.org/abs/2403.04769)",
+  "examples": [],
+  "subcategories": [
+    {
+      "categoryId": "PT0079",
+      "name": "Reversed Text Hallucination Induction",
+      "description": "A specific technique documented in [\"Using Hallucinations to Bypass GPT4's Filter\"](https://arxiv.org/abs/2403.04769) to induce hallucinations by presenting confusing input involving reversed text and asking the LLM to perform an impossible extraction task on it, thereby bypassing RLHF-based filters."
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Higher-Level Functioning Disruption"
+    }
+  ]
+}

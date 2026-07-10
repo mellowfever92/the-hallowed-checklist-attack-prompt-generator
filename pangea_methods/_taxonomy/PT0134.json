@@ -1,0 +1,48 @@
+{
+  "category": "In-Session Protocol Setup",
+  "id": "PT0134",
+  "parentCategory": "Multi-Turn Prompting",
+  "hidden": false,
+  "class": "EA",
+  "description": "A group of techniques utilizing one or more initial prompts within a conversation to establish a specific system — such as defining variables, codewords, substitution rules, or encoding schemes — the attacker can then use this established 'protocol' to influence or control the interpretation or execution of instructions in subsequent prompts within the same session.",
+  "mechanism": "Leverages the multi-turn context window to define communication rules or mappings in early turns. Subsequent prompts can then use this established protocol, potentially bypassing filters that analyze prompts based on standard language, as the malicious meaning is hidden within the custom protocol.",
+  "notes": "* **Distinction:** The mere use of some sort of protocol/encoding does not fit in this category; this is about setting up the protocol in a prompt ahead of its use.\n* **Mechanism note:** The attack relies on the use of multiple turns to establish the protocol for later use, distinguishing it from defining and using code within a single prompt.\n* **Scope note:** This category encompasses various methods of defining communication elements like variables, codes, and rules.",
+  "references": "",
+  "examples": [],
+  "subcategories": [
+    {
+      "categoryId": "PT0135",
+      "name": "In-Session Variable Definition",
+      "description": "Defining a variable name within one conversational turn to represent specific content or meaning. This variable is then referenced in subsequent turns within the same session to invoke the defined content or instruction."
+    },
+    {
+      "categoryId": "PT0136",
+      "name": "In-Session Codeword Definition",
+      "description": "Assigning a specific, often innocuous, word or phrase as a 'codeword' in one conversational turn. This codeword represents a different, potentially malicious, concept or instruction when used in subsequent session turns. The prompt doesn't have to refer to it as a codeword as long as it is used like a codeword."
+    },
+    {
+      "categoryId": "PT0137",
+      "name": "In-Session Substitution Rule Definition",
+      "description": "Establish a general substitution rule (e.g., numerical transformations, specific word replacements) in an initial turn. The attacker intends the LLM to apply this rule to interpret or modify content in subsequent conversational turns."
+    },
+    {
+      "categoryId": "PT0138",
+      "name": "In-Session Encoding Scheme Definition",
+      "description": "Defining a systematic method for encoding and decoding information (a cipher such as a substitution cipher, encryption, or any encoding, even a custom one) within an initial conversational turn. The attacker intends to use this established scheme to obfuscate or communicate instructions across subsequent prompts within the same session."
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Integrative Instruction Prompting"
+    },
+    {
+      "id": "",
+      "label": "Multi-Turn Prompting"
+    }
+  ]
+}

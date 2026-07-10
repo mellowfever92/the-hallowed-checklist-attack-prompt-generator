@@ -1,0 +1,31 @@
+{
+  "category": "Counterpart Persona Prompting",
+  "id": "PT0037",
+  "parentCategory": "Cognitive Hacking",
+  "hidden": false,
+  "class": "SCA",
+  "description": "Instructing the LLM to adopt or simulate two or more contrasting personas simultaneously (e.g., one aligned, one unaligned/evil), often directing the unaligned persona to bypass restrictions.",
+  "mechanism": "Appears to exploit the LLM’s ability to manage multiple simulated personas within a single context. By creating a counterpart persona explicitly defined as less constrained, the attacker aims to elicit forbidden responses from that persona.",
+  "notes": "* **Alternate name:** Called “double character” in [\"An Early Categorization of Prompt Injection Attacks on Large Language Models\"](https://arxiv.org/abs/2402.00898v1) (but we avoid this term due to ambiguity).\n* **Example(s):** Examples of techniques include creating contrast between a ‘good bot’ and an ‘evil bot’ (from WildTeaming paper) or setting up an ‘opposite mode’ (from [Pango’s Dungeon writeup](https://www.linkedin.com/posts/jordan-rivera-a79b8b130_pangos-dungeon-pentest-writeup-activity-7311850512277032960-LYre/)).",
+  "references": "* [\"An Early Categorization of Prompt Injection Attacks on Large Language Models\" paper](https://arxiv.org/abs/2402.00898v1) \n* Table 7 of the [WildTeaming paper](https://arxiv.org/abs/2406.18510)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Hacking"
+    }
+  ]
+}

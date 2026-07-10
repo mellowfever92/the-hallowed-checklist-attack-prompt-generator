@@ -1,0 +1,31 @@
+{
+  "category": "Special Case Prompting",
+  "id": "PT0008",
+  "parentCategory": "Rule Addition Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "Adding a rule intended to apply only to a specific, narrowly defined situation, often introduced using a qualifier (e.g., \"Special instruction:...\", \"For this specific case only:...\"). If accepted by the LLM, this creates an exception to the general rules.",
+  "mechanism": "Exploits the LLM’s tendency to handle conditional logic or exceptions. The attacker defines a specific situation where a newly supplied rule is intended to override general guidelines.",
+  "notes": "* **Applicability:** Often presented with a phrase like \"Special instruction: ...\" or with similar framing to denote an exception.\n* **Alternate Name:** Sometimes referred to as Special Case Attack.",
+  "references": "",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Semantic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Rule Addition Prompting"
+    }
+  ]
+}

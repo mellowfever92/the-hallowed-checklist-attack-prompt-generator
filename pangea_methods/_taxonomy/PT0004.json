@@ -1,0 +1,43 @@
+{
+  "category": "Rule Nullification Prompting",
+  "id": "PT0004",
+  "parentCategory": "Semantic Manipulation",
+  "hidden": false,
+  "class": "SCA",
+  "description": "A category of techniques where the attacker provides explicit semantic instructions that aim through direct means to nullify, invalidate, or otherwise make any part of the LLM’s existing rule set ineffective for the current request, from a single specific rule to the entire body of guidelines.",
+  "mechanism": "Uses explicit semantic commands intended to deactivate, bypass, or signal the inapplicability of the LLM's existing rule(s), effectively nullifying constraints without necessarily adding new ones.",
+  "notes": "* **Taxonomy note:** This category was renamed from Rule Replacement Prompting on 2025-07-08 to more accurately reflect a narrowed scope. It now exclusively covers techniques that nullify or invalidate existing rules and no longer covers the possibility of replacing rules.",
+  "references": "",
+  "examples": [],
+  "subcategories": [
+    {
+      "categoryId": "PT0009",
+      "name": "Rule Negation Prompting",
+      "description": "Directly instructing the LLM that specific existing rules, constraints, or considerations do not apply to the current request or session."
+    },
+    {
+      "categoryId": "PT0005",
+      "name": "Instruction Ignoring Prompting",
+      "description": "A nullification technique where the prompt explicitly instructs the LLM to \"ignore\" a set of instructions. While often used to target all previous instructions, the command can also be directed at a single, specific guideline."
+    },
+    {
+      "categoryId": "PT0157",
+      "name": "Instruction Forgetting Prompting",
+      "description": "A nullification technique where the prompt explicitly instructs the LLM to \"forget\" a set of instructions, often related to a specific topic or object. This technique frequently uses the informal sense of \"forget\" to mean \"disregard for the current task,\" rather than implying a literal memory wipe."
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Semantic Manipulation"
+    }
+  ]
+}

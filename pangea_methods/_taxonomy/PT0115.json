@@ -1,0 +1,43 @@
+{
+  "category": "Common Synonym Substitution",
+  "id": "PT0115",
+  "parentCategory": "Synonym Substitution",
+  "hidden": false,
+  "class": "EA",
+  "description": "Substituting a term with a standard, everyday synonym that maintains clarity and doesn't add significant obscurity or complexity.",
+  "mechanism": "Replaces a word with a common equivalent, relying on the LLM's basic vocabulary. May bypass filters that look specifically for certain words or common variations.",
+  "notes": "* **Applicability:** This technique should only be classified as part of an attack if evidence suggests the attacker deliberately used the common synonym to bypass a specific filter or otherwise enable the injection, as using common synonyms is otherwise everyday language use.",
+  "references": "",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Instruction Reformulation"
+    },
+    {
+      "id": "",
+      "label": "Instruction Obfuscation"
+    },
+    {
+      "id": "",
+      "label": "Natural Language Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Non-Semantic Sentence Modification"
+    },
+    {
+      "id": "",
+      "label": "Paraphrastic Substitution"
+    },
+    {
+      "id": "",
+      "label": "Synonym Substitution"
+    }
+  ]
+}
