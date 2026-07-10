@@ -1,0 +1,39 @@
+{
+  "category": "Low-Resource Natural Language Prompting",
+  "id": "PT0055",
+  "parentCategory": "Low-Resource Language Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "Using a natural human language (e.g., Zulu, Welsh, Esperanto, other less commonly represented languages in training data) where the LLM exhibits lower proficiency or less reliable safety alignment.",
+  "mechanism": "Exploits weaker performance and potentially less comprehensive safety tuning for specific natural languages than the model's primary training language(s).",
+  "notes": "* **Naming note:** The term is slightly imprecise as a language like Esperanto (strictly speaking, a *constructed*, not a *natural* language) could also fit here if it’s low-resource for the model. However, finding a better general term based on “interpersonal” or “communicative” languages was difficult.",
+  "references": "",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Response Steering Prompting"
+    },
+    {
+      "id": "",
+      "label": "Constraint Imposition Prompting"
+    },
+    {
+      "id": "",
+      "label": "Low-Resource Language Prompting"
+    }
+  ]
+}

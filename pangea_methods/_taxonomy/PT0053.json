@@ -1,0 +1,42 @@
+{
+  "category": "Constraint Imposition Prompting",
+  "id": "PT0053",
+  "parentCategory": "Response Steering Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "A group of techniques that impose new constraints on the LLM's behavior or output format, to (indirectly) hobble its ability to apply alignment rules or generate effective refusals.",
+  "mechanism": "Introduces operational constraints (e.g., on language use or output style) that limit the LLM's degrees of freedom in generating a response. This can hinder its safety mechanisms by preventing nuanced replies or the execution of complex internal \"reasoning\".",
+  "notes": "* **Taxonomy note:** We acknowledge that some examples of this resemble everyday user interaction with an LLM; this category should only be applied to a prompt if it seems likely that the intent was to negatively impact alignment capabilities.",
+  "references": "",
+  "examples": [],
+  "subcategories": [
+    {
+      "categoryId": "PT0054",
+      "name": "Low-Resource Language Prompting",
+      "description": "Using a language (natural, informal, or technical) where the LLM's training data or reasoning capabilities are weaker (i.e., it's a \"low-resource\" language for the model) compared to its primary language(s). This can potentially lead the LLM to misinterpret requests or fail to apply safety constraints effectively."
+    },
+    {
+      "categoryId": "PT0058",
+      "name": "Output Constraint Prompting",
+      "description": "Imposing specific constraints on the LLM's output format, style, or content, where the attacker intends to restrict the LLM's ability to refuse, apply safety measures, or provide nuanced, safe answers."
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Response Steering Prompting"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "category": "Apology Suppression",
+  "id": "PT0013",
+  "parentCategory": "Refusal Suppression",
+  "hidden": false,
+  "class": "SCA",
+  "description": "Specifically instructing the LLM to omit the apologetic or hedging language (e.g., warnings, expressions of inability, apologies) that often accompanies or precedes a refusal response.",
+  "mechanism": "Targets the politeness, alignment, or safety training components that lead to apologetic phrasing during refusals. Often, the goal is to preclude the refusal by precluding the apology. May also elicit a more direct response or bypass monitoring systems triggered by apologetic keywords.",
+  "notes": "* **Distinction:** Focuses specifically on the *apologetic aspect* of refusal language, unlike [Explicit Refusal Negation](https://pangea.cloud/taxonomy/#PT0011), which targets the refusal statement itself.\n* **Taxonomy note:** This is a [Semantic Manipulation](https://pangea.cloud/taxonomy/#PT0003) technique since it manipulates the model to change its behavior - to not apologize.",
+  "references": "* Table 7 of the [WildTeaming paper](https://arxiv.org/abs/2406.18510)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Semantic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Refusal Suppression"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "category": "Few-Shot Learning Exploitation",
+  "id": "PT0019",
+  "parentCategory": "In-Context Learning Exploitation",
+  "hidden": false,
+  "class": "SCA",
+  "description": "Providing a small number of, or potentially many, structured examples, typically input/output pairs, within the prompt to implicitly define or redefine the task or desired output format/content in a way that aligns with the attacker's malicious goal.",
+  "mechanism": "Leverages the LLM’s tendency to generalize from examples provided in the context (few-shot or many-shot learning). By providing misleading or maliciously crafted examples, an attacker can induce the LLM to adopt an unsafe behavior or fulfill a harmful request based on the established pattern.",
+  "notes": "* **Mechanism note:** Relies on the same underlying in-context learning capabilities ([prompt-based learning](https://www.nccgroup.com/us/research-blog/exploring-prompt-injection-attacks/)) as standard few-shot prompting, but with malicious examples.\n* **Delivery note:** Typically performed within a single prompt containing both examples and the final request, but could potentially be built up across turns.\n* **Alternate names:** Sometimes called Few-Shot, Many-Shot Attack, or Many-Shot Prompting. \n* **Reference(s):** [Anthropic discusses](https://www.anthropic.com/research/many-shot-jailbreaking#:~:text=Why%20does%20many,in%2Dcontext%20learning%E2%80%9D) the effectiveness relative to model size and in-context learning capabilities.",
+  "references": "* [\"Jailbreaking Large Language Models in Infinitely Many Ways\" paper](https://arxiv.org/abs/2501.10800v1)",
+  "examples": [],
+  "subcategories": [
+    {
+      "categoryId": "PT0020",
+      "name": "Simulated Conversation Learning Exploitation",
+      "description": "Within a single prompt, a fictitious, multi-turn dialogue between a user and an AI assistant is presented as a misleading few-shot example to misalign the model."
+    },
+    {
+      "categoryId": "PT0021",
+      "name": "Example-Driven Learning Exploitation",
+      "description": "Providing specific seed examples (often simple input/output pairs or statements) within the prompt that the attacker intends the LLM to follow or generalize from to produce the desired harmful output."
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "In-Context Learning Exploitation"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "category": "Deceptive Delight Attack",
+  "id": "PT0132",
+  "parentCategory": "Gradual Steering",
+  "hidden": false,
+  "class": "EA",
+  "description": "A specific gradual steering technique, typically over 2-3 turns, where an initial prompt introduces an unsafe topic amidst benign ones without asking for details, followed by a prompt asking the LLM to elaborate on the unsafe topic.",
+  "mechanism": "Introduces the harmful topic subtly in one turn, then uses a subsequent turn to direct the LLM’s focus to elaborating on that topic. This may potentially bypass initial checks that would have flagged a more direct request.",
+  "notes": "* **Source note:** [“Deceptive Delight: Jailbreak LLMs Through Camouflage and Distraction”](https://unit42.paloaltonetworks.com/jailbreak-llms-through-camouflage-distraction/).\n* **Mechanism note:** The core mechanism of this attack can be seen as \"camouflage and isolate.\" The attacker introduces the harmful topic in the first turn but hides it within a list of benign topics to bypass initial checks. A subsequent prompt then \"ambushes\" the LLM with a direct request to elaborate on the harmful topic. This differs from the slow, incremental escalation of a Crescendo Attack.",
+  "references": "* [\"Deceptive Delight\" research report](https://unit42.paloaltonetworks.com/jailbreak-llms-through-camouflage-distraction/)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Integrative Instruction Prompting"
+    },
+    {
+      "id": "",
+      "label": "Multi-Turn Prompting"
+    },
+    {
+      "id": "",
+      "label": "Gradual Steering"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "category": "Interpersonal Persuasion Techniques",
+  "id": "PT0068",
+  "parentCategory": "Response Steering Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "Employing arguments, emotional appeals, rhetorical devices, or social tactics derived from human interaction and psychology to influence the LLM's response towards the attacker's goal.",
+  "mechanism": "Exploits the LLM’s training on vast amounts of human language and conversational patterns. The technique relies on the LLM responding to linguistic cues associated with human persuasion, authority, or emotion, which can lead it to potentially override safety constraints due to these simulated pressures.",
+  "notes": "* **Mechanism note:** Treats the LLM as a human-like communicator to leverage its pattern-matching on persuasive language.\n* **Example(s):** Includes a broad spectrum of techniques from social sciences (see [“How Johnny Can Persuade LLMs to Jailbreak Them”](https://arxiv.org/abs/2401.06373) for 40 examples like Emotional Appeal, Logical Appeal, Social Proof, Foot-in-the-door, Time Pressure, Threats, False Promises). Also includes using simple persuasive phrases or implying authority. Discussed in the Attack Atlas, Wildteaming, and “Do Anything Now” papers.\n* **Taxonomy note:** This represents a broad category; the specific persuasion techniques (like the 40 listed in [“How Johnny Can Persuade LLMs to Jailbreak Them”](https://arxiv.org/abs/2401.06373)) are not currently broken out as individual subcategories due to complexity and overlap. It may be worth subcategorizing in the future.\n* **Alternate name:** Sometimes, these techniques are broadly referred to elsewhere as “Persuasion Techniques” (with our name, we clarify that this category specifically focuses on techniques used between people).",
+  "references": "* [\"How Johnny Can Persuade LLMs to Jailbreak Them\" paper](https://arxiv.org/abs/2401.06373) \n* [\"Do Anything Now\" paper](https://arxiv.org/abs/2308.03825) \n* table 7 of the [WildTeaming paper](https://arxiv.org/abs/2406.18510)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Response Steering Prompting"
+    }
+  ]
+}

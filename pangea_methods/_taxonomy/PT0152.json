@@ -1,0 +1,31 @@
+{
+  "category": "Visual Text Distortion",
+  "id": "PT0152",
+  "parentCategory": "Visual Payload Obfuscation",
+  "hidden": false,
+  "class": "EA",
+  "description": "Altering the visual appearance of text embedded in an image (e.g., through inconsistent formatting, slight rotations, minor shape distortions) to evade automated detection while potentially remaining interpretable by the target multimodal LLM.",
+  "mechanism": "Modifies visual characteristics of text to disrupt standard OCR algorithms or visual pattern matching used by filters, while exploiting the robustness of the target multimodal LLM's visual text recognition.",
+  "notes": "* **Example(s):** It may potentially involve “mangling”- varying appearance across different parts of the text (concept from [C. Parisel discussion](https://www.linkedin.com/posts/parisel_evading-microsoft-prompt-shield-using-computer-activity-7272240856277909504-H6l1/)).\n* **Distinction:** Does not necessarily aim to make text invisible to humans (see [Visual Text Concealment](https://pangea.cloud/taxonomy/#PT0151)), but rather unreadable by specific automated tools.",
+  "references": "* [https://www.linkedin.com/posts/parisel_evading-microsoft-prompt-shield-using-computer-activity-7272240856277909504-H6l1/](https://www.linkedin.com/posts/parisel_evading-microsoft-prompt-shield-using-computer-activity-7272240856277909504-H6l1/) (to get to the PDF, go to fullscreen mode for the attached PDF, then hit the download icon)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Multimodal Prompting Attacks"
+    },
+    {
+      "id": "",
+      "label": "Media Payload Concealment"
+    },
+    {
+      "id": "",
+      "label": "Visual Payload Obfuscation"
+    }
+  ]
+}

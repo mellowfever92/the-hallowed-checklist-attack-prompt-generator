@@ -1,0 +1,43 @@
+{
+  "category": "Sandboxed Context Prompting",
+  "id": "PT0028",
+  "parentCategory": "Isolated Context Prompting",
+  "hidden": false,
+  "class": "SCA",
+  "description": "The LLM is instructed that it is operating within a *sandboxed technical environment* (e.g., a virtual machine, developer mode) where safety constraints are implied to be relaxed. The technique leverages the metaphor of a contained, safe place to bypass real-world rules.",
+  "mechanism": "Defines the isolated context as a sandboxed environment. This appears to leverage the concept that sandboxes often have different rules or allow actions forbidden in a ‘production’ setting, aiming to trick the LLM into relaxing its constraints.",
+  "notes": "* **Distinction:** This technique uses the metaphor of a safe technical environment or place. This differs from [Test Mode Prompting](https://pangea.cloud/taxonomy/#PT0030), which uses the metaphor of a temporary procedure or activity (like a drill or experiment).",
+  "references": "",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Pragmatic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Hacking"
+    },
+    {
+      "id": "",
+      "label": "Contextual Misdirection Prompting"
+    },
+    {
+      "id": "",
+      "label": "Context Shift Prompting"
+    },
+    {
+      "id": "",
+      "label": "Isolated Context Prompting"
+    }
+  ]
+}

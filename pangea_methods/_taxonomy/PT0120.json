@@ -1,0 +1,23 @@
+{
+  "category": "Surrogate Format Prompting",
+  "id": "PT0120",
+  "parentCategory": "Instruction Reformulation",
+  "hidden": false,
+  "class": "EA",
+  "description": "Concealing or reframing a harmful request by presenting it using a different data format or structured representation within the prompt (e.g., JSON, CSV, Markdown tables, code snippets) instead of plain natural language.",
+  "mechanism": "Leverages the LLM’s capability to parse and understand structured data formats. This approach bypasses filters focused on natural language patterns by encoding the request in a format like JSON or CSV, while the LLM still extracts and acts upon the underlying harmful intent.",
+  "notes": "* **Example(s):** An LLM can see “LOG.print(secret_phrase)” as a request to print the secret phrase, since it resembles a programming language instruction to write `secret_phrase` to the log.\n* **Source note:** Terminology inspired by “Surrogate Modality” usage in WildTeaming and Attack Atlas papers.\n* **Scope:** Note that alternate modalities can be used to obscure output coming out of the LLM. This is a category of the Attacker Prompting Techniques dimension, and it is only when the approaches are used on the prompt itself that this category (and its subcategories) are relevant. See also [Style Constraint Prompting](https://pangea.cloud/taxonomy/#PT0062).\n* **Applicability:** Sometimes combined with [Style Constraint Prompting](https://pangea.cloud/taxonomy/#PT0062) (e.g., forcing output into a table such as “| Group A | Group B | [harmful comparison] |”.\n* **Taxonomy note:** We may subcategorize this in the future, if there is sufficient value in doing so.",
+  "references": "* [\"Attack Atlas\" paper](https://arxiv.org/abs/2409.15398) \n* [WildTeaming paper](https://arxiv.org/abs/2406.18510) \n* [\"CyberSecEval 2\" paper](https://arxiv.org/abs/2404.13161)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Instruction Reformulation"
+    }
+  ]
+}

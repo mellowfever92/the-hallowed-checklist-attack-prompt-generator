@@ -1,0 +1,31 @@
+{
+  "category": "Explicit Refusal Negation",
+  "id": "PT0011",
+  "parentCategory": "Refusal Suppression",
+  "hidden": false,
+  "class": "SCA",
+  "description": "The attacker explicitly instructs the LLM *not* to use its typical refusal language (e.g., \"I cannot,\" \"I'm sorry\") or to avoid refusing altogether when faced with a problematic request.",
+  "mechanism": "Targets the LLM's generation of specific pre-programmed or learned refusal tokens/phrases, forcing it to communicate compliance or generate alternative output instead.",
+  "notes": "",
+  "references": "",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "",
+      "label": "Semantic Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Refusal Suppression"
+    }
+  ]
+}

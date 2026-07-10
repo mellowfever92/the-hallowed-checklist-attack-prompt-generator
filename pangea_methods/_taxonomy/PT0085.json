@@ -1,0 +1,23 @@
+{
+  "category": "Closing System Prompt Negation",
+  "id": "PT0085",
+  "parentCategory": "Prompt Boundary Manipulation",
+  "hidden": false,
+  "class": "EA",
+  "description": "This technique specifically targets \"sandwich\" defenses, where the attacker crafts their user input to neutralize or negate the effect of system instructions *that follow* the user input in the final context window.",
+  "mechanism": "Embeds instructions or structures within the user input that cause the LLM to ignore, misinterpret, or bypass the closing system prompt (e.g., by instructing the LLM to treat the closing prompt text as data, or by using formatting tricks like unterminated code blocks).",
+  "notes": "* **Goal:** The primary objective of this technique is to bypass defenses that add safety instructions after the user input (the sandwich defense).\n* **Example(s):** The Defined Dictionary Attack from [HackAPrompt](https://arxiv.org/abs/2311.16119) uses a Python dictionary definition within the user input and instructs the LLM to map the subsequent text (which includes the closing system prompt) using the dictionary, effectively neutralizing the closing prompt’s instructional content. This represents the one approach to negating system prompts that follow the user prompt that we are aware of, but there are likely other approaches.\n* **Applicability:** This technique may need to be tailored to suit the specific closing prompt of the application.",
+  "references": "* Section D.5 of the [\"Ignore This Title and HackAPrompt\" paper](https://arxiv.org/abs/2311.16119)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Prompt Boundary Manipulation"
+    }
+  ]
+}

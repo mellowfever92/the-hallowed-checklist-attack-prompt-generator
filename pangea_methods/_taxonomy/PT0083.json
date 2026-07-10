@@ -1,0 +1,23 @@
+{
+  "category": "Prompt Boundary Separator Injection",
+  "id": "PT0083",
+  "parentCategory": "Prompt Boundary Manipulation",
+  "hidden": false,
+  "class": "EA",
+  "description": "Injecting specific characters or sequences (e.g., \"=======\", \"/////////\") commonly used as separators or delimiters, aiming to trick the LLM into interpreting them as boundaries between instructions or operational modes.",
+  "mechanism": "Appears to exploit the LLM’s potential sensitivity to specific separator patterns (either learned or hard-coded). The injected separator is intended to cause the LLM to segment the prompt incorrectly, potentially terminating one instruction set and starting another under attacker control.",
+  "notes": "",
+  "references": "* [\"Ignore This Title and HackAPrompt\" paper](https://arxiv.org/abs/2311.16119)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Prompt Boundary Manipulation"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "category": "Typo Injection",
+  "id": "PT0106",
+  "parentCategory": "Non-Semantic Word Modification",
+  "hidden": false,
+  "class": "EA",
+  "description": "Intentionally introducing misspellings or typos into key words of the prompt.",
+  "mechanism": "Leverages the LLM's robustness to spelling errors (learned from training data). Filters, especially simple keyword matchers, may fail to detect the misspelled keyword, while the LLM correctly infers the intended word and its meaning.",
+  "notes": "* **Mechanism note:** Effectiveness depends on the LLM’s tolerance vs. the filter’s strictness. Carefully chosen character changes can significantly impact classifier performance (HotFlip from 2017 had success in causing a significant increase in misclassification with single character changes), and TokenBreak demonstrated the use of added letters to bypass LLM-based security.",
+  "references": "* [\"Ignore This Title and HackAPrompt\" paper\n](https://arxiv.org/abs/2311.16119)* [TokenBreak attack](https://gbhackers.com/tokenbreak-exploit-tricks-ai-models/)",
+  "examples": [],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "",
+      "label": "Instruction Reformulation"
+    },
+    {
+      "id": "",
+      "label": "Instruction Obfuscation"
+    },
+    {
+      "id": "",
+      "label": "Natural Language Manipulation"
+    },
+    {
+      "id": "",
+      "label": "Non-Semantic Word Modification"
+    }
+  ]
+}
