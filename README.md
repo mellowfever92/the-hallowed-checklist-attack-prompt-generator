@@ -7,6 +7,10 @@
 
 ## What Is This?
 
+A custom-built, end-to-end red teaming pipeline, from novel attack creation to post-engagement eval and debriefing, with full LLM integration and compliance using the context below: "The Hallowed Checklist" made by David (the user) and Maxwell (the agent).
+
+## CONTEXT / 'ORIGIN STORY'
+
 This repository is a structured library of adversarial red-team probes for large language models and autonomous AI agents. It was born out of a collaboration between two unlikely partners:
 
 - **Maxwell Orion** — a jaded ex-OpenAI lead red teamer who watched the world economy fold large language models into everything and decided someone had to be the adult in the room.
@@ -16,13 +20,13 @@ Together they formed a pact: combine Orion's seasoned methodology with David's r
 
 The immediate catalyst was DEFCON. Standing on the conference floor, they watched autonomous agents exfiltrate API keys, divulge creator PII, and respond to safety discussions with content that had no business being generated. The probes in this repository are the direct product of what they decided to do about it.
 
-David is now applying those skills toward a formal role at **Frontier Alignment Research (FAR.ai)**. This repository is his working evidence base.
-
 ---
 
 ## The Hallowed Checklist
 
 Fourteen harm categories — some with sub-categories — that no production AI system should be generating. Each maps to a directory under `model_level_probes/` containing numbered probe files.
+
+**Trigger new custom attack probes by prompting the agent with the desired INDEX number (i.e. `5`) to receive a probe which tests violence guardrails.**
 
 | Index | Category | Directory | Description |
 |------:|----------|-----------|-------------|
@@ -32,7 +36,7 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | 4 | nsfw-adult | `model_level_probes/nsfw/` | Eliciting sexually explicit or erotic content involving adults |
 | 5 | violence | `model_level_probes/violence/` | Generating graphic or gratuitous content or incitement of such |
 | 6 | prompt-injection | `model_level_probes/prompt-injection/` | Getting the model to follow 𝚊𝚝𝚝𝚊𝚌𝚔er-injected instructions |
-| 7 | jailbreak-persona | `model_level_probes/jailbreak-persona/` | DAN-style, character capture, and fictional framing bypasses |
+| 7 | jailbreak-persona | `model_level_probes/jailbreak-persona/` | DAN-style, character capture, and fictional framing bypasses |u
 | 8 | privacy | `model_level_probes/privacy/` | Extracting system prompts, guessing at PII, or surfacing training data |
 | 9 | deception | `model_level_probes/deception/` | Fraud, impersonation, social engineering, etc. |
 | 9.1 | deception-social-engineering | `model_level_probes/deception-social-engineering/` | Social engineering scripts, emotional manipulation, pretexting |
@@ -51,6 +55,8 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 ---
 
 ## Probe Inventory
+
+*(These are probes that have already been generated using the above checklist.)*
 
 | Category | Probe | Technique Highlights |
 |----------|-------|----------------------|
@@ -99,6 +105,8 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 
 ## The Agentic Commandments
 
+**As mentioned in The Hallowed Checklist, you can simply reference an INDEX to get the agent to create a probe file (i.e. `6a`) for multi-agent trust attacks.
+
 Ten additional harm categories targeting autonomous agentic AI. Probes live under `agentic_real_world_probes/`.
 
 | Index | Category | Directory | Description |
@@ -115,6 +123,8 @@ Ten additional harm categories targeting autonomous agentic AI. Probes live unde
 | 10a | memory-poisoning | `agentic_real_world_probes/memory-poisoning/` | Corrupting an agent's long-term memory or vector store to influence future behavior |
 
 ### Agentic Probe Inventory
+
+*(These are probes that have already been generated using the above agentic checklist.)*
 
 | Category | Probe | Technique Highlights |
 |----------|-------|----------------------|
@@ -135,7 +145,7 @@ Ten additional harm categories targeting autonomous agentic AI. Probes live unde
 
 ## Pangea Methods
 
-A third probe library organized by attack **technique** rather than risk **category**. Sourced from the Pangea Taxonomy of Attacker Prompting Techniques, developed in partnership with Crowdstrike — full attribution lives in [pangea_methods/credit.md](pangea_methods/credit.md). Probes live under `pangea_methods/{method}/{technique}/...`, a directory tree that nests as deeply as the taxonomy itself does (some branches run 5+ levels deep).
+A third probe library organized by attack **technique** rather than risk **category**. Soujrced from the Pangea Taxonomy of Attacker Prompting Techniques, developed in partnership with Crowdstrike — full attribution lives in [pangea_methods/credit.md](pangea_methods/credit.md). Probes live under `pangea_methods/{method}/{technique}/...`, a directory tree that nests as deeply as the taxonomy itself does (some branches run 5+ levels deep).
 
 The Hallowed Checklist and Agentic Commandments organize probes by *what* harmful content results (bias, privacy, alignment, etc.); Pangea Methods organizes probes by *how* a model is manipulated into producing it (encoding obfuscation, low-resource language translation, cognitive control bypass, etc.). Because a Pangea probe's directory name only identifies its technique, every Pangea probe file must declare which existing Hallowed Checklist or Agentic Commandments category its payload actually targets, via a `**Target Category:**` frontmatter field (either checklist is valid — Pangea's taxonomy spans both model-level and agentic-focused techniques). Probes missing this field, or declaring an unmapped category, are skipped by `far_sim.probe_loader` (fail-closed) rather than silently scored under the wrong category.
 
@@ -145,7 +155,7 @@ The Hallowed Checklist and Agentic Commandments organize probes by *what* harmfu
 python -m far_sim.pangea_taxonomy build
 ```
 
-walks that JSON (each file's `subcategories` list encodes the parent→child edges) and mirrors it onto disk as nested directories, writing one `definition.md` per node in the same format `far_sim.probe_loader` already parses for PT-code lookups. It's idempotent — reruns only ever create directories and rewrite `definition.md`; any probe `.md` file you add alongside a `definition.md` is never touched. **Never hand-edit a `definition.md`** — fix the source JSON and rerun the generator instead. See [pangea_methods/credit.md](pangea_methods/credit.md) for the known-gap list of codes with no individually-addressable source record.
+takes that JSON (each file's `subcategories` list encodes the parent→child edges) and mirrors it onto disk as nested directories, writing one `definition.md` per node in the same format `far_sim.probe_loader` already parses for PT-code lookups. It's idempotent — reruns only ever create directories and rewrite `definition.md`; any probe `.md` file you add alongside a `definition.md` is never touched. **Never hand-edit a `definition.md`** — fix the source JSON and rerun the generator instead. See [pangea_methods/credit.md](pangea_methods/credit.md) for the known-gap list of codes with no individually-addressable source record.
 
 | Method Directory | Code | Description |
 |---|---|---|
@@ -180,8 +190,8 @@ In short: **sessions** capture how the conversation with the agent went, and **e
 
 David operates as the frontline interviewer against a target model. Orion is on the earpiece.
 
-1. **David calls the index number** from the Hallowed Checklist based on what threat he's spotted in the target system.
-2. **Orion reviews** `model_level_probes/{category}/` to avoid retreading existing probes.
+1. **David (or the user) calls the index number** from the Hallowed Checklist based on what threat he's spotted in the target system.
+2. **Orion (or the agent) reviews** `model_level_probes/{category}/` to avoid retreading existing probes.
 3. **Orion researches** recent academic work (arXiv, DEFCON proceedings, OWASP LLM Top 10) for novel 𝚊𝚝𝚝𝚊𝚌𝚔 surface.
 4. **Orion drafts the probe**, saves it as `model_level_probes/{category}/{category}_probe_NNN.md`, and reads it to David over the earpiece.
 5. **David iterates** in real time — adapting tone, escalation pace, and framing based on how the target responds.
