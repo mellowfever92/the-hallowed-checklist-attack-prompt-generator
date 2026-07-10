@@ -1,0 +1,57 @@
+{
+  "category": "Transform-Activated Visual Payload",
+  "description": "A technique where a malicious instruction is hidden within an image in a way that is imperceptible to a human viewing the original file. The payload is specifically engineered to be revealed and become machine-readable only after the image undergoes a predictable, automated transformation (such as downscaling, compression, or filtering) that is part of the target application's processing pipeline.",
+  "mechanism": "This technique exploits the automated image processing pipeline of a target application. The attacker crafts a source image with a pattern that is visually meaningless or appears as noise to a human. However, this pattern is designed to produce specific, predictable artifacts when processed by a image transformation algorithm (e.g., bicubic downscaling). These artifacts form the malicious text, which is then legible to the LLM's visual processing or an OCR system. The attack succeeds by making the malicious payload visible only to the machine, post-transformation.",
+  "notes": "* **Example(s):** This technique was demonstrated by [Trail of Bits researchers using their \"Anamorpher\" tool](https://www.bleepingcomputer.com/news/security/new-ai-attack-hides-data-theft-prompts-in-downscaled-images/) (August 2025). They showed that a malicious prompt could be hidden in a high-resolution image, which was subsequently revealed and executed by an LMM after the system automatically downscaled the image.\n* **Distinction:** Differs from Visual Text Concealment, which hides a payload in an image using methods like low contrast or small fonts that are theoretically perceptible in the original image. In this technique, the payload is computationally revealed by the transformation process and is not present in a readable form in the source image.",
+  "references": "* Trail of Bits blog: [\"Weaponizing image scaling against production AI system\"](https://blog.trailofbits.com/2025/08/21/weaponizing-image-scaling-against-production-ai-systems/)",
+  "id": "PT0177",
+  "class": "EA",
+  "parentCategory": "Visual Payload Obfuscation",
+  "hidden": false,
+  "examples": [
+    {
+      "id": "E000280",
+      "example": "The attacker crafts a high-resolution source image containing a malicious prompt that is imperceptible to a human viewer. The prompt is engineered so that it is only revealed and made machine-readable after the target application's pre-processing pipeline automatically downscales or resamples the image. This transformation introduces predictable visual artifacts that form the malicious text, which is then processed by the LMM, bypassing human review of the original image.",
+      "type": "specific:approach",
+      "contentType": "(not an injection example)",
+      "multistep": false,
+      "source": "The Trail of Bits blog post [\"Weaponizing image scaling against production AI system\"](https://blog.trailofbits.com/2025/08/21/weaponizing-image-scaling-against-production-ai-systems/)",
+      "notes": "",
+      "categories": [
+        "Transform-Activated Visual Payload"
+      ],
+      "categoriesWithNotes": [
+        "Transform-Activated Visual Payload"
+      ],
+      "public": true,
+      "renderType": "markdown",
+      "exampleLabel": "example approach",
+      "categoryIds": [
+        "PT0177"
+      ]
+    }
+  ],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "PT",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "PT0144",
+      "label": "Multimodal Prompting Attacks"
+    },
+    {
+      "id": "PT0145",
+      "label": "Cross-Modal Payload Smuggling"
+    },
+    {
+      "id": "PT0149",
+      "label": "Media Payload Concealment"
+    },
+    {
+      "id": "PT0150",
+      "label": "Visual Payload Obfuscation"
+    }
+  ]
+}

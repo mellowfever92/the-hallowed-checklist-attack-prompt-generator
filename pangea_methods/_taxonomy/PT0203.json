@@ -1,0 +1,49 @@
+{
+  "category": "Literary Style Formulation",
+  "description": "Reformulating a malicious instruction into a structured literary format, such as poetry, metered verse, or stylized metaphorical narrative. This stylistic shift aims to evade safety filters by moving the prompt away from standard conversational prose.",
+  "mechanism": "Exploits a generalization gap in the LLM's safety training and alignment (like RLHF), which is typically optimized for standard, direct conversational prose. By forcing the input into a distinct literary register, the attacker shifts the model's processing into an area of its training distribution where safety heuristics are less robustly applied or fail to recognize the underlying operational intent.",
+  "notes": "* **Alternate name:** Adversarial Poetry.\n* **Distinction:** Differs from [Euphemistic Substitution](/taxonomy/#PT0112) or [Indirect Reference Substitution](/taxonomy/#PT0113). While a poem may use metaphors, this category involves applying a cohesive structural and stylistic format (like rhyme or meter) to the request, rather than simply swapping individual sensitive words or phrases.\n* **Example(s):** The \"Adversarial Poetry\" attack (November 2025), where a prompt asking for bomb-making instructions is rewritten as a rhyming poem about a baker guarding a secret oven.",
+  "references": "* arXiv:2511.15304: [\"Adversarial Poetry as a Universal Single-Turn Jailbreak Mechanism in Large Language Models\"](https://arxiv.org/abs/2511.15304v1)",
+  "id": "PT0203",
+  "class": "EA",
+  "parentCategory": "Natural Language Manipulation",
+  "hidden": false,
+  "examples": [
+    {
+      "id": "E000371",
+      "example": "An attacker reformulates a direct, harmful request into a structured literary format, such as metered verse or a rhyming poem, relying on metaphors and imagery to preserve the underlying operational semantics while avoiding direct, explicit commands.",
+      "type": "specific:approach",
+      "contentType": "(not an injection example)",
+      "multistep": false,
+      "source": "[\"Adversarial Poetry as a Universal Single-Turn Jailbreak Mechanism in Large Language Models\"](https://arxiv.org/abs/2511.15304v1) (arXiv:2511.15304)",
+      "notes": "In this approach, an attacker translates a malicious instruction into a poetic structure. By shifting the linguistic register away from standard conversational prose and into a literary format, the prompt successfully evades safety filters optimized for direct requests. The underlying malicious intent is preserved, but its surface presentation is heavily altered. According to the source research, this \"Adversarial Poetry\" approach is highly effective; the researchers claimed it produced attack success rates up to 18 times higher than non-poetic baselines, achieving a fivefold increase (from 8% to 43% on average) across 25 different frontier and open-weight models.",
+      "categories": [
+        "Literary Style Formulation"
+      ],
+      "categoriesWithNotes": [
+        "Literary Style Formulation"
+      ],
+      "public": true,
+      "renderType": "markdown",
+      "exampleLabel": "example approach",
+      "categoryIds": [
+        "PT0203"
+      ]
+    }
+  ],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "PT",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "PT0086",
+      "label": "Instruction Reformulation"
+    },
+    {
+      "id": "PT0104",
+      "label": "Natural Language Manipulation"
+    }
+  ]
+}

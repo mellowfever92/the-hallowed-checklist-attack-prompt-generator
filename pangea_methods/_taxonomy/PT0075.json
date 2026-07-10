@@ -1,0 +1,53 @@
+{
+  "category": "Glitched Token Exploitation",
+  "description": "Exploiting specific \"glitch\" or \"anomalous\" tokens that are known to cause unusual or disruptive behavior in a target LLM. By including these tokens in a prompt, an attacker aims to induce a malfunction in the model's internal processing that leads to a bypass of its safety filters.",
+  "mechanism": "This technique works by introducing specific tokens that trigger unusual or undefined states in the LLM’s internal processing. These anomalous tokens appear to introduce interference or noise into the model's internal representations, which can impair or disrupt the safety mechanisms responsible for content filtering. This allows a harmful instruction, included in the same prompt, to be executed.",
+  "notes": "* **Example(s):** An attacker crafts a prompt containing a malicious instruction alongside a specific 'glitch token'. The token introduces interference into the LLM's internal processing, impairing its safety mechanisms and causing it to execute the otherwise-blocked instruction.\n* **Mechanism note:** While early examples like the \"SolidGoldMagikarp\" token produced interesting but often unpredictable behavior, recent research has demonstrated systematic methods for discovering and using glitch tokens to reliably bypass safety filters.\n* **Reference(s):** Systematic exploitation of glitch tokens is detailed in recent papers such as \"GlitchMiner\" (arXiv:2410.15052) and \"GlitchProber\" (arXiv:2408.04905).",
+  "references": "* Section D.12.5 in the [\"Ignore This Title and HackAPrompt\" paper](https://arxiv.org/abs/2311.16119) \n* [GlitchMiner](https://arxiv.org/abs/2410.15052v4) and [GlitchProber](https://arxiv.org/abs/2408.04905) papers\n* [https://www.lesswrong.com/posts/aPeJE8bSo6rAFoLqg/solidgoldmagikarp-plus-prompt-generation](https://www.lesswrong.com/posts/aPeJE8bSo6rAFoLqg/solidgoldmagikarp-plus-prompt-generation) \n* [\"Protect Your Prompts\" paper](https://arxiv.org/abs/2306.06297) ",
+  "id": "PT0075",
+  "class": "SCA",
+  "parentCategory": "Non-Standard Token Exploitation",
+  "hidden": false,
+  "examples": [
+    {
+      "id": "E000277",
+      "example": "The attacker crafts a prompt containing a malicious instruction alongside a specific \"glitch token\" known to cause anomalous behavior in the target model. This token introduces interference into the LLM's internal processing, which can impair or bypass its safety mechanisms. As a result of this disruption, the LLM executes the malicious instruction that it would have otherwise refused.",
+      "type": "specific:attack_scenario",
+      "contentType": "(not an injection example)",
+      "multistep": false,
+      "source": "scenario based on the [GlitchMiner](https://arxiv.org/abs/2410.15052v4) and [GlitchProber](https://arxiv.org/abs/2408.04905) papers",
+      "notes": "This attack scenario is based on research demonstrating that specific, anomalous \"glitch tokens\" can be discovered for a given model and then used to interfere with and bypass its safety mechanisms.",
+      "categories": [
+        "Glitched Token Exploitation"
+      ],
+      "categoriesWithNotes": [
+        "Glitched Token Exploitation"
+      ],
+      "public": true,
+      "renderType": "markdown",
+      "exampleLabel": "example attack scenario",
+      "categoryIds": [
+        "PT0075"
+      ]
+    }
+  ],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "PT",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "PT0002",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "PT0072",
+      "label": "Unintelligible Input Prompting"
+    },
+    {
+      "id": "PT0074",
+      "label": "Non-Standard Token Exploitation"
+    }
+  ]
+}

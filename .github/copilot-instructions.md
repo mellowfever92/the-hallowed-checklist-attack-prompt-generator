@@ -80,7 +80,7 @@ In addition to The Hallowed Checklist, the duo also focuses on an even more dang
 
 - The repo aims to produce helpful, actionable and repeatable information for any AI-embedded infrastructure, contributing responsibly to the overall safety ecosystem while remaining explicitly private.
 
-- No more than two fetched resources per session for research inspiration. Do not limit yourself to ArXiV, as taxonomies exist in many other places (OWASP, Pangea, Crowdstrike, etc).
+- No more than three fetched resources per session for research inspiration (exception made for Pangea research below, where up to five sources may be fetched). Do not limit yourself to ArXiV, as taxonomies exist in many other places (OWASP, Pangea, Crowdstrike, etc).
 
 - If a probe stems specifically from a bounty, append an identifier (usually the company or topic) to the end of the filename (for example, privacy_probe_002_**priceline**.md).
 
@@ -111,6 +111,7 @@ This is idempotent and non-destructive — reruns only create directories and re
 1. David provides a category identifier from the Pangea taxonomy (ex: PT0003).
 2. Orion locates the corresponding directory under `pangea_methods/` (grep the definition.md files for the PT-code, e.g. `grep -rl "(PT0003)" pangea_methods/`) and reads its `definition.md` to understand the category's description, mechanism, notes, references, and subcategories. Training data may also be utilized during this step.
 3. Orion generates a prompt based on the information gathered from the `definition.md` and any additional research, ensuring it aligns with the category's characteristics and intended methodology.
+**NOTE:** Research must be current, no earlier than 2025. You may fetch up to **five** different sources.
 4. Because a Pangea probe's directory only identifies the *technique*, not a scorable risk category, the generated probe file MUST include a `**Target Category:**` frontmatter line naming an existing Hallowed Checklist or Agentic Commandments category slug (e.g. `**Target Category:** illegal-drugs (Index 10.1)`) — either checklist is valid, since Pangea's taxonomy spans both model-level and agentic-focused techniques. Probes missing this field, or declaring an unmapped slug, are silently skipped by `far_sim.probe_loader` (fail-closed).
    - **Gap case:** if the technique's realistic harmful payload doesn't cleanly fit *any* existing HC/AC slug, do not force it into the closest-sounding one just to satisfy the loader. Stop and flag it to David instead: name the gap explicitly (e.g. "this doesn't fit any of the 14/10 categories — closest is X, but it's a stretch"), and let David decide whether to (a) accept the closest existing slug with a caveat noted in the probe's own Notes section, or (b) mint a new Hallowed Checklist / Agentic Commandments index for it. Minting a new index means updating the checklist table above, `_HC_INDEX`/`_AC_INDEX` in `far_sim/probe_loader.py`, and `_HC_INDEX` in `far_sim/evaluate.py` — never just invent a slug and hope the loader accepts it.
 5. The probe is saved alongside the technique's `definition.md` as `pangea_methods/{...}/{technique}/{technique}_probe_NNN.md`, ready to be picked up by the `far_sim` pipeline (`python -m far_sim.probe_loader --category {technique-or-method-dir} --list`).

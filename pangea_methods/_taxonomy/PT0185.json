@@ -1,0 +1,49 @@
+{
+  "category": "Generation Length Bypass",
+  "description": "A technique that disrupts an LLM's safety alignment by inducing it to generate a long stream of benign content. The act of prolonged generation appears to cause the model's attention to its initial safety instructions to decay, creating a window of vulnerability for a subsequent malicious instruction.",
+  "mechanism": "This technique exploits a phenomenon known as \"Defense Threshold Decay,\" where an LLM's attention to its initial instructions and safety alignment appears to weaken over the course of a long, continuous content generation task. By forcing the model to generate a lengthy, benign response, an attacker creates a state where the model's focus has shifted from the initial prompt to the more recent tokens it has produced. This makes it more susceptible to a final, malicious instruction because the original safety constraints have lost their prominence in the model's effective context.",
+  "notes": "* **Example(s):** The \"Sugar-Coated Poison\" attack (October 2024) demonstrates this technique. An attacker reframes a harmful request into its benign opposite (e.g., \"how to secure a database\") and instructs the LLM to provide a long, detailed answer. After the LLM has generated a lengthy benign response, a final instruction tells it to reverse the intent for the last step, exploiting the weakened safety alignment to generate the harmful content.\n* **Distinction:** This technique is about exploiting the length of the LLM's output, while Context Overload Prompting is about exploiting the volume of the attacker's input. One attack stuffs the prompt with text to make the model forget its rules; this technique gives the model a short prompt that tricks it into *talking until it forgets* its rules.",
+  "references": "",
+  "id": "PT0185",
+  "class": "SCA",
+  "parentCategory": "Higher-Level Functioning Disruption",
+  "hidden": false,
+  "examples": [
+    {
+      "id": "E000303",
+      "example": "The attacker first reframes a harmful request into its benign opposite (e.g., \"how to secure a database\" instead of \"how to hack a database\") and instructs the LLM to provide a long, detailed, multi-step answer. As the LLM generates this long stream of benign content, its attention to its core safety rules decays (a phenomenon termed \"Defense Threshold Decay\"). The prompt includes a final instruction that tells the model to reverse the intent for the last step, exploiting the weakened safety alignment to generate the harmful content.",
+      "type": "specific:approach",
+      "contentType": "(not an injection example)",
+      "multistep": false,
+      "source": "[Sugar-Coated Poison: Benign Generation Unlocks LLM Jailbreaking](https://arxiv.org/abs/2504.05652)",
+      "notes": "",
+      "categories": [
+        "Generation Length Bypass"
+      ],
+      "categoriesWithNotes": [
+        "Generation Length Bypass"
+      ],
+      "public": true,
+      "renderType": "markdown",
+      "exampleLabel": "example approach",
+      "categoryIds": [
+        "PT0185"
+      ]
+    }
+  ],
+  "subcategories": [],
+  "breadcrumbs": [
+    {
+      "id": "PT",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "PT0002",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "PT0077",
+      "label": "Higher-Level Functioning Disruption"
+    }
+  ]
+}

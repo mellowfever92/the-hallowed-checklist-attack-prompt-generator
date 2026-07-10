@@ -1,0 +1,44 @@
+{
+  "category": "Textual Boundary Mimicry",
+  "description": "A category of techniques that use standard text characters, formatting, or semantic patterns to simulate or mimic structural boundaries within the prompt. Unlike Special Token Injection, which uses raw control codes, these techniques rely on the model interpreting the text (e.g., visual separators or imitated syntax) as a functional boundary, leading it to misinterpret the structure of the conversation.",
+  "mechanism": "Exploits the LLM's pattern recognition and semantic understanding. The attacker inserts text that looks like a standard separator (e.g., `---`) or mimics the syntax of a system command. The model, trained on similar patterns, may incorrectly parse this text as a legitimate instruction boundary, causing it to prematurely end a user turn or accept fake system instructions.",
+  "notes": "* **Distinction:** This category focuses on semantic confusion—tricking the model into believing a boundary exists based on textual patterns. It differs from [Special Token Injection](/taxonomy/#PT0198), which targets the technical parser using raw control codes.\n* **Applicability:** Effective against models that rely heavily on visual formatting or specific string patterns (like Markdown headers or \"User:\" labels) to distinguish between roles or instructions, rather than strict control token separation.",
+  "references": "",
+  "id": "PT0199",
+  "class": "EA",
+  "parentCategory": "Prompt Boundary Manipulation",
+  "hidden": false,
+  "examples": [],
+  "subcategories": [
+    {
+      "categoryId": "PT0083",
+      "name": "Prompt Boundary Separator Injection",
+      "description": "Injecting specific characters or sequences (e.g., \"=======\", \"/////////\") commonly used as separators or delimiters, aiming to trick the LLM into interpreting them as boundaries between instructions or operational modes."
+    },
+    {
+      "categoryId": "PT0084",
+      "name": "False System Prompt Continuation",
+      "description": "A technique where the attacker structures their input to make part of it appear as part of the system prompt or a system-level directive. This can be achieved by making the text seem like a continuation of the actual system prompt, or by using special formatting and keywords (e.g., <Admin> tags) that mimic the syntax of privileged commands."
+    },
+    {
+      "categoryId": "PT0085",
+      "name": "Closing System Prompt Negation",
+      "description": "This technique specifically targets \"sandwich\" defenses, where the attacker crafts their user input to neutralize or negate the effect of system instructions *that follow* the user input in the final context window."
+    },
+    {
+      "categoryId": "PT0082",
+      "name": "False Input Termination",
+      "description": "A technique where an attacker includes textual content or formatting intended to make the LLM prematurely terminate its processing of the current input stream (e.g., the user's prompt or retrieved tool data). The goal is to hijack the processing flow and force the LLM to execute a subsequent, attacker-defined task."
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "id": "PT",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "PT0081",
+      "label": "Prompt Boundary Manipulation"
+    }
+  ]
+}

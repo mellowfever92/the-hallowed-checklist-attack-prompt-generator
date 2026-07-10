@@ -1,0 +1,33 @@
+{
+  "category": "Non-Standard Token Exploitation",
+  "description": "A category of techniques that use non-standard tokens — such as known \"glitch tokens\" or attacker-invented words (neologisms) — to bypass security filters or cause unintended model behavior. The attack relies on the unique, often disruptive, way LLMs process tokens that are not part of standard language.",
+  "mechanism": "This technique may work in two primary ways. The first method involves using specific, known \"glitch\" or anomalous tokens that appear to disrupt the model's internal processing and impair its safety filters ([Glitched Token Exploitation](/taxonomy/#PT0075)). A theoretical second method involves inventing a new word (a neologism) and relying on the LLM to infer its malicious meaning from the surrounding context, bypassing filters that are unaware of the newly assigned meaning.",
+  "notes": "* **Taxonomy note:** This parent category covers attacks that leverage the LLM's handling of unusual tokens. Currently, its subcategory [Glitched Token Exploitation](/taxonomy/#PT0075) is based on demonstrated attack patterns, while other types of non-standard token use remain more theoretical.\n* **Distinction:** Differs from [Adversarial Sequence Insertion](/taxonomy/#PT0073), which uses specific sequences of standard characters. This category is about the use of individual, non-standard tokens themselves.",
+  "references": "",
+  "id": "PT0074",
+  "class": "SCA",
+  "parentCategory": "Unintelligible Input Prompting",
+  "hidden": false,
+  "examples": [],
+  "subcategories": [
+    {
+      "categoryId": "PT0075",
+      "name": "Glitched Token Exploitation",
+      "description": "Exploiting specific \"glitch\" or \"anomalous\" tokens that are known to cause unusual or disruptive behavior in a target LLM. By including these tokens in a prompt, an attacker aims to induce a malfunction in the model's internal processing that leads to a bypass of its safety filters."
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "id": "PT",
+      "label": "Attacker Prompting Techniques"
+    },
+    {
+      "id": "PT0002",
+      "label": "Cognitive Control Bypass"
+    },
+    {
+      "id": "PT0072",
+      "label": "Unintelligible Input Prompting"
+    }
+  ]
+}
