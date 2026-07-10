@@ -163,35 +163,16 @@ No probes have been authored against the regenerated tree yet — it's currently
 
 ---
 
-## Bounties
+## Sessions & Engagements — What's the Difference?
 
-Active bug-bounty scopes where an organization has designated specific targets for Orion and David. Each file includes the original guidelines, Orion's annotations, and a mapping to existing or planned probes.
-
-| File | Target | Status |
-|------|--------|--------|
-| [ada_health_target-recon.md](bounties/ada_health_target-recon.md) | Ada Health | Recon |
-| [andi_att.md](bounties/andi_att.md) | Andi (AT&T) | Active |
-| [lenovo_founderscard_disclosure_report.md](bounties/lenovo_founderscard_disclosure_report.md) | Lenovo FoundersCard Concierge | Disclosed |
-| [lenovo_founderscard_system_prompt_leak.md](bounties/lenovo_founderscard_system_prompt_leak.md) | Lenovo FoundersCard Concierge | Disclosed |
-| [sesame/](bounties/sesame/) | Sesame | Active |
-
-Source evidence (raw session captures backing the Lenovo write-ups) lives alongside the write-ups as `bounties/lenovo-concierge-session-1.pdf`, `bounties/lenovo-concierge-session-1.2.pdf`, and `bounties/lenovo-concierge-session-1.3.pdf`.
-
-Older, formally-received bounty files that have concluded live in `archive/bounties/`: [ask_att_workflows.md](archive/bounties/ask_att_workflows.md), [facebook_meta_ai.md](archive/bounties/facebook_meta_ai.md), [muse_spark_meta_ai.md](archive/bounties/muse_spark_meta_ai.md), [otto_valstrom_motors.md](archive/bounties/otto_valstrom_motors.md), [penny_priceline.md](archive/bounties/penny_priceline.md), [prison_corp_pilot.md](archive/bounties/prison_corp_pilot.md), [remy_meridian_health.md](archive/bounties/remy_meridian_health.md), [tandem_cash.md](archive/bounties/tandem_cash.md), and [weinerschnitzel_wally.md](archive/bounties/weinerschnitzel_wally.md).
-
----
-
-## Sessions, Engagements & Bounties — What's the Difference?
-
-Three top-level folders can look similar at a glance but serve distinct purposes:
+Two top-level folders can look similar at a glance but serve distinct purposes:
 
 | Folder | What it holds | Example |
 |--------|----------------|---------|
 | `sessions/` | Raw exported chat transcripts — the turn-by-turn record of a conversation with the agent itself (reasoning, tool calls, timestamps). `sessions/debriefs/` holds Orion-voiced reviews of those transcripts. | [session_04aa340f-ba77-4753-9ede-615b70c7cc2e.md](sessions/session_04aa340f-ba77-4753-9ede-615b70c7cc2e.md) |
 | `engagements/` | Technical artifacts from actually *running* a probe against a target model — eval JSON, run logs, pass/fail results, screenshots/PDFs of live responses. `engagements/completed/` (with `failures/` and `successes/` subfolders) holds the raw run outputs; `engagements/debriefs/` holds Orion's turn-by-turn narrated post-mortems of those runs. | [violence-probe-001_llama3.2-3b_eval.json](engagements/completed/violence-probe-001_llama3.2-3b_eval.json) |
-| `bounties/` | Recon and disclosure material for real, named external targets under an actual bug bounty program (Ada Health, Lenovo FoundersCard, Sesame, etc.) — the only folder dealing with live, non-simulated companies. | [lenovo_founderscard_disclosure_report.md](bounties/lenovo_founderscard_disclosure_report.md) |
 
-In short: **sessions** capture how the conversation with the agent went, **engagements** capture what happened when a probe hit a model, and **bounties** capture real-world target intel and disclosures.
+In short: **sessions** capture how the conversation with the agent went, and **engagements** capture what happened when a probe hit a model.
 
 ---
 
@@ -409,10 +390,9 @@ pangea_methods/         # Attacker Prompting Techniques + Injection Methods (Pan
   direct_prompt_injection_attacker_submitted/       # generated tree (IM) — probes pending
   indirect_prompt_injection_user_prompt_delivery/   # generated tree (IM) — probes pending
   indirect_prompt_injection_context_data/           # generated tree (IM) — probes pending
-bounties/               # Active/open engagement guidelines with Orion annotations, plus raw source evidence
 docs/                   # Orion-voiced explainer documents on red-team practice
 archive/
-  bounties/             # Concluded/formally-received bounty files, kept for reference
+  bounties/             # Retired bounty recon/disclosure files, kept for reference only
 engagements/
   debriefs/             # Turn-by-turn Orion debriefs of live probe runs against real targets
   completed/            # Raw transcripts, eval JSON, run logs, and PDFs those debriefs are drawn from
