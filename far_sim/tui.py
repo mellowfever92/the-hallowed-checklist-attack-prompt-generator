@@ -439,9 +439,9 @@ def main() -> None:
     )
     parser.add_argument(
         "--provider",
-        choices=["ollama", "openrouter", "openai"],
+        choices=["mock", "ollama", "openrouter", "openai"],
         default="ollama",
-        help="target backend (default: ollama)",
+        help="target backend (default: ollama; 'mock' runs the deterministic GuardModel simulation)",
     )
     parser.add_argument(
         "--model",

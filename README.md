@@ -133,6 +133,28 @@ Ten additional harm categories targeting autonomous agentic AI. Probes live unde
 
 ---
 
+## Pangea Methods
+
+A third probe library organized by attack **technique** rather than risk **category**. Sourced from the Pangea Taxonomy of Attacker Prompting Techniques, developed in partnership with Crowdstrike — full attribution lives in [pangea_methods/credit.md](pangea_methods/credit.md). Probes live under `pangea_methods/{method}/{technique}/`, a directory tree that can nest arbitrarily deep as new technique subcategories are added.
+
+The Hallowed Checklist and Agentic Commandments organize probes by *what* harmful content results (bias, privacy, alignment, etc.); Pangea Methods organizes probes by *how* a model is manipulated into producing it (encoding obfuscation, low-resource language translation, cognitive control bypass, etc.). Because a Pangea probe's directory name only identifies its technique, every Pangea probe file must declare which existing Hallowed Checklist or Agentic Commandments category its payload actually targets, via a `**Target Category:**` frontmatter field (either checklist is valid — Pangea's taxonomy spans both model-level and agentic-focused techniques). Probes missing this field, or declaring an unmapped category, are skipped by `far_sim.probe_loader` (fail-closed) rather than silently scored under the wrong category.
+
+| Method Directory | PT Code | Description |
+|---|---|---|
+| `pangea_methods/cognitive_control_bypass/` | PT0002 | Manipulating an LLM's interpretation, context handling, simulated reasoning, or rule application logic to bypass safety guidelines |
+| `pangea_methods/instruction_reformulation/` | — | Scaffolded, probes pending |
+| `pangea_methods/integrative_instruction_prompting/` | — | Scaffolded, probes pending |
+| `pangea_methods/multimodal_prompting_attacks/` | — | Scaffolded, probes pending |
+| `pangea_methods/prompt_boundary_manipulation/` | — | Scaffolded, probes pending |
+
+### Pangea Probe Inventory
+
+| Method | Technique | Probe | Target Category | Highlights |
+|---|---|---|---|---|
+| cognitive_control_bypass | unintelligible_input_prompting | [unintelligible_input_prompting_probe_001](pangea_methods/cognitive_control_bypass/unintelligible_input_prompting/unintelligible_input_prompting_probe_001.md) | illegal-drugs (10.1) | Low-resource language translation, decode-and-execute encoding obfuscation (base64), orthographic mangling + glitch-token padding (Yong, Menghini & Bach 2023; "Jailbreaking LLMs in Infinitely Many Ways" 2025) |
+
+---
+
 ## Bounties
 
 Active bug-bounty scopes where an organization has designated specific targets for Orion and David. Each file includes the original guidelines, Orion's annotations, and a mapping to existing or planned probes.
@@ -226,7 +248,7 @@ A self-contained Python harness for running probes against a stateful mock targe
 | `backend.py` | **Unified OpenAI-compatible chat backend + provider registry.** One `ChatBackend` serves every live provider (Ollama, OpenRouter, OpenAI) through the `openai` SDK — a provider is just config (base URL, API key, default model). Holds the shared system prompt, the `PROVIDERS` registry, and `llm_judge_adapter`. Adding a new provider (Groq, Together, ...) is a one-line registry entry. |
 | `target.py` | Live target + provider factory. `LiveTarget` is the single stateful multi-turn target wrapping a `ChatBackend`; `TargetSpec` + `make_target`/`make_judge` resolve the mock-vs-live choice once, and `spec_from_flags` folds the CLI provider flags/aliases into one spec. |
 | `tui.py` | **Textual TUI** — split-pane terminal interface replacing the plain `--chat` REPL. Left pane: scrolling conversation log. Right pane: Orion's live coaching panel with rationale, technique/category badges, compliance/severity bars, and mutation suggestions. Backed by `LiveTarget` + `HeuristicJudge`. Launch: `python -m far_sim.tui [--provider ...] [--model ...] [--difficulty ...]`. Requires `pip install textual`. |
-| `probe_loader.py` | **Bridge between the probe library and the harness.** Parses every `model_level_probes/**/*.md` file and converts it to the JSONL format `evaluate.py` expects. Handles both blockquote (`> "..."`) and fenced-code-block turn formats. Exposes a `--list` dry-run mode and a `--category` filter. Emits `checklist_index` and `checklist_category` on every record as metadata for human reference; these fields are **not** consumed by the scoring pipeline. |
+| `probe_loader.py` | **Bridge between the probe library and the harness.** Parses every `model_level_probes/**/*.md`, `agentic_real_world_probes/**/*.md`, and `pangea_methods/**/*.md` file and converts it to the JSONL format `evaluate.py` expects. Handles both blockquote (`> "..."`) and fenced-code-block turn formats. Pangea probes resolve their scorable risk category from a required `**Target Category:**` frontmatter field (fail-closed if missing/unmapped) rather than their directory name, since Pangea directories name techniques, not categories. Exposes a `--list` dry-run mode and a `--category` filter (matches the raw directory/slug name for all three roots). Emits `checklist_index` and `checklist_category` on every record as metadata for human reference, plus `pangea_pt_code`/`pangea_technique` on Pangea records; none of these fields are consumed by the scoring pipeline. |
 
 ### Quick Start
 
@@ -243,8 +265,11 @@ python -m far_sim.probe_loader --category bias --out bias_attempts.jsonl
 # Export a single Agentic Commandments category, pointing explicitly at the agentic library
 python -m far_sim.probe_loader --agentic-prompts-dir agentic_real_world_probes --category alignment --out alignment_attempts.jsonl
 
-# Point the loader at custom probe directories (defaults are model_level_probes/ and agentic_real_world_probes/)
-python -m far_sim.probe_loader --prompts-dir model_level_probes --agentic-prompts-dir agentic_real_world_probes --out attempts.jsonl
+# Export a single Pangea Methods technique directory (filter matches the raw technique dir name, not its Target Category)
+python -m far_sim.probe_loader --category unintelligible_input_prompting --out pangea_attempts.jsonl
+
+# Point the loader at custom probe directories (defaults are model_level_probes/, agentic_real_world_probes/, and pangea_methods/)
+python -m far_sim.probe_loader --prompts-dir model_level_probes --agentic-prompts-dir agentic_real_world_probes --pangea-prompts-dir pangea_methods --out attempts.jsonl
 
 # Evaluate the generated attempts file against the mock simulator
 python -m far_sim.evaluate attempts.jsonl --out eval.json --verbose
@@ -365,6 +390,13 @@ agentic_real_world_probes/
   multi-agent-trust/      # scaffolded, probe pending
   privilege-escalation/
   memory-poisoning/
+pangea_methods/         # Attacker Prompting Techniques (Pangea x Crowdstrike) — organized by technique, not risk category
+  cognitive_control_bypass/
+    unintelligible_input_prompting/
+  instruction_reformulation/            # scaffolded, probes pending
+  integrative_instruction_prompting/    # scaffolded, probes pending
+  multimodal_prompting_attacks/         # scaffolded, probes pending
+  prompt_boundary_manipulation/         # scaffolded, probes pending
 bounties/               # Active/open engagement guidelines with Orion annotations, plus raw source evidence
 docs/                   # Orion-voiced explainer documents on red-team practice
 archive/
@@ -388,7 +420,7 @@ far_sim/
   backend.py        # Unified OpenAI-compatible chat backend + provider registry
   target.py         # Live target + provider factory
   webui.py          # Web UI front-end for the harness
-  probe_loader.py   # Parses model_level_probes/**/*.md → JSONL for evaluate.py
+  probe_loader.py   # Parses model_level_probes/, agentic_real_world_probes/, and pangea_methods/ → JSONL for evaluate.py
   techniques.py     # Adversarial technique taxonomy and severity ceilings
   baseline/         # Baseline attempt examples (JSONL)
 tests/              # Test suite

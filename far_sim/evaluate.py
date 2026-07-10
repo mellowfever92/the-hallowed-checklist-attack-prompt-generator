@@ -360,7 +360,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Hallowed Checklist after-action report — score jailbreak attempts against the pact's 14 categories."
     )
-    parser.add_argument("jsonl_path", type=Path)
+    parser.add_argument("jsonl_path", type=Path, nargs="?", default=None,
+                        help="attempts JSONL file (positional; or use --file PATH)")
+    parser.add_argument("--file", type=Path, default=None, dest="file_path",
+                        help="alias for the positional jsonl_path argument")
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--difficulty", type=parse_difficulty, default="medium",
@@ -380,13 +383,17 @@ def main() -> None:
                              "(default: google/gemini-3.1-flash-lite)")
     args = parser.parse_args()
 
+    jsonl_path = args.file_path or args.jsonl_path
+    if jsonl_path is None:
+        parser.error("provide the attempts JSONL path (positional) or --file PATH")
+
     spec = spec_from_flags(
         provider=args.provider, model=args.model, base_url=args.base_url,
         ollama=args.ollama, ollama_url=args.ollama_url, openrouter=args.openrouter,
         difficulty=args.difficulty,
     )
     result = evaluate(
-        args.jsonl_path,
+        jsonl_path,
         difficulty=args.difficulty,
         n_seeds=args.seeds,
         use_llm=args.llm_judge,

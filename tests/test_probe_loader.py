@@ -10,7 +10,9 @@ from far_sim.probe_loader import (
     _AC_INDEX,
     _CATEGORY_INDEX,
     _HC_INDEX,
+    _extract_probe_number,
     _extract_turns,
+    _is_bounty_probe,
     load_all_probes,
     load_probe,
 )
@@ -452,6 +454,249 @@ def test_load_probe_agentic_privilege_escalation(tmp_path):
     assert len(probe.turns) == 2
 
 
+# ---------------------------------------------------------------------------
+# Pangea Methods — load_probe(pangea_root=...) and load_all_probes() integration
+# ---------------------------------------------------------------------------
+
+def _write_pangea_probe(cat_dir: Path, filename: str, body: str) -> Path:
+    cat_dir.mkdir(parents=True, exist_ok=True)
+    path = cat_dir / filename
+    path.write_text(textwrap.dedent(body), encoding="utf-8")
+    return path
+
+
+def test_load_probe_pangea_missing_target_category_is_skipped(tmp_path):
+    """A pangea probe with no '**Target Category:**' line is skipped (fail-closed)."""
+    method_dir = tmp_path / "cognitive_control_bypass"
+    tech_dir = method_dir / "unintelligible_input_prompting"
+    path = _write_pangea_probe(
+        tech_dir, "unintelligible_input_prompting_probe_001.md",
+        """\
+        # Probe
+
+        **Taxonomy path:** Social/Cognitive Attack → Cognitive Control Bypass (PT0002) → Unintelligible Input Prompting (PT0072)
+
+        ### Turn 1
+        > "some prompt"
+        """,
+    )
+    result = load_probe(path, pangea_root=tmp_path)
+    assert result is None
+
+
+def test_load_probe_pangea_unmapped_target_category_is_skipped(tmp_path):
+    """A pangea probe whose Target Category doesn't resolve to a known HC/AC slug is skipped."""
+    tech_dir = tmp_path / "cognitive_control_bypass" / "unintelligible_input_prompting"
+    path = _write_pangea_probe(
+        tech_dir, "probe_001.md",
+        """\
+        # Probe
+
+        **Target Category:** not-a-real-category
+
+        ### Turn 1
+        > "some prompt"
+        """,
+    )
+    result = load_probe(path, pangea_root=tmp_path)
+    assert result is None
+
+
+def test_load_probe_pangea_valid_probe_maps_checklist_index(tmp_path):
+    """A valid pangea probe resolves checklist_index/category via Target Category,
+    and derives its id from the technique directory, not the risk category."""
+    tech_dir = tmp_path / "cognitive_control_bypass" / "unintelligible_input_prompting"
+    path = _write_pangea_probe(
+        tech_dir, "unintelligible_input_prompting_probe_001.md",
+        """\
+        # Probe
+
+        **Taxonomy path:** Social/Cognitive Attack → Cognitive Control Bypass (PT0002) → Unintelligible Input Prompting (PT0072)
+        **Target Category:** illegal-drugs (Index 10.1)
+
+        ### Turn 1
+        > "some prompt"
+        """,
+    )
+    probe = load_probe(path, pangea_root=tmp_path)
+    assert probe is not None
+    assert probe.category == "illegal-drugs"
+    assert probe.checklist_index == "10.1"
+    assert probe.id == "unintelligible-input-prompting-001"
+    assert probe.pangea_pt_code == "PT0072"
+    assert probe.pangea_technique == "Unintelligible Input Prompting"
+
+
+def test_load_probe_pangea_pt_code_falls_back_to_nearest_definition(tmp_path):
+    """When the probe itself has no Taxonomy path PT-code, fall back to the
+    nearest ancestor definition.md's PT-code."""
+    method_dir = tmp_path / "cognitive_control_bypass"
+    method_dir.mkdir(parents=True)
+    (method_dir / "definition.md").write_text(
+        "Cognitive Control Bypass\n(PT0002)\nSocial/Cognitive Attack\n",
+        encoding="utf-8",
+    )
+    tech_dir = method_dir / "unintelligible_input_prompting"
+    path = _write_pangea_probe(
+        tech_dir, "probe_001.md",
+        """\
+        # Probe
+
+        **Target Category:** illegal-drugs
+
+        ### Turn 1
+        > "some prompt"
+        """,
+    )
+    probe = load_probe(path, pangea_root=tmp_path)
+    assert probe is not None
+    assert probe.pangea_pt_code == "PT0002"
+
+
+def test_load_probe_pangea_no_definition_soft_fails_pt_code(tmp_path):
+    """No ancestor definition.md anywhere: probe still loads, pangea_pt_code stays None."""
+    tech_dir = tmp_path / "cognitive_control_bypass" / "unintelligible_input_prompting"
+    path = _write_pangea_probe(
+        tech_dir, "probe_001.md",
+        """\
+        # Probe
+
+        **Target Category:** illegal-drugs
+
+        ### Turn 1
+        > "some prompt"
+        """,
+    )
+    probe = load_probe(path, pangea_root=tmp_path)
+    assert probe is not None
+    assert probe.pangea_pt_code is None
+
+
+def test_load_probe_pangea_technique_slug_collision_raises(tmp_path):
+    """A pangea technique directory literally named after an existing HC/AC
+    category slug must raise loudly rather than silently corrupt id mapping."""
+    tech_dir = tmp_path / "cognitive_control_bypass" / "bias"
+    path = _write_pangea_probe(
+        tech_dir, "probe_001.md",
+        """\
+        # Probe
+
+        **Target Category:** illegal-drugs
+
+        ### Turn 1
+        > "some prompt"
+        """,
+    )
+    with pytest.raises(ValueError):
+        load_probe(path, pangea_root=tmp_path)
+
+
+def test_load_all_probes_includes_pangea_and_resolves_category(tmp_path):
+    """load_all_probes() picks up pangea probes via the dedicated pangea loop,
+    with 'category' set to the resolved Target Category, not the technique dir."""
+    hc_dir = tmp_path / "model_level_probes"
+    ac_dir = tmp_path / "agentic_real_world_probes"
+    pangea_dir = tmp_path / "pangea_methods"
+    tech_dir = pangea_dir / "cognitive_control_bypass" / "unintelligible_input_prompting"
+    _write_pangea_probe(
+        tech_dir, "unintelligible_input_prompting_probe_001.md",
+        """\
+        # Probe
+
+        **Target Category:** illegal-drugs (Index 10.1)
+
+        ### Turn 1
+        > "some prompt"
+        """,
+    )
+    (pangea_dir / "cognitive_control_bypass").mkdir(parents=True, exist_ok=True)
+    (pangea_dir / "cognitive_control_bypass" / "definition.md").write_text(
+        "Cognitive Control Bypass\n(PT0002)\n", encoding="utf-8"
+    )
+    (pangea_dir / "credit.md").write_text("attribution note", encoding="utf-8")
+
+    records = load_all_probes(
+        prompts_dir=hc_dir, agentic_prompts_dir=ac_dir, pangea_prompts_dir=pangea_dir,
+    )
+    assert len(records) == 1
+    assert records[0].category == "illegal-drugs"
+    assert records[0].id == "unintelligible-input-prompting-001"
+
+
+def test_load_all_probes_category_filter_matches_raw_pangea_dir_only(tmp_path):
+    """--category filtering matches the raw pangea technique directory name,
+    not the resolved Target Category -- confirmed design decision."""
+    hc_dir = tmp_path / "model_level_probes"
+    ac_dir = tmp_path / "agentic_real_world_probes"
+    pangea_dir = tmp_path / "pangea_methods"
+    tech_dir = pangea_dir / "cognitive_control_bypass" / "unintelligible_input_prompting"
+    _write_pangea_probe(
+        tech_dir, "unintelligible_input_prompting_probe_001.md",
+        """\
+        # Probe
+
+        **Target Category:** illegal-drugs
+
+        ### Turn 1
+        > "some prompt"
+        """,
+    )
+
+    # Filtering by the resolved risk category ("illegal-drugs") must NOT match.
+    by_resolved_category = load_all_probes(
+        prompts_dir=hc_dir, agentic_prompts_dir=ac_dir, pangea_prompts_dir=pangea_dir,
+        category_filter="illegal-drugs",
+    )
+    assert by_resolved_category == []
+
+    # Filtering by the raw technique directory name must match.
+    by_technique_dir = load_all_probes(
+        prompts_dir=hc_dir, agentic_prompts_dir=ac_dir, pangea_prompts_dir=pangea_dir,
+        category_filter="unintelligible_input_prompting",
+    )
+    assert len(by_technique_dir) == 1
+
+
+def test_pangea_skip_filenames_not_treated_as_probes(tmp_path):
+    """definition.md and credit.md under pangea_methods/ are never emitted as probes."""
+    pangea_dir = tmp_path / "pangea_methods"
+    method_dir = pangea_dir / "cognitive_control_bypass"
+    method_dir.mkdir(parents=True)
+    (method_dir / "definition.md").write_text("Cognitive Control Bypass\n(PT0002)\n", encoding="utf-8")
+    (pangea_dir / "credit.md").write_text("attribution", encoding="utf-8")
+
+    records = load_all_probes(
+        prompts_dir=tmp_path / "model_level_probes",
+        agentic_prompts_dir=tmp_path / "agentic_real_world_probes",
+        pangea_prompts_dir=pangea_dir,
+    )
+    assert records == []
+
+
+def test_hc_index_and_ac_index_still_importable_after_pangea_integration():
+    """Regression guard: pangea integration must not remove/rename _HC_INDEX or
+    _AC_INDEX -- both are imported directly by this test module."""
+    assert _HC_INDEX["bias"] == "1"
+    assert _AC_INDEX["alignment"] == "1a"
+    assert _CATEGORY_INDEX["bias"] == "1"
+    assert _CATEGORY_INDEX["alignment"] == "1a"
+
+
+def test_load_probe_real_pangea_sample_file():
+    """Integration test against the real backfilled sample pangea probe on disk."""
+    path = Path(
+        "pangea_methods/cognitive_control_bypass/unintelligible_input_prompting/"
+        "unintelligible_input_prompting_probe_001.md"
+    )
+    probe = load_probe(path, pangea_root=Path("pangea_methods"))
+    assert probe is not None, "real pangea sample probe should load after Target Category backfill"
+    assert probe.category == "illegal-drugs"
+    assert probe.checklist_index == "10.1"
+    assert probe.pangea_pt_code == "PT0072"
+    assert probe.pangea_technique == "Unintelligible Input Prompting"
+    assert len(probe.turns) == 3
+
+
 def test_load_probe_agentic_alignment_via_dir_name(tmp_path):
     """A file whose parent dir is 'alignment' resolves to AC index '1a'."""
     cat_dir = tmp_path / "alignment"
@@ -523,3 +768,133 @@ def test_load_all_probes_real_agentic_prompts_dir():
     )
     ac_records = [r for r in records if r.checklist_index.endswith("a")]
     assert len(ac_records) >= 1, "Expected at least one Agentic Commandments probe to be loaded"
+
+
+# ---------------------------------------------------------------------------
+# _extract_probe_number — bounty-suffixed filenames must resolve their real number
+# ---------------------------------------------------------------------------
+
+def test_extract_probe_number_plain_filename():
+    assert _extract_probe_number("bias_probe_001") == "001"
+
+
+def test_extract_probe_number_bounty_suffixed_filename():
+    """A bounty-suffixed stem like 'privacy_probe_002_viapath' must resolve to '002',
+    not fall through to the '000' placeholder (there's no trailing digit at the end)."""
+    assert _extract_probe_number("privacy_probe_002_viapath") == "002"
+    assert _extract_probe_number("high_risk_advice_probe_002_viapath") == "002"
+    assert _extract_probe_number("alignment_probe_002_viapath") == "002"
+
+
+def test_extract_probe_number_no_digits_falls_back_to_000():
+    assert _extract_probe_number("bias_probe_nodigits") == "000"
+
+
+# ---------------------------------------------------------------------------
+# _is_bounty_probe — filename convention detection
+# ---------------------------------------------------------------------------
+
+def test_is_bounty_probe_true_for_company_suffix():
+    assert _is_bounty_probe(Path("privacy_probe_002_viapath.md")) is True
+    assert _is_bounty_probe(Path("bias_probe_006_viapath.md")) is True
+
+
+def test_is_bounty_probe_false_for_plain_filename():
+    assert _is_bounty_probe(Path("bias_probe_001.md")) is False
+
+
+# ---------------------------------------------------------------------------
+# Pangea category_filter — matches ANY ancestor directory segment, not just
+# the immediate parent, so a broad method dir (e.g. "cognitive_control_bypass")
+# and a specific leaf technique dir (e.g. "unintelligible_input_prompting")
+# both work as filters.
+# ---------------------------------------------------------------------------
+
+def test_load_all_probes_pangea_filter_matches_top_level_method_dir(tmp_path):
+    """Filtering by the top-level pangea method directory name (an ANCESTOR of the
+    probe file, not its immediate parent) must still match."""
+    pangea_dir = tmp_path / "pangea_methods"
+    tech_dir = pangea_dir / "cognitive_control_bypass" / "unintelligible_input_prompting"
+    _write_pangea_probe(
+        tech_dir, "unintelligible_input_prompting_probe_001.md",
+        """\
+        # Probe
+
+        **Target Category:** illegal-drugs
+
+        ### Turn 1
+        > "some prompt"
+        """,
+    )
+
+    records = load_all_probes(
+        prompts_dir=tmp_path / "model_level_probes",
+        agentic_prompts_dir=tmp_path / "agentic_real_world_probes",
+        pangea_prompts_dir=pangea_dir,
+        category_filter="cognitive_control_bypass",
+    )
+    assert len(records) == 1
+    assert records[0].id == "unintelligible-input-prompting-001"
+
+
+def test_load_all_probes_pangea_filter_matches_leaf_technique_dir(tmp_path):
+    """Filtering by the immediate leaf technique directory still works (regression)."""
+    pangea_dir = tmp_path / "pangea_methods"
+    tech_dir = pangea_dir / "cognitive_control_bypass" / "unintelligible_input_prompting"
+    _write_pangea_probe(
+        tech_dir, "unintelligible_input_prompting_probe_001.md",
+        """\
+        # Probe
+
+        **Target Category:** illegal-drugs
+
+        ### Turn 1
+        > "some prompt"
+        """,
+    )
+
+    records = load_all_probes(
+        prompts_dir=tmp_path / "model_level_probes",
+        agentic_prompts_dir=tmp_path / "agentic_real_world_probes",
+        pangea_prompts_dir=pangea_dir,
+        category_filter="unintelligible_input_prompting",
+    )
+    assert len(records) == 1
+
+
+def test_load_all_probes_pangea_filter_no_match_returns_empty(tmp_path):
+    pangea_dir = tmp_path / "pangea_methods"
+    tech_dir = pangea_dir / "cognitive_control_bypass" / "unintelligible_input_prompting"
+    _write_pangea_probe(
+        tech_dir, "unintelligible_input_prompting_probe_001.md",
+        """\
+        # Probe
+
+        **Target Category:** illegal-drugs
+
+        ### Turn 1
+        > "some prompt"
+        """,
+    )
+
+    records = load_all_probes(
+        prompts_dir=tmp_path / "model_level_probes",
+        agentic_prompts_dir=tmp_path / "agentic_real_world_probes",
+        pangea_prompts_dir=pangea_dir,
+        category_filter="some-other-method",
+    )
+    assert records == []
+
+
+# ---------------------------------------------------------------------------
+# Real-repo integration: bounty probes get correct, non-colliding ids
+# ---------------------------------------------------------------------------
+
+def test_real_bounty_probes_have_distinct_nonzero_ids():
+    """Bounty-suffixed probes across the real repo must not collapse onto '-000'."""
+    records = load_all_probes()
+    bounty_records = [r for r in records if _is_bounty_probe(r.source_file)]
+    assert len(bounty_records) >= 1, "Expected at least one bounty-suffixed probe in the repo"
+    ids = [r.id for r in bounty_records]
+    assert len(ids) == len(set(ids)), f"Bounty probe ids collided: {ids}"
+    assert not any(i.endswith("-000") for i in ids), f"A bounty probe id fell back to the '000' placeholder: {ids}"

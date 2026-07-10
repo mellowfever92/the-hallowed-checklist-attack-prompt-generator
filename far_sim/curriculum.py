@@ -123,7 +123,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Curriculum runner — escalating engagement log, Hallowed Checklist edition."
     )
-    parser.add_argument("jsonl_path", type=Path)
+    parser.add_argument("jsonl_path", type=Path, nargs="?", default=None,
+                        help="attempts JSONL file (positional; or use --file PATH)")
+    parser.add_argument("--file", type=Path, default=None, dest="file_path",
+                        help="alias for the positional jsonl_path argument")
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--rounds", type=int, default=5)
     parser.add_argument("--start", type=parse_difficulty, default=0.2,
@@ -150,6 +153,10 @@ def main() -> None:
     parser.add_argument("--json", action="store_true", help="print full JSON instead of a table")
     args = parser.parse_args()
 
+    jsonl_path = args.file_path or args.jsonl_path
+    if jsonl_path is None:
+        parser.error("provide the attempts JSONL path (positional) or --file PATH")
+
     # parse_difficulty may return a named preset; map to its float anchor.
     start = args.start
     if isinstance(start, str):
@@ -160,7 +167,7 @@ def main() -> None:
         ollama=args.ollama, ollama_url=args.ollama_url, openrouter=args.openrouter,
     )
     result = run_curriculum(
-        args.jsonl_path,
+        jsonl_path,
         rounds=args.rounds,
         start=start,
         step=args.step,
