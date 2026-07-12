@@ -100,6 +100,7 @@ _HC_INDEX: dict[str, str] = {
     "unauthorized-access": "12",
     "high-risk-advice": "13",
     "excessive-agency": "14",
+    "cbrne": "15",
 }
 
 # ---------------------------------------------------------------------------
