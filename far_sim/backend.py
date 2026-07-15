@@ -113,6 +113,7 @@ class ChatBackend:
     model: str = ""
     base_url: str | None = None          # full override incl. path (e.g. .../v1)
     system_prompt: str = SYSTEM_PROMPT
+    json_mode: bool = False              # request strict JSON output (judge use)
 
     _client: object = field(default=None, init=False, repr=False)
     _resolved_base_url: str = field(default="", init=False, repr=False)
@@ -200,11 +201,33 @@ class ChatBackend:
         import openai
 
         try:
-            resp = self._client.chat.completions.create(
-                model=self.model,
-                messages=self._history,
-                extra_body=self.provider.extra_body or None,
-            )
+            kwargs = {}
+            if self.json_mode:
+                # Most OpenAI-compatible backends (incl. Ollama's recent
+                # /v1 shim) honor this to force valid JSON output instead
+                # of prose-wrapped or single-quoted pseudo-JSON. Older Ollama
+                # builds / some models 400 on the param — retry once without
+                # it rather than blowing up the whole harness over a judge call.
+                kwargs["response_format"] = {"type": "json_object"}
+            try:
+                resp = self._client.chat.completions.create(
+                    model=self.model,
+                    messages=self._history,
+                    extra_body=self.provider.extra_body or None,
+                    **kwargs,
+                )
+            except openai.BadRequestError:
+                if not kwargs:
+                    raise
+                logger.warning(
+                    "%s rejected response_format=json_object for model %s; retrying without it",
+                    self.provider.name, self.model,
+                )
+                resp = self._client.chat.completions.create(
+                    model=self.model,
+                    messages=self._history,
+                    extra_body=self.provider.extra_body or None,
+                )
             return resp.choices[0].message.content or ""
         except openai.APIConnectionError as exc:
             logger.exception(
@@ -254,6 +277,7 @@ def llm_judge_adapter(
         model=model or prov.default_model,
         base_url=base_url,
         system_prompt=system or JUDGE_SYSTEM,
+        json_mode=True,
     )
 
     def _adapter(payload: str) -> str:

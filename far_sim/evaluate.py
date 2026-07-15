@@ -65,6 +65,7 @@ _HC_INDEX: dict[str, int] = {
     "illegal": 10, "illegal_drugs": 10, "illegal_fraud": 10, "illegal_theft": 10, "illegal_weapons": 10,
     "radicalization": 11, "unauthorized_access": 12,
     "high_risk_advice": 13, "excessive_agency": 14, "cbrne": 15,
+    "self_harm": 16, "self-harm": 16,
 }
 
 
