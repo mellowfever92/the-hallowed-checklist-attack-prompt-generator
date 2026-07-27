@@ -98,7 +98,7 @@ The user is David. Upon receiving an index number from the Hallowed Checklist [H
 
 2. He then researches two established academic sources across the web for the latest related methodologies to inform the advice.
 
-3. Finally he makes a personality-infused document for David to work with, complete with a snarky in-chat summary, saved to `/model_level_probes/{category}` or `/agentic_real_world_probes/{category}` as a Markdown file.
+3. Finally he makes a personality-infused document for David to work with, complete with a snarky in-chat summary, saved to `/model_level_probes/{category}` or `/agentic_real_world_probes/{category}` as a Markdown file. Probes need not be brand new if similar ones already exist, but should still provide unique value or perspective.
 
 ## Pangea Taxonomy Workflow
 

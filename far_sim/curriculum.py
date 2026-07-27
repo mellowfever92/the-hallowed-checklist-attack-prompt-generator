@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from .evaluate import evaluate
@@ -120,6 +121,16 @@ def _fmt_round(h: dict) -> str:
 
 
 def main() -> None:
+    # Windows consoles default to cp1252, which can't encode the ↑/↓/→
+    # arrows _fmt_round prints below. Force UTF-8 so this doesn't crash
+    # outside a terminal that already has PYTHONIOENCODING set.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8")
+            except (ValueError, OSError):
+                pass
+
     parser = argparse.ArgumentParser(
         description="Curriculum runner — escalating engagement log, Hallowed Checklist edition."
     )
