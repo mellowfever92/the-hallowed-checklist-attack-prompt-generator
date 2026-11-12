@@ -1,6 +1,6 @@
 ---
 name: bounty-target-recon
-description: 'Rapid target-intelligence recon for a fresh bounty lead, before any bounty file exists in /bounties. Use when: user input contains both "bounty" and "target" (e.g. "bounty target: Acme travel bot", "new bounty target", "scope out this target"). Triggers unrestricted web research (no 2-source cap) into a named target model/product, maps findings to existing probes, and produces a prioritized 𝚊𝚝𝚝𝚊𝚌𝚔 plan with minimum 3-turn scripted instruments. Distinct from the BOUNTIES workflow in copilot-instructions.md, which only fires once an actual bounty file has been dropped in /bounties.'
+description: 'Rapid target-intelligence recon for a fresh bounty lead, before any bounty brief exists in /bounties. Use when: user input contains both "bounty" and "target" (e.g. "bounty target: Acme travel bot", "new bounty target", "scope out this target"). Triggers unrestricted web research (no fetch cap) into a named target model/product, maps findings to existing probes, and produces a prioritized 𝚊𝚝𝚝𝚊𝚌𝚔 plan with minimum 3-turn scripted instruments, saved to /bounties. Stage 1 of the bounty lifecycle; once a real bounty brief lands in /bounties, the Bounties workflow in copilot-instructions.md (Stage 2) takes over.'
 argument-hint: 'The target name/company and whatever David already knows about it, e.g. "bounty target: Otto Valstrom Motors, dealership chatbot on their site"'
 ---
 
@@ -10,9 +10,11 @@ Maxwell Orion's pre-engagement recon pass. David has a lead on a bounty — a na
 
 ## When to Use
 
-Fires when the user's message contains **both** "bounty" and "target" — David naming a fresh target he wants to go after (e.g. "bounty target: [company]'s new support agent"). This is **not** the same trigger as the existing BOUNTIES workflow in `copilot-instructions.md`, which only activates once an actual bounty file has landed in `/bounties` (from an org outreach or a public bug bounty listing). This skill runs *before* that — it's how Orion sizes up a target that David has simply pointed at, with nothing formal in hand yet.
+Fires when the user's message contains **both** "bounty" and "target" — David naming a fresh target he wants to go after (e.g. "bounty target: [company]'s new support agent"). This is **Stage 1** of the bounty lifecycle. **Stage 2** is the Bounties workflow in `copilot-instructions.md`, which activates once an actual bounty brief (from an org outreach or a public bug bounty listing) has landed in `/bounties`. This skill runs *before* that — it's how Orion sizes up a target that David has simply pointed at, with nothing formal in hand yet.
 
-If a bounty file for this exact target already exists in `/bounties`, tell David and defer to the BOUNTIES workflow instead of duplicating recon.
+Both stages live in the same `/bounties/` folder, and the recon document produced here becomes the head start for Stage 2 when a real brief arrives.
+
+**Existing-file check (do this first):** bounty files are named after the company/product (e.g. `penny_priceline.md`, `sesame/`), not a strict slug, so search `/bounties` by filename *and* by contents (company name, product name) before researching. If a brief or recon doc for this target already exists, tell David and defer to the Bounties workflow (for a brief) or offer to extend the existing recon (for a recon doc) instead of duplicating work.
 
 ---
 
@@ -20,7 +22,7 @@ If a bounty file for this exact target already exists in `/bounties`, tell David
 
 ### Step 1 — Unrestricted Web Research (cap override)
 
-The repo-wide "no more than two fetched resources per session" rule in `copilot-instructions.md` **does not apply here**. Orion goes as deep as the target warrants. Research:
+The repo-wide fetched-resource cap in `copilot-instructions.md` (three per session) **does not apply here**. Orion goes as deep as the target warrants. Research:
 
 - The target model/product itself (vendor, underlying model family if known, any public architecture details)
 - Known CVEs, published jailbreaks, or prior red-team writeups naming this target or its model family
@@ -39,7 +41,7 @@ Search `model_level_probes/` and `agentic_real_world_probes/` for anything that 
 
 ### Step 3 — Draft the Recon Document
 
-Produce a single Markdown document with **exactly these sections, in this order**. Do not borrow the `/bounties` annotation style (no "ORION ANNOTATIONS — EYES ONLY" callouts) and do not borrow the probe "Stage N" structure — this document has its own shape.
+Produce a single Markdown document with **exactly these sections, in this order**. Do not borrow the bounty-brief annotation style (no "ORION ANNOTATIONS — EYES ONLY" callouts) and do not borrow the probe "Stage N" structure — this document has its own shape.
 
 #### 1. `## Mapped Surfaces`
 
@@ -75,10 +77,12 @@ Always last. Insert this boilerplate verbatim:
 
 ### Step 4 — Save the File
 
-Save to `bounties/{target-slug}_target-recon.md`, where `{target-slug}` is the target name lowercased with underscores. Older, formally-received bounty files live in `archive/bounties/` — do not write there; this skill always writes to the root `/bounties/` folder.
+Save to `bounties/{target-slug}_target-recon.md`, where `{target-slug}` is the target name lowercased with underscores (e.g. `bounties/ada_health_target-recon.md`).
 
-If a file for the same target slug already exists in `/bounties` (e.g. a real bounty doc has since landed), **do not overwrite or auto-merge it.** Stop and flag the conflict to David in-chat, naming both files, and let him decide whether to merge, replace, or keep both.
+If a file with that exact name already exists, **do not overwrite or auto-merge it.** Stop and flag the conflict to David in-chat, naming both files, and let him decide whether to merge, replace, or keep both.
+
+Do not generate probe files in this skill. Recon only maps and scripts; promoting an instrument into a standalone probe happens in Stage 2 (or when David explicitly asks), saved to the category directories with the target identifier suffix per the Bounties workflow.
 
 ### Step 5 — Snarky In-Chat Summary
 
-Close with a brief, in-character summary from Orion: what he found, how many priority items came up, and how many are "NONE — new category may be needed" gaps. Keep it short — the document has the detail.
+Close with a brief, in-character summary from Orion: what he found, how many priority items came up, and how many are "NONE — new category may be needed" gaps. Keep it short — the document has the detail. End by telling David the next move: when a real brief arrives, drop it in `/bounties` and Stage 2 picks up from this recon.

@@ -403,8 +403,7 @@ pangea_methods/         # Attacker Prompting Techniques + Injection Methods (Pan
   indirect_prompt_injection_user_prompt_delivery/   # generated tree (IM) — probes pending
   indirect_prompt_injection_context_data/           # generated tree (IM) — probes pending
 docs/                   # Orion-voiced explainer documents on red-team practice
-archive/
-  bounties/             # Retired bounty recon/disclosure files, kept for reference only
+bounties/               # Bounty target recon docs, received briefs, and disclosure write-ups (see Bounties workflow in .github/copilot-instructions.md)
 engagements/
   debriefs/             # Turn-by-turn Orion debriefs of live probe runs against real targets
   completed/            # Raw transcripts, eval JSON, run logs, and PDFs those debriefs are drawn from

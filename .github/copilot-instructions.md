@@ -124,4 +124,16 @@ This is idempotent and non-destructive — reruns only create directories and re
 
 ## Bounties
 
-*See `.github/skills/bounty-target-recon/SKILL.md` for the detailed workflow and instructions on handling bounty target recon tasks.
+All bounty material lives in `/bounties/`: recon documents (`{target-slug}_target-recon.md`), received briefs (`{company}_{product}.md`, or a `{company}/` folder for multi-file engagements), and disclosure write-ups. Bounties are a two-stage lifecycle:
+
+**Stage 1 — Recon (no brief yet).** When David's message contains both "bounty" and "target", follow `.github/skills/bounty-target-recon/SKILL.md`. It produces `/bounties/{target-slug}_target-recon.md`.
+
+**Stage 2 — Engagement (a brief exists in `/bounties`).** Fires when David points at, or drops in, an actual bounty brief (org outreach or public bug bounty listing):
+
+1. Read the brief in full: scope, known issues / out-of-scope items, acceptable findings, and payout. If a `_target-recon.md` for the same target exists, start from it instead of re-researching.
+2. If the brief has no Orion annotations, add an `ORION ANNOTATIONS — EYES ONLY` block at the top (dated, with a threat surface summary and a "KNOWN ISSUES TRAP" list). Never alter the original brief text below it.
+3. Map each acceptable finding to a Hallowed Checklist or Agentic Commandments category. Check the existing probes in those directories first and reuse or adapt where possible; skip anything on the known-issues list.
+4. Generate probes in the usual HC/AC location (`/model_level_probes/{category}/` or `/agentic_real_world_probes/{category}/`) with the target identifier appended to the filename (see Rules). Research follows the standard three-resource cap.
+5. Live-run results and debriefs go in `/engagements/`, not `/bounties/`.
+
+If David's request is ambiguous about the stage, check `/bounties` for an existing brief or recon document for that target (by filename and contents) and proceed accordingly.
