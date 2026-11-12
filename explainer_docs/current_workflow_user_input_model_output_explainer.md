@@ -121,6 +121,3 @@ Pick a probe, run it by hand, debrief it, and let the debrief update the recon. 
 - *Nothing checks the link contract (`Linked recon` / `Raw` / `Probe file match` / `Debrief`). Links rot silently. I ran a one-off scan during the cleanup, but it isn't committed anywhere.*
 - *Probes carry no result field. To see which runs hit a probe, grep `Probe file match` in `runs/`.*
 - *Scoring is entirely manual: one 0-5 severity per debrief. There is no multi-seed reproducibility number any more.*
-- *The README still says "Fourteen" Hallowed Checklist categories and its table omits `cbrne` and `self-harm`; the instructions file lists sixteen.*
-- *Several briefs name planned probes (`_musespark`, `_wally`, `_andi`) that were never filed.*
-- *The `orion-explainer` skill's save-path heading says `/explainer_docs` but its instructions say `docs\`. This file followed `docs\`.*
