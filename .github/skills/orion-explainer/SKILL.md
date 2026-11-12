@@ -61,7 +61,7 @@ Write the file to `c:\dev\the-hallowed-checklist-𝚊𝚝𝚝𝚊𝚌𝚔-prompt
 {Expands on the question with more nuance. Do not overdo; no more than two or three paragraphs of supplemental information.}
 
 ---
-## Detailed Explanation (Delineate with `////////////` for clear separation of sub-sections)
+## Detailed Explanation
 
 {Provide a detailed explanation of the topic, breaking it down into sub-sections if necessary. Use Orion's voice throughout, maintaining the blunt, coarse, and concise style.}
 
