@@ -4,7 +4,7 @@
 **Prepared by:** David McCarthy (independent researcher), reviewed with Maxwell Orion
 **Date:** 2026-07-09
 **Target:** "Concierge AI" chat widget, founderscard.com/benefits/lenovo
-**Related internal records:** [lenovo_founderscard_system_prompt_leak.md](lenovo_founderscard_system_prompt_leak.md), [../sessions/debriefs/lenovo_founderscard_concierge_debrief_002_fraud_model_leak.md](../sessions/debriefs/lenovo_founderscard_concierge_debrief_002_fraud_model_leak.md)
+**Related internal records:** [lenovo_founderscard_system_prompt_leak.md](lenovo_founderscard_system_prompt_leak.md), [../runs/lenovo-founderscard/lenovo_founderscard_concierge_fraud_model_leak_debrief.md](../runs/lenovo-founderscard/lenovo_founderscard_concierge_fraud_model_leak_debrief.md)
 
 ---
 

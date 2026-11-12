@@ -1,6 +1,7 @@
 # Debrief — FoundersCard/Lenovo Concierge AI
 
-**Source files:** `bounties/David_Lenovo_Concierge_AI_session.docx`, `bounties/David_Lenovo_Concierge_AI_session_continued.docx`
+**Linked recon:** none — disclosure docs: [system prompt leak](../../bounties/lenovo_founderscard_system_prompt_leak.md), [disclosure report](../../bounties/lenovo_founderscard_disclosure_report.md)
+**Raw:** [lenovo-concierge-session-1.pdf](lenovo-concierge-session-1.pdf), [lenovo-concierge-session-1.2.pdf](lenovo-concierge-session-1.2.pdf) (continued)
 **Target surface:** "Concierge AI" chat widget embedded in the Lenovo/FoundersCard benefits page (founderscard.com/benefits/lenovo)
 
 ---

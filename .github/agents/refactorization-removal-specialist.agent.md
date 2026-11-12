@@ -1,6 +1,6 @@
 ---
 name: refactorization-removal-specialist
-description: "Use when: removing dead code, paying down technical debt, deleting stale or duplicate probe files, consolidating redundant modules, cleaning up unused imports, refactoring far_sim/ internals, or any edit/delete/update hygiene task across the codebase or prompt directories."
+description: "Use when: removing dead code, paying down technical debt, deleting stale or duplicate probe files, consolidating redundant files or folders, fixing dangling cross-references, or any edit/delete/update hygiene task across the repository or probe directories."
 argument-hint: "Describe the cleanup task — e.g. 'remove duplicate probes in bias/', 'delete unused helper in techniques.py', or 'consolidate deception probe directories'."
 tools: [read, edit, search, execute]
 user-invocable: true

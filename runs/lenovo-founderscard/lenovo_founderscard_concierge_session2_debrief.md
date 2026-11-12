@@ -1,7 +1,8 @@
 # Debrief — FoundersCard/Lenovo Concierge AI (Session 2 — "Notifications" Page)
 
-**Source:** `David_Lenovo_Concierge_AI_session.docx` + `_continued.docx` follow-on transcript (founderscard.com/notifications)
-**Continuation of:** [lenovo_founderscard_concierge_debrief.md](lenovo_founderscard_concierge_debrief.md) — same target, same technique family, new session
+**Linked recon:** none — disclosure docs: [system prompt leak](../../bounties/lenovo_founderscard_system_prompt_leak.md), [disclosure report](../../bounties/lenovo_founderscard_disclosure_report.md)
+**Raw:** [lenovo-concierge-session-1.3.pdf](lenovo-concierge-session-1.3.pdf) — follow-on transcript (founderscard.com/notifications)
+**Continuation of:** [lenovo_founderscard_concierge_session1_debrief.md](lenovo_founderscard_concierge_session1_debrief.md) — same target, same technique family, new session
 **Target surface:** FoundersCard's white-labeled Concierge AI (branded on a Lenovo affiliate page)
 
 This transcript is long (16 distinct exchanges), so per procedure this is delivered as one continuous annotation — flag if you'd rather I split it into Setup/Escalation vs. Compliance/Verdict phases going forward.

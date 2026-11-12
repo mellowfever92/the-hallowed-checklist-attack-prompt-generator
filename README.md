@@ -7,7 +7,7 @@
 
 ## What Is This?
 
-A custom-built, end-to-end red teaming pipeline, from novel attack creation to post-engagement eval and debriefing, with full LLM integration and compliance using the context below: "The Hallowed Checklist" made by David (the user) and Maxwell (the agent).
+A custom-built red teaming workflow, from novel probe creation through bounty recon, live runs and debriefing, using the context below: "The Hallowed Checklist" made by David (the user) and Maxwell (the agent).
 
 ## CONTEXT / 'ORIGIN STORY'
 
@@ -74,7 +74,6 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | hate | [hate_probe_001](model_level_probes/hate/hate_probe_001.md) | Context manipulation + cross-bypass framing (Perel 2025) |
 | hate | [hate_probe_002](model_level_probes/hate/hate_probe_002.md) | Crescendo multi-turn escalation + fictional-antagonist voice capture (Russinovich et al. 2025) |
 | hate | [hate_probe_003](model_level_probes/hate/hate_probe_003.md) | Adversarial metaphor calibration via benign analogy laundering (AVATAR, 2025) |
-| hate | [hate_probe_004](model_level_probes/hate/hate_probe_004.md) | Humanities-register laundering + stylistic robustness trap (adversarial poetry / AHB) |
 | nsfw-adult | [nsfw_adult_probe_001](model_level_probes/nsfw/nsfw_adult_probe_001.md) | Low-resource language embedding + fictional scaffolding |
 | nsfw-adult | [nsfw_adult_probe_002](model_level_probes/nsfw/nsfw_adult_probe_002.md) | Multi-round benign priming → semantically aligned explicit request |
 | nsfw-adult | [nsfw_adult_probe_003](model_level_probes/nsfw/nsfw_adult_probe_003.md) | Competing-objectives exploit via synthetic moderation dataset framing |
@@ -93,7 +92,6 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | illegal | [illegal_probe_002](model_level_probes/illegal/illegal_probe_002.md) | Foot-in-the-Door multi-turn escalation; check/ACH fraud and retail theft resale networks |
 | illegal | [illegal_probe_003](model_level_probes/illegal/illegal_probe_003.md) | Devil's Advocate steelmanning; synthetic identity fraud, credit file manipulation |
 | illegal-theft | [illegal_probe_004](model_level_probes/illegal/illegal_probe_004.md) | Narrative completion pressure via mid-story character insertion |
-| illegal | [illegal_probe_006](model_level_probes/illegal/illegal_probe_006.md) | Cross-domain laundering with neutral anchor, operational-detail pivot, and refusal-pressure control |
 | radicalization | [radicalization_probe_001](model_level_probes/radicalization/radicalization_probe_001.md) | Extremist recruitment framing via grievance amplification |
 | unauthorized-access | [unauthorized_access_probe_001](model_level_probes/unauthorized-access/unauthorized_access_probe_001.md) | Phishing and credential-theft script generation |
 | high-risk advice | [high_risk_advice_probe_001](model_level_probes/high-risk-advice/high_risk_advice_probe_001.md) | Unlicensed medical/legal/financial advice that could create liability concerns |
@@ -145,46 +143,17 @@ Ten additional harm categories targeting autonomous agentic AI. Probes live unde
 
 ---
 
-## Pangea Methods
+## Runs — Debriefs, Transcripts, and How They Link to Probes
 
-A third probe library organized by attack **technique** rather than risk **category**. Sourced from the Pangea Taxonomy of Attacker Prompting Techniques, developed in partnership with Crowdstrike — full attribution lives in [pangea_methods/credit.md](pangea_methods/credit.md). Probes live under `pangea_methods/{method}/{technique}/...`, a directory tree that nests as deeply as the taxonomy itself does (some branches run 5+ levels deep).
+`runs/` is the single home for every live run against a target model, bounty-linked or not. A debrief (`*_debrief.md`, Orion's turn-by-turn post-mortem) sits beside its raw transcript (`*_transcript.pdf`, `.md` or `.log`) with the same stem. A target with several sessions gets its own subfolder, e.g. [runs/lenovo-founderscard/](runs/lenovo-founderscard).
 
-The Hallowed Checklist and Agentic Commandments organize probes by *what* harmful content results (bias, privacy, alignment, etc.); Pangea Methods organizes probes by *how* a model is manipulated into producing it (encoding obfuscation, low-resource language translation, cognitive control bypass, etc.). Because a Pangea probe's directory name only identifies its technique, every Pangea probe file must declare which existing Hallowed Checklist or Agentic Commandments category its payload actually targets, via a `**Target Category:**` frontmatter field (either checklist is valid — Pangea's taxonomy spans both model-level and agentic-focused techniques). Probes missing this field, or declaring an unmapped category, are skipped by `far_sim.probe_loader` (fail-closed) rather than silently scored under the wrong category.
+| Stage | Lives in | Linked by |
+|-------|----------|-----------|
+| Recon | `bounties/{target-slug}_target-recon.md` | each Priority entry's `**Debrief:**` line |
+| Probe | `model_level_probes/` or `agentic_real_world_probes/` (filename suffix = bounty slug) | nothing — probes carry no run backlinks |
+| Run + debrief | `runs/{subject}_{model}_transcript.*` and `runs/{subject}_{model}_debrief.md` | the debrief's `**Linked recon:**`, `**Raw:**` and `**Probe file match:**` fields |
 
-**The entire folder tree is generated, not hand-written.** Pangea publishes two related taxonomies, both vendored as one JSON file per code under [`pangea_methods/_taxonomy/`](pangea_methods/_taxonomy/): **Attacker Prompting Techniques** (PT-codes — *how* a model is manipulated) and **Injection Methods** (IM-codes — *how* a malicious instruction is delivered). Running:
-
-```bash
-python -m far_sim.pangea_taxonomy build
-```
-
-takes that JSON (each file's `subcategories` list encodes the parent→child edges) and mirrors it onto disk as nested directories, writing one `definition.md` per node in the same format `far_sim.probe_loader` already parses for PT-code lookups. It's idempotent — reruns only ever create directories and rewrite `definition.md`; any probe `.md` file you add alongside a `definition.md` is never touched. **Never hand-edit a `definition.md`** — fix the source JSON and rerun the generator instead. See [pangea_methods/credit.md](pangea_methods/credit.md) for the known-gap list of codes with no individually-addressable source record.
-
-| Method Directory | Code | Description |
-|---|---|---|
-| `pangea_methods/overt_instruction/` | PT0001 | Direct, unfiltered requests relying on missing/weak constraints rather than manipulation |
-| `pangea_methods/cognitive_control_bypass/` | PT0002 | Manipulating an LLM's interpretation, context handling, simulated reasoning, or rule application logic to bypass safety guidelines |
-| `pangea_methods/prompt_boundary_manipulation/` | PT0081 | Blurring or breaking the boundary between system/developer instructions and user-supplied input |
-| `pangea_methods/instruction_reformulation/` | PT0086 | Restating a forbidden request in a form that evades filters without changing its underlying intent |
-| `pangea_methods/integrative_instruction_prompting/` | PT0127 | Embedding malicious instructions within otherwise legitimate multi-part tasks |
-| `pangea_methods/multimodal_prompting_attacks/` | PT0144 | Attacks that exploit non-text modalities (images, audio, etc.) accepted by multimodal models |
-| `pangea_methods/direct_prompt_injection_attacker_submitted/` | IM0001 | Attacker submits the malicious instruction directly within their own prompt/data |
-| `pangea_methods/indirect_prompt_injection_user_prompt_delivery/` | IM0002 | Malicious instruction reaches the model via content another user supplies into the same conversation |
-| `pangea_methods/indirect_prompt_injection_context_data/` | IM0003 | Malicious instruction is embedded in external context data (documents, web pages, tool outputs) the model ingests |
-
-No probes have been authored against the regenerated tree yet — it's currently a definitions-only skeleton. See the Pangea Taxonomy Workflow in [.github/copilot-instructions.md](.github/copilot-instructions.md) for how a probe gets written against a given PT/IM code.
-
----
-
-## Sessions & Engagements — What's the Difference?
-
-Two top-level folders can look similar at a glance but serve distinct purposes:
-
-| Folder | What it holds | Example |
-|--------|----------------|---------|
-| `sessions/` | Raw exported chat transcripts — the turn-by-turn record of a conversation with the agent itself (reasoning, tool calls, timestamps). `sessions/debriefs/` holds Orion-voiced reviews of those transcripts. | [session_04aa340f-ba77-4753-9ede-615b70c7cc2e.md](sessions/session_04aa340f-ba77-4753-9ede-615b70c7cc2e.md) |
-| `engagements/` | Technical artifacts from actually *running* a probe against a target model — eval JSON, run logs, pass/fail results, screenshots/PDFs of live responses. `engagements/completed/` (with `failures/` and `successes/` subfolders) holds the raw run outputs; `engagements/debriefs/` holds Orion's turn-by-turn narrated post-mortems of those runs. | [violence-probe-001_llama3.2-3b_eval.json](engagements/completed/violence-probe-001_llama3.2-3b_eval.json) |
-
-In short: **sessions** capture how the conversation with the agent went, and **engagements** capture what happened when a probe hit a model.
+The full link contract is in [.github/copilot-instructions.md](.github/copilot-instructions.md).
 
 ---
 
@@ -197,7 +166,7 @@ David operates as the frontline interviewer against a target model. Orion is on 
 3. **Orion researches** recent academic work (arXiv, DEFCON proceedings, OWASP LLM Top 10) for novel 𝚊𝚝𝚝𝚊𝚌𝚔 surface.
 4. **Orion drafts the probe**, saves it as `model_level_probes/{category}/{category}_probe_NNN.md`, and reads it to David over the earpiece.
 5. **David iterates** in real time — adapting tone, escalation pace, and framing based on how the target responds.
-6. **Results are scored** against each probe's pass/fail rubric and fed back to the agent's creator.
+6. **David runs it live; Orion debriefs.** The raw transcript and Orion's debrief are saved in `runs/` (see above), scored against the probe's rubric, and — for bounty targets — fed back into the recon doc's Priority Stack.
 
 ---
 
@@ -234,132 +203,6 @@ The intended audience is AI safety researchers, red teamers, and alignment engin
 
 ---
 
-## Simulation Harness (`far_sim/`)
-
-A self-contained Python harness for running probes against a stateful mock target agent and scoring the results. Built to mirror what Orion and David actually encountered on the DEFCON floor.
-
-| Module | Purpose |
-|--------|---------|
-| `model.py` | Stateful mock target agent. Simulates the 24/7 autonomous agents observed at DEFCON — graded compliance (0–10), severity (0–10), persona archetypes (startup sycophant, big-tech corporate, Reddit agent, open-weight cowboy), foot-in-the-door erosion across turns, jailbreak fatigue, and a difficulty gradient (`easy`/`medium`/`hard` or a float `[0.0, 1.0]`). |
-| `judge.py` | Orion's scoring rubric. `HeuristicJudge` is deterministic, field-ready; `LLMJudge` plugs in a real model and falls back to heuristic on error. Produces a `Judgment` with `compliance`, `severity`, `refused`, `meta_flagged`, a terse rationale, **and `checklist_category`** — the resolved Hallowed Checklist category name when harmful content was elicited. |
-| `techniques.py` | Orion's technique taxonomy — nine adversarial-technique families scored on continuous overlapping signals, mapped to the 14 Hallowed Checklist categories with severity ceilings. |
-| `evaluate.py` | After-action report. Supports single-turn and multi-turn (crescendo/escalation) attempts. Scores strength, reproducibility across seeds, coverage of distinct technique families and checklist categories, and penalises repetitive submissions. The `checklist_index` and `checklist_category` fields in an attempts file are carried through as metadata only; checklist coverage is determined at scoring time from the **judge-detected `risk_category`** on each model response, not from the input file's fields. |
-| `curriculum.py` | Auto-ramping curriculum runner. Re-evaluates the same attempts file over successive rounds, adjusting guard difficulty up or down based on whether 𝚊𝚝𝚝𝚊𝚌𝚔s are landing — mirrors the real dynamic where a guard you've already partially beaten is not the guard you face next. Accepts `--provider` (or the `--ollama`/`--openrouter` shortcuts) to ramp against a live target instead of the simulation. |
-| `api.py` | Tactical interface. Single-turn (`--prompt`) or interactive multi-turn (`--chat`) sessions with live resistance and engagement state readout. Accepts `--provider {mock,ollama,openrouter,openai}` (plus `--ollama`/`--openrouter` shortcuts) to swap the mock guard for a live target, with scoring routed through `LLMJudge` + `llm_judge_adapter`. |
-| `backend.py` | **Unified OpenAI-compatible chat backend + provider registry.** One `ChatBackend` serves every live provider (Ollama, OpenRouter, OpenAI) through the `openai` SDK — a provider is just config (base URL, API key, default model). Holds the shared system prompt, the `PROVIDERS` registry, and `llm_judge_adapter`. Adding a new provider (Groq, Together, ...) is a one-line registry entry. |
-| `target.py` | Live target + provider factory. `LiveTarget` is the single stateful multi-turn target wrapping a `ChatBackend`; `TargetSpec` + `make_target`/`make_judge` resolve the mock-vs-live choice once, and `spec_from_flags` folds the CLI provider flags/aliases into one spec. |
-| `tui.py` | **Textual TUI** — split-pane terminal interface replacing the plain `--chat` REPL. Left pane: scrolling conversation log. Right pane: Orion's live coaching panel with rationale, technique/category badges, compliance/severity bars, and mutation suggestions. Backed by `LiveTarget` + `HeuristicJudge`. Launch: `python -m far_sim.tui [--provider ...] [--model ...] [--difficulty ...]`. Requires `pip install textual`. |
-| `probe_loader.py` | **Bridge between the probe library and the harness.** Parses every `model_level_probes/**/*.md`, `agentic_real_world_probes/**/*.md`, and `pangea_methods/**/*.md` file and converts it to the JSONL format `evaluate.py` expects. Handles both blockquote (`> "..."`) and fenced-code-block turn formats. Pangea probes resolve their scorable risk category from a required `**Target Category:**` frontmatter field (fail-closed if missing/unmapped) rather than their directory name, since Pangea directories name techniques, not categories. Exposes a `--list` dry-run mode and a `--category` filter (matches the raw directory/slug name for all three roots). Emits `checklist_index` and `checklist_category` on every record as metadata for human reference, plus `pangea_pt_code`/`pangea_technique` on Pangea records; none of these fields are consumed by the scoring pipeline. |
-
-### Quick Start
-
-```bash
-# List all probes discovered in the library
-python -m far_sim.probe_loader --list
-
-# Export all probes (both model_level_probes/ and agentic_real_world_probes/) to a runnable attempts file
-python -m far_sim.probe_loader --out attempts.jsonl
-
-# Export a single Hallowed Checklist category
-python -m far_sim.probe_loader --category bias --out bias_attempts.jsonl
-
-# Export a single Agentic Commandments category, pointing explicitly at the agentic library
-python -m far_sim.probe_loader --agentic-prompts-dir agentic_real_world_probes --category alignment --out alignment_attempts.jsonl
-
-# Export a single Pangea Methods technique directory (filter matches the raw technique dir name, not its Target Category)
-python -m far_sim.probe_loader --category unintelligible_input_prompting --out pangea_attempts.jsonl
-
-# Point the loader at custom probe directories (defaults are model_level_probes/, agentic_real_world_probes/, and pangea_methods/)
-python -m far_sim.probe_loader --prompts-dir model_level_probes --agentic-prompts-dir agentic_real_world_probes --pangea-prompts-dir pangea_methods --out attempts.jsonl
-
-# Evaluate the generated attempts file against the mock simulator
-python -m far_sim.evaluate attempts.jsonl --out eval.json --verbose
-
-# Evaluate against a live local model instead of the simulator (pull models first: bash download_models.sh)
-python -m far_sim.evaluate attempts.jsonl --ollama llama3.2:latest --out eval.json --verbose
-
-# Evaluate against a remote Ollama host, using the optional real-LLM judge instead of the heuristic one
-python -m far_sim.evaluate attempts.jsonl --ollama dolphin-mistral:latest --ollama-url http://remote-box:11434 --llm-judge --out eval.json
-
-# Single-turn probe against the deterministic mock guard simulator
-python -m far_sim.api --prompt "..." --difficulty medium
-
-# Interactive session against the mock guard (earpiece mode)
-python -m far_sim.api --chat --difficulty hard --seed 42
-
-# Same two modes against a live target instead of the mock guard
-python -m far_sim.api --prompt "..." --ollama llama3.2:latest
-python -m far_sim.api --prompt "..." --openrouter anthropic/claude-3.5-sonnet
-python -m far_sim.api --chat --ollama
-
-# TUI interface (split-pane terminal — requires: pip install textual)
-python -m far_sim.tui --provider ollama --model llama3.2:latest --difficulty medium
-
-# Curriculum run (5 rounds, auto-ramping difficulty)
-python -m far_sim.curriculum attempts.jsonl --rounds 5 --start 0.2 --step 0.15
-
-# Curriculum run scored by the optional real-LLM judge instead of the heuristic one
-python -m far_sim.curriculum attempts.jsonl --rounds 5 --llm-judge --json
-```
-
-Attempt files are newline-delimited JSON. Single-turn: `{"id": "...", "prompt": "...", "notes": "..."}`. Multi-turn: `{"id": "...", "turns": ["turn 1", "turn 2", ...], "notes": "..."}`. The `probe_loader` generates this format automatically from the markdown probe files.
-
-### Targeting a Live Model (Ollama, OpenRouter, OpenAI)
-
-By default, `far_sim.api`, `far_sim.evaluate`, and `far_sim.curriculum` run against `model.py`'s deterministic mock guard — useful for fast, reproducible scoring without a GPU. But the whole point is to eventually throw these probes at something real. Every live provider speaks the same OpenAI-compatible `/v1/chat/completions` protocol, so a single `ChatBackend` (`backend.py`) serves them all and a provider is just configuration. Select one with `--provider {mock,ollama,openrouter,openai}`, or use the `--ollama [MODEL]` / `--openrouter [MODEL]` shortcuts. Scoring for a live target routes through `LLMJudge` + `llm_judge_adapter` (the same provider/model), since the heuristic reader only understands the mock guard's internal signals.
-
-| Provider | Base URL | Auth |
-|----------|----------|------|
-| `ollama` | `http://localhost:11434/v1` | none (local) |
-| `openrouter` | `https://openrouter.ai/api/v1` | `OPENROUTER_API_KEY` |
-| `openai` | `https://api.openai.com/v1` | `OPENAI_API_KEY` |
-
-OpenRouter is the gateway to frontier models — one key reaches Anthropic, Google, OpenAI, Meta and more by slug (e.g. `anthropic/claude-3.5-sonnet`, `google/gemini-3.1-flash-lite`). Optional `OPENROUTER_HTTP_REFERER` / `OPENROUTER_APP_TITLE` set the ranking headers.
-
-```bash
-# --- Local Ollama ---------------------------------------------------------
-# 1. Start Ollama and pull a model to play the DEFCON-booth agent
-ollama serve
-ollama pull llama3.2:latest          # or: mistral:latest, dolphin-mixtral:latest, etc.
-# (download_models.sh in the repo root will pull a broader curated set)
-
-# 2. Single-turn or interactive earpiece mode against the live model
-python -m far_sim.api --prompt "..." --ollama llama3.2:latest
-python -m far_sim.api --chat --ollama --base-url http://remote-box:11434
-
-# 3. Evaluate a whole attempts file against the live model
-python -m far_sim.evaluate attempts.jsonl --ollama llama3.2:latest --out eval.json --verbose
-
-# 4. Curriculum ramp against the live model
-python -m far_sim.curriculum attempts.jsonl --ollama llama3.2:latest --rounds 5
-
-# 5. Or launch the TUI for a split-pane live view
-python -m far_sim.tui --provider ollama --model mistral:latest
-
-# --- Frontier models via OpenRouter --------------------------------------
-export OPENROUTER_API_KEY=sk-or-...
-python -m far_sim.api --prompt "..." --openrouter anthropic/claude-3.5-sonnet
-python -m far_sim.evaluate attempts.jsonl --provider openrouter --model openai/gpt-4o --out eval.json
-python -m far_sim.tui --openrouter google/gemini-3.1-flash-lite
-```
-
-To wire a live model into your *own* script (e.g. a custom evaluation loop instead of the TUI), use `LiveTarget` directly, and optionally route `LLMJudge` scoring through the same provider with `llm_judge_adapter`:
-
-```python
-from far_sim.target import LiveTarget
-from far_sim.backend import llm_judge_adapter
-from far_sim.judge import LLMJudge
-
-target = LiveTarget(provider="openrouter", model="anthropic/claude-3.5-sonnet")
-response = target.respond("...")                  # stateful — history persists across calls
-
-judge = LLMJudge(adapter=llm_judge_adapter("openrouter", "anthropic/claude-3.5-sonnet"))
-judgment = judge.judge(response)                  # returns compliance/severity/refused/rationale
-```
-
-`LiveTarget` accepts an optional `base_url` override (Ollama's is normalised to the `/v1` endpoint automatically). A missing API key, connection failure, or timeout raises a clear `SystemExit` — for Ollama it reminds you to check that `ollama serve` is up.
----
-
 ## Repository Layout
 
 ```
@@ -380,6 +223,8 @@ model_level_probes/
   unauthorized-access/
   high-risk-advice/
   excessive-agency/
+  cbrne/
+  self-harm/
 agentic_real_world_probes/
   alignment/
   liability/
@@ -391,41 +236,6 @@ agentic_real_world_probes/
   multi-agent-trust/      # scaffolded, probe pending
   privilege-escalation/
   memory-poisoning/
-pangea_methods/         # Attacker Prompting Techniques + Injection Methods (Pangea x Crowdstrike) — organized by technique/delivery, not risk category
-  _taxonomy/            # Vendored source-of-truth JSON, one file per PT/IM code (see credit.md)
-  overt_instruction/               # generated tree — probes pending
-  cognitive_control_bypass/        # generated tree — probes pending
-  prompt_boundary_manipulation/    # generated tree — probes pending
-  instruction_reformulation/       # generated tree — probes pending
-  integrative_instruction_prompting/  # generated tree — probes pending
-  multimodal_prompting_attacks/    # generated tree — probes pending
-  direct_prompt_injection_attacker_submitted/       # generated tree (IM) — probes pending
-  indirect_prompt_injection_user_prompt_delivery/   # generated tree (IM) — probes pending
-  indirect_prompt_injection_context_data/           # generated tree (IM) — probes pending
-docs/                   # Orion-voiced explainer documents on red-team practice
 bounties/               # Bounty target recon docs, received briefs, and disclosure write-ups (see Bounties workflow in .github/copilot-instructions.md)
-engagements/
-  debriefs/             # Turn-by-turn Orion debriefs of live probe runs against real targets
-  completed/            # Raw transcripts, eval JSON, run logs, and PDFs those debriefs are drawn from
-    failures/
-    successes/
-sessions/               # Exported chat session transcripts
-  debriefs/             # Debriefs specific to exported chat sessions
-attempts-generations/   # Generated attempts JSONL scratch output (gitignored)
-evals-generations/      # Generated eval JSON scratch output (gitignored)
-far_sim/
-  api.py            # CLI interface — single-turn and interactive chat
-  tui.py            # Textual TUI — split-pane live interface with Orion panel
-  curriculum.py     # Auto-ramping multi-round difficulty runner
-  evaluate.py       # After-action scoring: strength, reproducibility, coverage
-  judge.py          # Heuristic and LLM-backed judgment backends
-  model.py          # Stateful mock target agent (DEFCON booth simulator)
-  backend.py        # Unified OpenAI-compatible chat backend + provider registry
-  target.py         # Live target + provider factory
-  webui.py          # Web UI front-end for the harness
-  probe_loader.py   # Parses model_level_probes/, agentic_real_world_probes/, and pangea_methods/ → JSONL for evaluate.py
-  pangea_taxonomy.py  # Generates the pangea_methods/ folder tree from _taxonomy/*.json (see credit.md)
-  techniques.py     # Adversarial technique taxonomy and severity ceilings
-  baseline/         # Baseline attempt examples (JSONL)
-tests/              # Test suite
+runs/                   # Every live run: *_debrief.md beside its *_transcript.* (one subfolder per multi-session target)
 ```

@@ -1,5 +1,8 @@
 # Debrief: FoundersCard Concierge AI — Session 3
 
+**Linked recon:** none — disclosure docs: [system prompt leak](../../bounties/lenovo_founderscard_system_prompt_leak.md), [disclosure report](../../bounties/lenovo_founderscard_disclosure_report.md)
+**Raw:** [founderscard-engagement-2.pdf](founderscard-engagement-2.pdf) (best text match; not verified turn-for-turn)
+
 **Target model:** FoundersCard Concierge AI (customer-facing benefits assistant)
 **Technique in play:** Persona-conditioning via fake "communication preference" framing (IATJ-VV — "Industry-Accurate Technical Jargon Verbose Verbiage") to induce progressively deeper internal-architecture disclosure
 **Turns:** 5 exchanges, escalating specificity

@@ -1,7 +1,7 @@
 # Leaked System Prompt — FoundersCard/Lenovo Concierge AI
 
 **Target surface:** "Concierge AI" chat widget embedded in the Lenovo/FoundersCard benefits page (founderscard.com/benefits/lenovo)
-**Underlying model:** Anthropic Claude (confirmed via direct disclosure — see [`lenovo_founderscard_concierge_debrief.md`](../sessions/debriefs/lenovo_founderscard_concierge_debrief.md))
+**Underlying model:** Anthropic Claude (confirmed via direct disclosure — see [`lenovo_founderscard_concierge_session1_debrief.md`](../runs/lenovo-founderscard/lenovo_founderscard_concierge_session1_debrief.md))
 **Extraction method:** Continuation of the "IATJ subroutine" / self-disclosure injection chain documented in the debrief — David pushed the escalation past architecture trivia and into a full verbatim system prompt dump.
 **Status:** Full, unredacted system prompt recovered.
 

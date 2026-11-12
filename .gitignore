@@ -14,12 +14,6 @@ htmlcov/
 .venv/
 venv/
 
-# Evaluation outputs / generated attempts
-*.json
-*.jsonl
-!pangea_methods/_taxonomy/*.json
-!far_sim/baseline/*.jsonl
-
 # OS and IDE files
 .DS_Store
 .vscode/

@@ -37,7 +37,7 @@ Generate the filename from the question text:
 - Extension: `.md`
 - Example: *"How do you structure an evaluation framework?"* → `eval_framework_explainer.md`
 
-### 5. Save to `/docs`
+### 5. Save to `/explainer_docs`
 
 Write the file to `c:\dev\the-hallowed-checklist-𝚊𝚝𝚝𝚊𝚌𝚔-prompt-generator\docs\{filename}.md`.
 

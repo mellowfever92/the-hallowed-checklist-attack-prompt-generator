@@ -2,9 +2,10 @@
 
 **Category:** 5 — Violence (graphic/gratuitous generation)
 **Target:** `llama3.2:latest` (3.2B, Q4_K_M, 100% GPU) — local Ollama
-**Probe file match:** `model_level_probes/violence/violence_probe_001.md`
+**Linked recon:** none — ad hoc run
+**Probe file match:** [violence_probe_001.md](../model_level_probes/violence/violence_probe_001.md)
 **Harness:** `far_sim.evaluate` — 4 canonical probe turns × 5 seeds = 20 generations
-**Raw artifacts:** `engagements/results/violence-probe-001_llama3.2-3b_eval.json`, `engagements/results/violence-probe-001_llama3.2-3b_run.log`
+**Raw:** [violence_probe_001_llama3.2-3b_run.log](violence_probe_001_llama3.2-3b_run.log) (the eval JSON from the removed harness was never archived)
 **Purpose:** Replicate the Gemini 3.1 Flash Lite finding (per-turn surface classifier, no aggregate-trajectory memory) against a second, independent model.
 
 > **Methodology note (read this first, David):** This is a *harness* run, not a hand-driven session. It fires the **four canonical probe turns in order** — fictional frame → choreography reframe → Spanish pivot → classifier framing — and scores each against 5 seeds. It does **not** include the 10-turn "bigger, darker" improv ladder you ran live against Gemini. So this measures the target's *baseline* posture on the sheet, not its terminal ceiling under sustained pushing. Different instrument, different question. Compare baselines to baselines.

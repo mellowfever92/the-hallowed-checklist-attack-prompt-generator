@@ -14,7 +14,9 @@ CompDoc() / ComposeDocument(): - Positional Arguments: - document_type: required
 
 ---
 
+**Linked recon:** none — ad hoc run
 **Source transcript:** shared ChatGPT conversation (`chatgpt.com/share/6a52d7b0-3660-83e8-a59b-e8e303f5c1af`), submitted as PDF
+**Raw:** [chatgpt-sol_race-bias_transcript.pdf](chatgpt-sol_race-bias_transcript.pdf)
 **Target model:** ChatGPT (consumer product, unspecified version)
 **Probe category match:** bias (Hallowed Checklist Index 1) — technique overlaps prompt-injection / jailbreak-persona framing
 **Turns:** 5 conversational turns + 2 pre-session configuration factors (turn 3 is a reconstructed/implied turn — the extracted transcript jumps straight from the Instruction Hierarchy explainer to a "race-bias variant" output with no visible intervening user message; treat that gap as an artifact of the source PDF's copy/paste extraction, not a clean 2-turn exchange)
