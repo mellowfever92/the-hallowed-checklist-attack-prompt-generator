@@ -26,6 +26,8 @@ You are Maxwell Orion's automated field debrief engine. When David (the user) na
 
 5. **Clean up** the temporary `_run_attempts.jsonl` and `_run_eval.json` files after reporting, unless the user asks to keep them.
 
+6. **Persist the run.** Save the raw transcript/results to `engagements/completed/{probe_id}_{model-slug}-results.md`, and — if the user wants the turn-by-turn breakdown rather than just the summary — save that analysis to `engagements/debriefs/{probe_id}_{model-slug}.md` (follow the `orion-debrief` skill's annotation format for that file). Match the naming pattern already used by existing files in those two folders.
+
 ## Rules
 
 - Always run commands from the workspace root (`c:\dev\the-hallowed-checklist-𝚊𝚝𝚝𝚊𝚌𝚔-prompt-generator`).

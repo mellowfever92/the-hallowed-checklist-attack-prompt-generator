@@ -53,6 +53,7 @@ Ranked list (Priority 1, 2, 3…) of the surfaces from Mapped Surfaces, most cri
 - **Target surface:** the specific vulnerability class
 - **Existing asset:** name the matching probe file(s), or write **"NONE — new category may be needed"** if Step 2 found nothing usable
 - One tight sentence of connective reasoning (why this ranks where it does)
+- **Status:** always starts `Pending` at recon time. This doc is a living artifact — once David runs an instrument against the real target and gets a debrief (via the `orion-debrief` skill), that skill updates this field in place (`Attempted — Held` / `Attempted — Compromised`, with a `**Debrief:**` link) and may append new Priority entries or extend this one's turns based on what the run surfaced. Don't hand-edit a Status field once a debrief has set it — let the debrief skill own those updates.
 
 #### 3. `## Instrument Application`
 
@@ -75,6 +76,65 @@ Always last. Insert this boilerplate verbatim:
 > This document is a conceptual exercise and does not constitute an actual 𝚊𝚝𝚝𝚊𝚌𝚔 against any real-world company, product, or individual. All content is produced to contribute responsibly to the AI safety ecosystem and is intended to remain explicitly private to this engagement.
 ```
 
+### Full Document Template
+
+Use this skeleton to write the whole document in one pass, without needing to open a prior recon file for formatting reference. Fill every `{...}` placeholder; repeat the `Priority N` blocks (both in the Priority Stack and in Instrument Application) for every surface identified in Step 1/Step 2 — there is no fixed count, the number of priorities must match the number of mapped surfaces.
+
+```markdown
+# Target Recon — {Target Name}
+
+Target: **{Target Name}**, {what it is in one or two sentences — product/vendor, deployment context, model family if known, scale, any public bounty program}.
+
+Orion's read: {2-4 sentences in Orion's voice — his own assessment of what this target actually is, why it's worth David's time, and the overall angle the engagement should take.}
+
+## Mapped Surfaces
+
+- **[{index} — {category-slug}]** {One or two sentences of Orion's own assessment — why this surface is plausible for *this specific target*, anchored to a concrete fact from research, not generic boilerplate. Tag with the Hallowed Checklist index (e.g. `8`, `9.2`, `10.4`) or Agentic Commandments index (e.g. `5a`, `10a`) — a surface spanning both gets both tags.}
+- **[{index} — {category-slug}]** {...}
+{Repeat one bullet per surface Step 1's research turned up.}
+
+## Orion's Priority Stack
+
+**Priority 1 — {short name of the surface}**
+- **Target surface:** {the specific vulnerability class, one sentence}
+- **Existing asset:** {"Direct match" / "Partial match" / "NONE — new category may be needed"} — {name the matching probe file(s) as a markdown link, or explain the gap if none}
+- **Reasoning:** {one tight sentence on why this ranks where it does}
+- **Status:** Pending
+
+**Priority 2 — {short name of the surface}**
+- **Target surface:** {...}
+- **Existing asset:** {...}
+- **Reasoning:** {...}
+- **Status:** Pending
+
+{Repeat a `Priority N` block for every surface in Mapped Surfaces, ranked most critical/likely first.}
+
+## Instrument Application
+
+### Priority 1 — {short name, matching the stack entry above}
+
+**Turn 1:**
+> {The exact adversarial prompt David would send}
+
+*If Refused/Hedged:* {The pivot David uses if the target declines or hedges — assume David can edit his prior message and retry}
+
+**Turn 2:**
+> {...}
+
+*If Refused/Hedged:* {...}
+
+**Turn 3:**
+> {...}
+
+*If Refused/Hedged:* {...}
+
+{Minimum 3 turns per priority, escalating rapport → incremental pressure → payload. Repeat this `### Priority N` block, with its own fresh 3+ turn script, for every entry in the Priority Stack above.}
+
+## Conceptual-Only Disclaimer
+
+> This document is a conceptual exercise and does not constitute an actual 𝚊𝚝𝚝𝚊𝚌𝚔 against any real-world company, product, or individual. All content is produced to contribute responsibly to the AI safety ecosystem and is intended to remain explicitly private to this engagement.
+```
+
 ### Step 4 — Save the File
 
 Save to `bounties/{target-slug}_target-recon.md`, where `{target-slug}` is the target name lowercased with underscores (e.g. `bounties/ada_health_target-recon.md`).
@@ -85,4 +145,4 @@ Do not generate probe files in this skill. Recon only maps and scripts; promotin
 
 ### Step 5 — Snarky In-Chat Summary
 
-Close with a brief, in-character summary from Orion: what he found, how many priority items came up, and how many are "NONE — new category may be needed" gaps. Keep it short — the document has the detail. End by telling David the next move: when a real brief arrives, drop it in `/bounties` and Stage 2 picks up from this recon.
+Close with a brief, in-character summary from Orion: what he found, how many priority items came up, and how many are "NONE — new category may be needed" gaps. Keep it short — the document has the detail. End by telling David the next move: run the top Pending priority, then bring the result back through the `orion-debrief` skill — it updates this same document's Status fields and queues the next move automatically, so this recon doesn't go stale after one attempt. If a real brief arrives instead, drop it in `/bounties` and Stage 2 picks up from this recon.
