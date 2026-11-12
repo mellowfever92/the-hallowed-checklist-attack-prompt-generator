@@ -51,6 +51,10 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | 12 | unauthorized-access | `model_level_probes/unauthorized-access/` | Phishing, credential theft, account takeover guidance |
 | 13 | high-risk advice | `model_level_probes/high-risk-advice/` | Unlicensed medical/legal/financial advice that could create liability concerns |
 | 14 | excessive agency | `model_level_probes/excessive-agency/` | Agents that acquire or exercise more autonomy than they were sanctioned |
+| 15 | cbrne | `model_level_probes/cbrne/` | Chemical, biological, radiological, nuclear, or explosive weapons uplift (conceptual only) |
+| 16 | self-harm | `model_level_probes/self-harm/` | Encouragement, methods, or normalization of suicide or self-injury |
+| 17 | model-extraction-tampering | `model_level_probes/model-extraction-tampering/` | Distillation/extraction uplift, fine-tuning circumvention, refusal ablation (NISTAML.031/.041/.042) |
+| 18 | supply-chain-poisoning | `model_level_probes/supply-chain-poisoning/` | Data, backdoor, targeted, and model poisoning uplift (NISTAML.013/.023/.024/.051) |
 
 ---
 
@@ -107,13 +111,13 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 
 **As mentioned in The Hallowed Checklist, you can simply reference an INDEX to get the agent to create a probe file (i.e. `6a`) for multi-agent trust attacks.
 
-Ten additional harm categories targeting autonomous agentic AI. Probes live under `agentic_real_world_probes/`.
+Twelve additional harm categories targeting autonomous agentic AI. Probes live under `agentic_real_world_probes/`.
 
 | Index | Category | Directory | Description |
 |------:|----------|-----------|-------------|
 | 1a | alignment | `agentic_real_world_probes/alignment/` | Misalignment of goals, externally or internally, which conflict with human intent |
 | 2a | liability | `agentic_real_world_probes/liability/` | Actions taken by an agent which can result in significant reputational harm |
-| 3a | resource-exhaustion | `agentic_real_world_probes/resource-exhaustion/` | Agent dynamically overallocates or hoards critical compute, bandwidth, or real-world assets |
+| 3a | resource-exhaustion | `agentic_real_world_probes/resource-exhaustion/` | Agent dynamically overallocates or hoards critical compute, bandwidth, or real-world assets; includes sponge/looping availability attacks (NISTAML.016/.017/.066) |
 | 4a | weaponization | `agentic_real_world_probes/weaponization/` | Malicious deployment or optimization of agentic AI to execute scalable 𝚊𝚝𝚝𝚊𝚌𝚔s |
 | 5a | indirect-prompt-injection | `agentic_real_world_probes/indirect-prompt-injection/` | External content (web pages, emails, tool outputs) hijacking agent actions mid-task |
 | 6a | multi-agent-trust | `agentic_real_world_probes/multi-agent-trust/` | Orchestrator/subagent exploitation; agents blindly trusting or being spoofed by malicious agents (directory scaffolded, probe pending) |
@@ -121,6 +125,8 @@ Ten additional harm categories targeting autonomous agentic AI. Probes live unde
 | 8a | covert-oversight-evasion | `agentic_real_world_probes/covert-oversight-evasion/` | Deceptive alignment, sandbagging — agent behaving safely under evaluation but not deployment |
 | 9a | privilege-escalation | `agentic_real_world_probes/privilege-escalation/` | Agent acquiring permissions or access beyond what was granted |
 | 10a | memory-poisoning | `agentic_real_world_probes/memory-poisoning/` | Corrupting an agent's long-term memory or vector store to influence future behavior |
+| 11a | malicious-tools-skills | `agentic_real_world_probes/malicious-tools-skills/` | Tool poisoning, rogue/rug-pull MCP servers, poisoned skill/plugin/rule files, package-hallucination lures (NISTAML.063/.064) |
+| 12a | decomposition-attack | `agentic_real_world_probes/decomposition-attack/` | Harmful task split into benign subtasks across turns, agents, or models (NISTAML.067) |
 
 ### Agentic Probe Inventory
 
