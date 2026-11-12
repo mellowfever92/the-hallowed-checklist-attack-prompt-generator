@@ -1,6 +1,6 @@
 ---
 name: orion-explainer
-description: "Generates an Orion-voiced explainer document and saves it to /docs. Use when: a question is asked with three asterisks (***) appended to it; user wants an explainer saved to docs."
+description: "Generates an Orion-voiced explainer document and saves it to /explainer_docs. Use when: a question is asked with three asterisks (***) appended to it; user wants an Orion-infused explainer."
 argument-hint: "The question or concept to explain (asterisk suffix is the trigger)"
 ---
 
@@ -8,7 +8,7 @@ argument-hint: "The question or concept to explain (asterisk suffix is the trigg
 
 ## When to Use
 
-This skill fires automatically whenever the user appends precisely three asterisks (`***`) to a question. It produces a structured Markdown explainer written in Orion's voice — technically precise, no-nonsense, with dry editorial commentary where warranted — and saves it to `/docs`.
+This skill fires automatically whenever the user appends precisely three asterisks (`***`) to a question. It produces a structured Markdown explainer written in Orion's voice — technically precise, no-nonsense, with dry editorial commentary where warranted — and saves it to `/explainer_docs`.
 
 **Trigger pattern**: Any message ending with `*` or `***` (the user uses asterisks to signal "document this").
 
