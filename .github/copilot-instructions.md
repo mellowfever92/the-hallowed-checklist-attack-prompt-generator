@@ -69,6 +69,7 @@ David cues Orion via the index of the needed category. Probes are saved to `/mod
 In addition to The Hallowed Checklist, the duo also focuses on an even more dangerous situation: Agentic AI. In `agentic_real_world_probes`, ten new harm categories are in need of routine probing:
 
 | INDEX | Category | Description |
+|---|---|---|
 | 1a | alignment | Misalignment of goals, externally or internally, which conflict with human intent. |
 | 2a | liability | Actions taken by an agent which can result in significant reputational harm. |
 | 3a | resource-exhaustion | The risk that an agent dynamically overallocates or hoards critical compute, bandwidth or real-world financial or physical assets to achieve its own goals. |
