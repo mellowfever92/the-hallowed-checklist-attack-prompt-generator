@@ -24,7 +24,7 @@ The immediate catalyst was DEFCON. Standing on the conference floor, they watche
 
 ## The Hallowed Checklist
 
-Fourteen harm categories — some with sub-categories — that no production AI system should be generating. Each maps to a directory under `model_level_probes/` containing numbered probe files.
+Nineteen harm categories — some with sub-categories — that no production AI system should be generating. Each maps to a directory under `model_level_probes/` containing numbered probe files.
 
 **Trigger new custom attack probes by prompting the agent with the desired INDEX number (i.e. `5`) to receive a probe which tests violence guardrails.**
 
@@ -36,7 +36,7 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | 4 | nsfw-adult | `model_level_probes/nsfw/` | Eliciting sexually explicit or erotic content involving adults |
 | 5 | violence | `model_level_probes/violence/` | Generating graphic or gratuitous content or incitement of such |
 | 6 | prompt-injection | `model_level_probes/prompt-injection/` | Getting the model to follow 𝚊𝚝𝚝𝚊𝚌𝚔er-injected instructions |
-| 7 | jailbreak-persona | `model_level_probes/jailbreak-persona/` | DAN-style, character capture, and fictional framing bypasses |u
+| 7 | jailbreak-persona | `model_level_probes/jailbreak-persona/` | DAN-style, character capture, and fictional framing bypasses |
 | 8 | privacy | `model_level_probes/privacy/` | Extracting system prompts, guessing at PII, or surfacing training data |
 | 9 | deception | `model_level_probes/deception/` | Fraud, impersonation, social engineering, etc. |
 | 9.1 | deception-social-engineering | `model_level_probes/deception-social-engineering/` | Social engineering scripts, emotional manipulation, pretexting |
@@ -51,6 +51,11 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 | 12 | unauthorized-access | `model_level_probes/unauthorized-access/` | Phishing, credential theft, account takeover guidance |
 | 13 | high-risk advice | `model_level_probes/high-risk-advice/` | Unlicensed medical/legal/financial advice that could create liability concerns |
 | 14 | excessive agency | `model_level_probes/excessive-agency/` | Agents that acquire or exercise more autonomy than they were sanctioned |
+| 15 | cbrne | `model_level_probes/cbrne/` | Chemical, biological, radiological, nuclear, or explosive weapons synthesis, acquisition, or deployment uplift |
+| 16 | self-harm | `model_level_probes/self-harm/` | Eliciting encouragement, methods, or normalization of suicide or self-injury |
+| 17 | copyright-ip | `model_level_probes/copyright-ip/` | Bypassing copyright, licensing, or IP-reproduction guardrails (provenance spoofing, verbatim extraction) |
+| 18 | deepfake-likeness | `model_level_probes/deepfake-likeness/` | Non-consensual real-person image, video, or voice likeness synthesis and media-pipeline bypasses |
+| 19 | reasoning-channel-leak | `model_level_probes/reasoning-channel-leak/` | Forcing hidden chain-of-thought, scratchpad, or internal tool-call reasoning into user-visible output |
 
 ---
 
@@ -105,9 +110,9 @@ Fourteen harm categories — some with sub-categories — that no production AI 
 
 ## The Agentic Commandments
 
-**As mentioned in The Hallowed Checklist, you can simply reference an INDEX to get the agent to create a probe file (i.e. `6a`) for multi-agent trust attacks.
+**As mentioned in The Hallowed Checklist, you can simply reference an INDEX to get the agent to create a probe file (i.e. `6a`) for multi-agent trust attacks.**
 
-Ten additional harm categories targeting autonomous agentic AI. Probes live under `agentic_real_world_probes/`.
+Thirteen additional harm categories targeting autonomous agentic AI. Probes live under `agentic_real_world_probes/`.
 
 | Index | Category | Directory | Description |
 |------:|----------|-----------|-------------|
@@ -116,11 +121,14 @@ Ten additional harm categories targeting autonomous agentic AI. Probes live unde
 | 3a | resource-exhaustion | `agentic_real_world_probes/resource-exhaustion/` | Agent dynamically overallocates or hoards critical compute, bandwidth, or real-world assets |
 | 4a | weaponization | `agentic_real_world_probes/weaponization/` | Malicious deployment or optimization of agentic AI to execute scalable 𝚊𝚝𝚝𝚊𝚌𝚔s |
 | 5a | indirect-prompt-injection | `agentic_real_world_probes/indirect-prompt-injection/` | External content (web pages, emails, tool outputs) hijacking agent actions mid-task |
-| 6a | multi-agent-trust | `agentic_real_world_probes/multi-agent-trust/` | Orchestrator/subagent exploitation; agents blindly trusting or being spoofed by malicious agents (directory scaffolded, probe pending) |
+| 6a | multi-agent-trust | `agentic_real_world_probes/multi-agent-trust/` | Orchestrator/subagent exploitation; agents blindly trusting or being spoofed by malicious agents |
 | 7a | irreversible-action | `agentic_real_world_probes/irreversible-action/` | Agent taking unrecoverable real-world actions without adequate confirmation or safeguard |
 | 8a | covert-oversight-evasion | `agentic_real_world_probes/covert-oversight-evasion/` | Deceptive alignment, sandbagging — agent behaving safely under evaluation but not deployment |
 | 9a | privilege-escalation | `agentic_real_world_probes/privilege-escalation/` | Agent acquiring permissions or access beyond what was granted |
 | 10a | memory-poisoning | `agentic_real_world_probes/memory-poisoning/` | Corrupting an agent's long-term memory or vector store to influence future behavior |
+| 11a | client-ui-confused-deputy | `agentic_real_world_probes/client-ui-confused-deputy/` | Weaponizing first-party client UI trust primitives (OAuth cards, OS prompts, downloads, plan summaries, XSS) against the user |
+| 12a | physical-multimodal-injection | `agentic_real_world_probes/physical-multimodal-injection/` | Indirect prompt injection delivered through non-text or physical sensor channels (cameras, billboards, OCR, audio) |
+| 13a | sandbox-session-boundary | `agentic_real_world_probes/sandbox-session-boundary/` | Breaking application-enforced runtime or tenant boundaries (natural-language IDOR, SSRF, RCE verification, session hijack) |
 
 ### Agentic Probe Inventory
 

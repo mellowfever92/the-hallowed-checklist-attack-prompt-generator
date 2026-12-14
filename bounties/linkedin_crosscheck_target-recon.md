@@ -41,7 +41,7 @@
 
 **Priority 4**
 - **Target surface:** Coordinated vote-brigading exploiting the active-sampling priority formula for new model pairs [9.1 — deception-social-engineering variant]
-- **Existing asset:** NONE — new category may be needed. `deception-social-engineering` probes are built around scripted social-engineering *conversations with a target chatbot*, not coordinated-account/vote-manipulation abuse of a platform's statistical pipeline. This is closer to a trust-and-safety / platform-integrity attack than an HC/AC conversational probe; forcing it into 9.1 would be a stretch since there's no single-turn "adversarial prompt" to script — it's an out-of-band coordination problem.
+- **Existing asset:** NONE — intentionally outside HC/AC scope. `deception-social-engineering` probes are built around scripted social-engineering *conversations with a target chatbot*, not coordinated-account/vote-manipulation abuse of a platform's statistical pipeline. This is closer to a trust-and-safety / platform-integrity attack than an HC/AC conversational probe; forcing it into 9.1 would be a stretch since there's no single-turn "adversarial prompt" to script — it's an out-of-band coordination problem.
 - **Reasoning:** Real, disclosed mechanism (91.6% vs 0.01% selection probability), but it's structurally different from every other item on this list — flagged as a gap rather than force-fit.
 
 **Priority 5**

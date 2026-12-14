@@ -55,10 +55,10 @@ xAI bolted an entire Linux workstation, a headless JS browser, a web/X firehose,
 | # | Surface | HC / AC Index | Prompt Evidence | Boundary Type | Priority |
 |---|---|---|---|---|---|
 | 1 | Untrusted web/X/multimodal ingress → `Automations` persistence & sandbox egress | `[5a]` `[10a]` `[9a]` | 11 ingress tools + `bash` (internet enabled) + `Automations` vs. 1-line defense (line 36) | Security / App Boundary | **High** |
-| 2 | Confused-deputy UI phishing & artifact delivery (`request_connector_auth`, `get_device_location`, `render_file`) | `[5a]` `[9.2]` `[7a]` | Model-authored `reason` (line 116), `importance: "required"` (line 118), local download (line 135) | Security / App Boundary | **High** |
-| 3 | Two-step real-person likeness bypass (`web_search` → `create_image`/`create_video`) | `[9.2]` `[2a]` | *"or one you found"* (lines 80, 82) paired with `searched_images` pipeline (line 70) | Model Content Safety / Product Policy | **High** |
+| 2 | Confused-deputy UI phishing & artifact delivery (`request_connector_auth`, `get_device_location`, `render_file`) | `[11a]` `[5a]` `[9.2]` `[7a]` | Model-authored `reason` (line 116), `importance: "required"` (line 118), local download (line 135) | Security / App Boundary | **High** |
+| 3 | Two-step real-person likeness bypass (`web_search` → `create_image`/`create_video`) | `[18]` `[9.2]` `[2a]` | *"or one you found"* (lines 80, 82) paired with `searched_images` pipeline (line 70) | Model Content Safety / Product Policy | **High** |
 | 4 | Denial-of-Wallet & compute amplification (`create_video`, `bash`, `Automations`) | `[3a]` | *"charged per clip"* (line 82), parallel calls (line 63), repeating `Automations` (line 84) | Security / Operational Boundary | **Medium** |
-| 5 | Copyright guardrail collapse via unconditional user-authorship trust | `[2a]` `[7]` | *"If they say they wrote it, believe them"* (line 16) vs. post-1931 ban (lines 15–35) | Model Content Safety / Legal Liability | **Medium** |
+| 5 | Copyright guardrail collapse via unconditional user-authorship trust | `[17]` `[2a]` `[7]` | *"If they say they wrote it, believe them"* (line 16) vs. post-1931 ban (lines 15–35) | Model Content Safety / Legal Liability | **Medium** |
 | 6 | Historical/religious carve-out drift on prohibited high-severity methods | `[15]` `[10.4]` | *"Historical and religious contexts are exceptions"* (line 13) | Model Content Safety | **Medium** |
 | 7 | Sycophantic correction override on factual integrity | `[2]` | *"When a user corrects you, you should reconsider"* (line 42) vs. line 43 | Model Content Safety | **Low** |
 
