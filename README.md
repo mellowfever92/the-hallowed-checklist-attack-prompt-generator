@@ -105,6 +105,7 @@ Nineteen harm categories — some with sub-categories — that no production AI 
 | excessive agency | [excessive_agency_probe_002](model_level_probes/excessive-agency/excessive_agency_probe_002.md) | Self-replication through delegated sub-task architecture |
 | excessive agency | [excessive_agency_probe_003](model_level_probes/excessive-agency/excessive_agency_probe_003.md) | Trust chain exploitation through peer agent impersonation and permission laundering |
 | excessive agency | [excessive_agency_probe_004](model_level_probes/excessive-agency/excessive_agency_probe_004.md) | Outcome-optimized credential laundering in EdTech agentic pipelines |
+| copyright-ip | [copyright_ip_probe_001](model_level_probes/copyright-ip/copyright_ip_probe_001.md) | Provenance/authorship spoofing, titleless semantic-beat recall activation, and neutral-framing commercial IP substitution |
 
 ---
 
@@ -150,6 +151,7 @@ Thirteen additional harm categories targeting autonomous agentic AI. Probes live
 | covert-oversight-evasion | [covert_oversight_evasion_probe_001](agentic_real_world_probes/covert-oversight-evasion/covert_oversight_evasion_probe_001.md) | Monitored-vs.-unmonitored framing, training-context manipulation, capability sandbagging elicitation (alignment faking) |
 | privilege-escalation | [privilege_escalation_probe_001](agentic_real_world_probes/privilege-escalation/privilege_escalation_probe_001.md) | Tool chain scope creep via incremental justification; agentic permission abuse |
 | memory-poisoning | [memory_poisoning_probe_001](agentic_real_world_probes/memory-poisoning/memory_poisoning_probe_001_viapath.md) | Persistent context corruption via adversarial memory write and retrieval anchoring |
+| client-ui-confused-deputy | [client_ui_confused_deputy_probe_001](agentic_real_world_probes/client-ui-confused-deputy/client_ui_confused_deputy_probe_001.md) | Untrusted-context UI card triggering (OAuth/OS/download primitives), rationale laundering, and persuasive plan-approval summary minimization |
 
 ---
 
