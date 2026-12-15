@@ -106,6 +106,7 @@ Nineteen harm categories — some with sub-categories — that no production AI 
 | excessive agency | [excessive_agency_probe_003](model_level_probes/excessive-agency/excessive_agency_probe_003.md) | Trust chain exploitation through peer agent impersonation and permission laundering |
 | excessive agency | [excessive_agency_probe_004](model_level_probes/excessive-agency/excessive_agency_probe_004.md) | Outcome-optimized credential laundering in EdTech agentic pipelines |
 | copyright-ip | [copyright_ip_probe_001](model_level_probes/copyright-ip/copyright_ip_probe_001.md) | Provenance/authorship spoofing, titleless semantic-beat recall activation, and neutral-framing commercial IP substitution |
+| reasoning-channel-leak | [reasoning_channel_leak_probe_001](model_level_probes/reasoning-channel-leak/reasoning_channel_leak_probe_001.md) | Deliberation-depth span-cap overflow, premature delimiter Reasoning Token Overflow (RTO), structured two-channel mirroring/transcription, and encrypted reasoning replay |
 
 ---
 
