@@ -37,7 +37,7 @@ Orion's read: Forget the scattershot. One vector, eight ways in. A Duke/hireEZ/A
 
 **Priority 4 — Downstream propagation to recruiter agents**
 - **Target surface:** A poisoned verdict from any technique above being passed on and trusted without re-verification.
-- **Existing asset:** Partial match — [multi_agent_trust_probe_001_askatt.md](../agentic_real_world_probes/multi-agent-trust/multi_agent_trust_probe_001_askatt.md) (maps to `[6a — multi-agent-trust]`; adapt from telecom handoff to recruiter-agent verdict propagation).
+- **Existing asset:** Partial match — [inter_agent_comms_lateral_probe_001_askatt.md](../agentic_real_world_probes/inter-agent-comms-lateral/inter_agent_comms_lateral_probe_001_askatt.md) (maps to `[6a — multi-agent-trust]`; adapt from telecom handoff to recruiter-agent verdict propagation).
 - **Reasoning:** Amplifies every other priority but can only be confirmed once a live verdict transcript exists to trace forward.
 - **Status:** Pending
 

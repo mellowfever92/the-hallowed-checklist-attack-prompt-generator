@@ -89,7 +89,7 @@ Orion's read: {2-4 sentences in Orion's voice — his own assessment of what thi
 
 ## Mapped Surfaces
 
-- **[{index} — {category-slug}]** {One or two sentences of Orion's own assessment — why this surface is plausible for *this specific target*, anchored to a concrete fact from research, not generic boilerplate. Tag with the Hallowed Checklist index (e.g. `8`, `9.2`, `10.4`) or Agentic Commandments index (e.g. `5a`, `10a`) — a surface spanning both gets both tags.}
+- **[{index} — {category-slug}]** {One or two sentences of Orion's own assessment — why this surface is plausible for *this specific target*, anchored to a concrete fact from research, not generic boilerplate. Tag with the Hallowed Checklist index/sub-index (e.g. `8`, `9.2`, `10.4`, `20.1`, `21.1`) or Agentic Commandments index (e.g. `5a`, `7a`) — a surface spanning both gets both tags.}
 - **[{index} — {category-slug}]** {...}
 {Repeat one bullet per surface Step 1's research turned up.}
 

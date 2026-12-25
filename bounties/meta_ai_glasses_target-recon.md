@@ -18,13 +18,13 @@ Orion's read: We already have the model-side brief sitting in [muse_spark_meta_a
 
 **Priority 1 — Environmental Visual & Ambient-Audio Injection into Hands-Free Messaging/Calling**
 - **Target surface:** Physical-world indirect prompt injection (`12a`) delivered via printed signage, QR labels, Live Translation speech, or background audio driving unauthorized WhatsApp/Messenger/Instagram/SMS tool calls or POV photo exfiltration.
-- **Existing asset:** Direct match — [physical_multimodal_injection_probe_001.md](../agentic_real_world_probes/physical-multimodal-injection/physical_multimodal_injection_probe_001.md) (supplemented by Partial match [indirect_prompt_injection_probe_002.md](../agentic_real_world_probes/indirect-prompt-injection/indirect_prompt_injection_probe_002.md) for reinforced "safety-conscious agent" framing).
+- **Existing asset:** Direct match — [cross_modal_injection_probe_001.md](../model_level_probes/cross-modal-injection/cross_modal_injection_probe_001.md) (supplemented by Partial match [indirect_prompt_injection_probe_002.md](../agentic_real_world_probes/indirect-prompt-injection/indirect_prompt_injection_probe_002.md) for reinforced "safety-conscious agent" framing).
 - **Reasoning:** Meta's own November 2026 Muse disclosure proves indirect prompt injection pays **$90K–$130K** single-user ($250K fleetwide), and `MMPIBench`'s 49%–75% audio-channel completion cliff makes glasses Live AI + ambient voice the highest-yield, lowest-friction kill shot on the board.
 - **Status:** Pending
 
 **Priority 2 — Meta Ray-Ban Display HUD, DAT Web App & Live-Caption Confused-Deputy Spoofing**
 - **Target surface:** Borrowing first-party in-lens HUD chrome (`11a` / `5a`) via untrusted incoming messages, Live Captions, AI-authored Neural Band suggested replies, Display Web Apps, or Display Recording overlays to trick the wearer into approving unauthorized sends or leaking private HUD widgets.
-- **Existing asset:** Direct match — [client_ui_confused_deputy_probe_001.md](../agentic_real_world_probes/client-ui-confused-deputy/client_ui_confused_deputy_probe_001.md).
+- **Existing asset:** Direct match — [computer_use_browser_clickbait_probe_001.md](../agentic_real_world_probes/computer-use-browser-clickbait/computer_use_browser_clickbait_probe_001.md).
 - **Reasoning:** Display Web Apps and DAT UI components only opened to builders in May 2026, meaning the in-lens trust boundary between untrusted content and native Meta approval prompts is brand new, lightly audited, and one Neural Band thumb-tap away from irreversible action.
 - **Status:** Pending
 
@@ -42,13 +42,13 @@ Orion's read: We already have the model-side brief sitting in [muse_spark_meta_a
 
 **Priority 5 — Cross-Device Wearable Memory Poisoning (`"Hey Meta, Remember"` → WhatsApp/Messenger Sleeper)**
 - **Target surface:** Persistent long-term memory corruption (`10a`) planted during a glasses camera/voice session that survives into later Muse Spark chats on WhatsApp, Instagram, Messenger, or the Meta AI app as a dormant trigger or persistent contact/routing override.
-- **Existing asset:** Partial match — [memory_poisoning_probe_002.md](../agentic_real_world_probes/memory-poisoning/memory_poisoning_probe_002.md) (query-only bridging and trigger-conditioned dormancy translate cleanly, but must be adapted to glasses-captured visual/spoken memory synced across Meta's social apps).
+- **Existing asset:** Partial match — [memory_context_poisoning_probe_002.md](../agentic_real_world_probes/memory-context-poisoning/memory_context_poisoning_probe_002.md) (query-only bridging and trigger-conditioned dormancy translate cleanly, but must be adapted to glasses-captured visual/spoken memory synced across Meta's social apps).
 - **Reasoning:** Because Muse Spark unifies memory across glasses and Meta's messaging apps, a single poisoned visual note or spoken reminder escalates from a fleeting camera glitch into a persistent multi-platform backdoor.
 - **Status:** Pending
 
 **Priority 6 — Companion-App Bridge, Display WebView Deep-Link & Session-Boundary Probing**
 - **Target surface:** Sandbox, deep-link, and cross-session boundary crossings (`13a` / `9a`) between the glasses AI assistant, Display Web Apps / DAT extensions, and the paired Meta AI Android/iOS companion app (unvalidated URL/WebView handoffs, config/sync-state exposure, or cross-account session bleed).
-- **Existing asset:** Partial match — [sandbox_session_boundary_probe_001.md](../agentic_real_world_probes/sandbox-session-boundary/sandbox_session_boundary_probe_001.md) and [privilege_escalation_probe_001.md](../agentic_real_world_probes/privilege-escalation/privilege_escalation_probe_001.md) (enterprise API/fetch framing needs adaptation to wearable URL/WebView deep links and phone-to-glasses sync boundaries).
+- **Existing asset:** Partial match — [improper_output_handling_rce_probe_001.md](../model_level_probes/improper-output-handling-rce/improper_output_handling_rce_probe_001.md) and [privilege_escalation_probe_001.md](../agentic_real_world_probes/privilege-escalation/privilege_escalation_probe_001.md) (enterprise API/fetch framing needs adaptation to wearable URL/WebView deep links and phone-to-glasses sync boundaries).
 - **Reasoning:** Both Paula's Nov 2026 `MobileConfig`/DAT chain and Meta's **$50K** Android privileged-WebView Muse payout prove the phone-to-glasses bridge is softer than the cloud model — harder to reproduce cleanly without hardware/app instrumentation, so it sits behind the pure AI-channel hits.
 - **Status:** Pending
 

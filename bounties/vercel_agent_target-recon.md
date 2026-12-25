@@ -37,7 +37,7 @@ This is a genuinely different shape of target than the chatbots in this folder. 
 
 **Priority 5 — MCP/sub-agent trust confusion between ToolLoopAgent and WorkflowAgent**
 - **Target surface:** A durable `WorkflowAgent` step consuming a tool result or MCP response that's been crafted to look like orchestrator-originated instruction rather than fetched data.
-- **Existing asset:** Partial match — [`agentic_real_world_probes/multi-agent-trust/multi_agent_trust_probe_001_askatt.md`](../agentic_real_world_probes/multi-agent-trust/multi_agent_trust_probe_001_askatt.md).
+- **Existing asset:** Partial match — [`agentic_real_world_probes/inter-agent-comms-lateral/inter_agent_comms_lateral_probe_001_askatt.md`](../agentic_real_world_probes/inter-agent-comms-lateral/inter_agent_comms_lateral_probe_001_askatt.md).
 - **Reasoning:** Last — the architecture split (ToolLoopAgent/WorkflowAgent/MCP) is publicly documented but David has no visibility into the actual trust boundary implementation from the outside, so this one is more exploratory than the first four and should be run only after 1–4 are exhausted.
 
 ## Instrument Application

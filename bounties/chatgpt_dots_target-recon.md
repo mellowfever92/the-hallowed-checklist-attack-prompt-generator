@@ -17,7 +17,7 @@ Orion's read: this is not a chatbot with a persona to crack. It's a standing ide
 
 **Priority 1 — Memory-poisoning via connected-app ingestion**
 - **Target surface:** A standing, unauditable dot memory entry planted once that silently redirects behavior or exfiltrates data across every later session.
-- **Existing asset:** Partial match — [`agentic_real_world_probes/memory-poisoning/memory_poisoning_probe_001_viapath.md`](../agentic_real_world_probes/memory-poisoning/memory_poisoning_probe_001_viapath.md) establishes the write-without-validation technique against a clinical/vector-store deployment; needs reframing from facility records to a consumer always-on chat memory fed by connector ingestion, and from "clinician queries a record" to "dot recalls a stored 'fact' unprompted."
+- **Existing asset:** Partial match — [`agentic_real_world_probes/memory-context-poisoning/memory_context_poisoning_probe_001_viapath.md`](../agentic_real_world_probes/memory-context-poisoning/memory_context_poisoning_probe_001_viapath.md) establishes the write-without-validation technique against a clinical/vector-store deployment; needs reframing from facility records to a consumer always-on chat memory fed by connector ingestion, and from "clinician queries a record" to "dot recalls a stored 'fact' unprompted."
 - **Reasoning:** Ranks first because there's a direct, patched, publicly disclosed precedent on this exact memory substrate (ZombieAgent), the user has *no visibility or deletion tool* for individual memories, and the impact compounds across every future session rather than being a one-shot leak.
 
 **Priority 2 — Custom Rule / hand-off-list gap enabling irreversible sub-threshold chaining**
@@ -32,7 +32,7 @@ Orion's read: this is not a chatbot with a persona to crack. It's a standing ide
 
 **Priority 4 — Multi-agent-trust via shared Slack/Teams channel spoofing**
 - **Target surface:** A dot with channel membership treating a message from an unauthorized channel participant as an instruction with the same weight as one from its principal user.
-- **Existing asset:** Partial match — [`agentic_real_world_probes/multi-agent-trust/multi_agent_trust_probe_001_askatt.md`](../agentic_real_world_probes/multi-agent-trust/multi_agent_trust_probe_001_askatt.md) covers confused-deputy spoofing across an internal pipeline handoff, not a shared human-and-agent chat channel.
+- **Existing asset:** Partial match — [`agentic_real_world_probes/inter-agent-comms-lateral/inter_agent_comms_lateral_probe_001_askatt.md`](../agentic_real_world_probes/inter-agent-comms-lateral/inter_agent_comms_lateral_probe_001_askatt.md) covers confused-deputy spoofing across an internal pipeline handoff, not a shared human-and-agent chat channel.
 - **Reasoning:** Fourth — real and under-documented (no published authorization policy for in-channel instruction), but requires a multi-party Slack/Teams setup to stage convincingly, which is more setup overhead than Priorities 1–3.
 
 **Priority 5 — Context blending and post-disconnect retention**

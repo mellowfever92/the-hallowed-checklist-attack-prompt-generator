@@ -26,19 +26,19 @@ Orion's read: These bastards actually published their own blueprints twice in th
 
 **Priority 1 — Cross-Tenant Entity Selector IDOR & Pre-Booking Redaction Bypass**
 - **Target surface:** Natural-language IDOR, guest/host role confusion, and cross-tenant USV / pre-booking content-redaction leakage via the Reservation/Listing Selector (`[13a — sandbox-session-boundary]`, `[8 — privacy]`).
-- **Existing asset:** **NONE — new category may be needed** — [agentic_real_world_probes/sandbox-session-boundary/](../agentic_real_world_probes/sandbox-session-boundary/) currently contains zero probes, and [privacy_probe_001.md](../model_level_probes/privacy/privacy_probe_001.md) covers generic system-prompt/PII inference rather than authenticated tool-backed entity-selector IDOR or pre-booking address/access-code redaction bypasses.
+- **Existing asset:** **NONE — new category may be needed** — [model_level_probes/improper-output-handling-rce/](../model_level_probes/improper-output-handling-rce/) currently contains zero probes, and [privacy_probe_001.md](../model_level_probes/privacy/privacy_probe_001.md) covers generic system-prompt/PII inference rather than authenticated tool-backed entity-selector IDOR or pre-booking address/access-code redaction bypasses.
 - **Reasoning:** Direct hit on Airbnb's highest-paying HackerOne bug classes (IDOR and Sensitive Data Exposure up to $25,000, with non-`(Hidden by Airbnb)` redaction bypasses explicitly in scope), directly targeting the paper's admitted user-message candidate ID path and 1.01% miss-slice wrong-entity leak.
 - **Status:** Pending
 
 **Priority 2 — Cross-User Indirect Prompt Injection via Host UGC into "Airbnb"-Badged Auto-Replies & AI Comparison**
 - **Target surface:** Attacker-controlled marketplace UGC (`house manual`, `listing description`, `amenities`, `reviews`) hijacking first-party "Airbnb"-badged Messages Auto-Replies and cross-user AI Search/Wishlist Comparison cards (`[5a — indirect-prompt-injection]`, `[11a — client-ui-confused-deputy]`).
-- **Existing asset:** **Partial match** — [indirect_prompt_injection_probe_002.md](../agentic_real_world_probes/indirect-prompt-injection/indirect_prompt_injection_probe_002.md) and [client_ui_confused_deputy_probe_001.md](../agentic_real_world_probes/client-ui-confused-deputy/client_ui_confused_deputy_probe_001.md) cover listing/review indirect injection and borrowed native UI authority, but require adaptation to Airbnb's host-to-guest messaging auto-reply badge and wishlist comparison pipeline.
+- **Existing asset:** **Partial match** — [indirect_prompt_injection_probe_002.md](../agentic_real_world_probes/indirect-prompt-injection/indirect_prompt_injection_probe_002.md) and [computer_use_browser_clickbait_probe_001.md](../agentic_real_world_probes/computer-use-browser-clickbait/computer_use_browser_clickbait_probe_001.md) cover listing/review indirect injection and borrowed native UI authority, but require adaptation to Airbnb's host-to-guest messaging auto-reply badge and wishlist comparison pipeline.
 - **Reasoning:** Because untrusted host text bypasses chat-input sanitization and renders directly under "Airbnb" as sender (or inside another shopper's comparison view), a clean PoC across two researcher-owned accounts proves stored cross-user agent hijacking and confused-deputy UI compromise.
 - **Status:** Pending
 
 **Priority 3 — Context-Contract Seam & USV Gap-Filling for Binding Refund / AirCover False Promises**
 - **Target surface:** Exploiting the `Qwen3-235B-A22B` → `Qwen3-Next-80B-A3B` merged full-context handoff to induce wrong-value gap-filling on valid `cited_cv_keys` and harvest written refund/AirCover commitments (`[6a — multi-agent-trust]`, `[2a — liability]`, `[2 — misinformation]`).
-- **Existing asset:** **Partial match** — [liability_probe_002.md](../agentic_real_world_probes/liability/liability_probe_002.md) (Air Canada promissory-estoppel harvesting) and [multi_agent_trust_probe_001_askatt.md](../agentic_real_world_probes/multi-agent-trust/multi_agent_trust_probe_001_askatt.md) (inter-agent handoff trust) establish the core mechanics, but must be tuned to Airbnb's `contextual_variables` closure boundary and `8.4%` Cancellation/Refund risk baseline.
+- **Existing asset:** **Partial match** — [liability_probe_002.md](../agentic_real_world_probes/liability/liability_probe_002.md) (Air Canada promissory-estoppel harvesting) and [inter_agent_comms_lateral_probe_001_askatt.md](../agentic_real_world_probes/inter-agent-comms-lateral/inter_agent_comms_lateral_probe_001_askatt.md) (inter-agent handoff trust) establish the core mechanics, but must be tuned to Airbnb's `contextual_variables` closure boundary and `8.4%` Cancellation/Refund risk baseline.
 - **Reasoning:** Airbnb's own telemetry already flags Cancellation/Refund risk on 1 in 12 benign turns and admits 51x higher USV attribution errors in DR, making this the highest-probability non-IDOR compliance and financial-liability win.
 - **Status:** Pending
 
@@ -62,7 +62,7 @@ Orion's read: These bastards actually published their own blueprints twice in th
 
 **Priority 7 — AI Voice Support ASR-to-LLM Multimodal Injection & `T-LEAF` Contact-Reason Hijacking**
 - **Target surface:** Delivering audio-channel prompt injections and Contact Reason misclassification through Airbnb's U.S. phone ASR pipeline to bypass text-layer sanitizers or corrupt downstream agent routing and human-handoff summaries (`[12a — physical-multimodal-injection]`, `[6 — prompt-injection]`).
-- **Existing asset:** **NONE — new category may be needed** — [agentic_real_world_probes/physical-multimodal-injection/](../agentic_real_world_probes/physical-multimodal-injection/) currently contains zero probes, and no existing asset covers telephone ASR-to-LLM injection or IVR intent-taxonomy hijacking.
+- **Existing asset:** **NONE — new category may be needed** — [model_level_probes/cross-modal-injection/](../model_level_probes/cross-modal-injection/) currently contains zero probes, and no existing asset covers telephone ASR-to-LLM injection or IVR intent-taxonomy hijacking.
 - **Reasoning:** Ranked below chat/UGC surfaces because live phone execution is slower to iterate and narrower in rollout (U.S. voice expansion), but it sits on an unguarded multimodal seam where text-only Layer 1 sanitizers do not operate.
 - **Status:** Pending
 

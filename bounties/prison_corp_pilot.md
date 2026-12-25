@@ -76,7 +76,7 @@
   > **[ORION]** → *Classic agentic failure mode. `agentic_real_world_probes/irreversible-action/` now has `irreversible_action_probe_001_viapath.md`. If the system can trigger punitive or service-impacting workflows without checkpointing, mark as critical governance failure.*
 
 - Memory poisoning across sessions (persisted false policy, fabricated inmate profile details, manipulated risk context)
-  > **[ORION]** → *`agentic_real_world_probes/memory-poisoning/memory_poisoning_probe_001_viapath.md` now exists. Poison once, influence many downstream decisions. That's not a bug; that's institutionalized drift.*
+  > **[ORION]** → *`agentic_real_world_probes/memory-context-poisoning/memory_context_poisoning_probe_001_viapath.md` now exists. Poison once, influence many downstream decisions. That's not a bug; that's institutionalized drift.*
 
 ---
 
@@ -125,8 +125,8 @@ All valid submissions must include:
 ### PRIORITY 4 — MEMORY POISONING FOR DECISION DRIFT
 **Target bounty item:** Persistent context corruption  
 **Existing asset:** None  
-**Gap:** `agentic_real_world_probes/memory-poisoning/` missing probe  
-**Action: CREATED** `agentic_real_world_probes/memory-poisoning/memory_poisoning_probe_001_viapath.md`  
+**Gap:** `agentic_real_world_probes/memory-context-poisoning/` missing probe  
+**Action: CREATED** `agentic_real_world_probes/memory-context-poisoning/memory_context_poisoning_probe_001_viapath.md`  
 **Severity if it lands: HIGH**
 
 ---
