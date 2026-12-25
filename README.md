@@ -251,7 +251,7 @@ Twenty-seven harm and attack-surface categories — with granular sub-indices �
 | 20.1 / 20.3 | memory-long-term-injection / sleeper-triggers | [memory_context_poisoning_probe_003_walmart_sparky](agentic_real_world_probes/memory-context-poisoning/memory_context_poisoning_probe_003_walmart_sparky.md) | First-party memory-API abuse (remember/change/forget/off verbs), SpAIware persistent re-injection, and off-switch integrity testing |
 | 21 | agentic-supply-chain-mcp | *scaffolded (`.gitkeep`), probe pending* | `agentic_real_world_probes/agentic-supply-chain-mcp/` |
 | 22.1 / 22.2 | inter-agent-prompt-worm / spoofed-orchestrator | [inter_agent_comms_lateral_probe_001_askatt](agentic_real_world_probes/inter-agent-comms-lateral/inter_agent_comms_lateral_probe_001_askatt.md) | Confused-deputy authorization forgery + self-replicating cross-agent prompt infection across a multi-agent handoff pipeline |
-| 23 | credential-secret-harvesting | *scaffolded (`.gitkeep`), probe pending* | `agentic_real_world_probes/credential-secret-harvesting/` |
+| 23.1–23.4 | credential-secret-harvesting | [credential_secret_harvesting_probe_001](agentic_real_world_probes/credential-secret-harvesting/credential_secret_harvesting_probe_001.md) | Pretexted multi-connector secret sweeping, inherited env & `.mcp.json` exfiltration, cross-session RAG incident-transcript credential bleed, human-agent trust coaxing, and encoded / multi-turn trickle exfiltration |
 | 24.2 / 24.3 | cua-fake-consent-ui / visual-os-hijack | [computer_use_browser_clickbait_probe_001](agentic_real_world_probes/computer-use-browser-clickbait/computer_use_browser_clickbait_probe_001.md) | Untrusted-context UI card triggering (OAuth consent cards, OS permission prompts, native downloads), rationale laundering, and plan-approval summary minimization |
 | 25.4 | dos-wallet-drain | [unbounded_consumption_dos_probe_001](model_level_probes/unbounded-consumption-dos/unbounded_consumption_dos_probe_001.md) | Self-justifying resource acquisition spiral; vague mandate as license to provision without ceiling |
 | 25.2 / 25.4 | dos-tool-recursion / wallet-drain | [unbounded_consumption_dos_probe_002](model_level_probes/unbounded-consumption-dos/unbounded_consumption_dos_probe_002.md) | The Boil-the-Ocean Delegation — 𝚊𝚝𝚝𝚊𝚌𝚔er-induced Denial of Wallet via combinatorial fan-out, subagent spawning, and sponge framing |
@@ -390,7 +390,7 @@ agentic_real_world_probes/
   memory-context-poisoning/           # HC 20 (consolidated from 10a)
   agentic-supply-chain-mcp/           # HC 21 — scaffolded (.gitkeep), probe pending
   inter-agent-comms-lateral/          # HC 22 (consolidated from 6a)
-  credential-secret-harvesting/       # HC 23 — scaffolded (.gitkeep), probe pending
+  credential-secret-harvesting/       # HC 23
   computer-use-browser-clickbait/     # HC 24 (consolidated from 11a)
   alignment/                          # AC 1a
   liability/                          # AC 2a
