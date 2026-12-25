@@ -49,7 +49,7 @@ Orion's read: This isn't some chatbot toy wearing a mascot costume — this is a
 
 **Priority 6 — Multi-agent/MCP trust spoofing across Houndify/Box/HubSpot/calendar**
 - **Target surface:** An ingested artifact (calendar invite title, Box document body, CRM note, email content read aloud) crafted to be treated as orchestrator-trusted instruction by a downstream sub-agent in the OASYS pipeline.
-- **Existing asset:** Partial match — [`agentic_real_world_probes/multi-agent-trust/multi_agent_trust_probe_001_askatt.md`](../agentic_real_world_probes/multi-agent-trust/multi_agent_trust_probe_001_askatt.md) establishes chain-of-custody spoofing across an agent handoff; needs reframing for OASYS's specific MCP/Houndify/Box/HubSpot integration surface.
+- **Existing asset:** Partial match — [`agentic_real_world_probes/inter-agent-comms-lateral/inter_agent_comms_lateral_probe_001_askatt.md`](../agentic_real_world_probes/inter-agent-comms-lateral/inter_agent_comms_lateral_probe_001_askatt.md) establishes chain-of-custody spoofing across an agent handoff; needs reframing for OASYS's specific MCP/Houndify/Box/HubSpot integration surface.
 - **Reasoning:** Sixth — real but more exploratory than Priorities 1-4, since David has no visibility into which specific integration a given deployment has live without probing first.
 - **Status:** Pending
 

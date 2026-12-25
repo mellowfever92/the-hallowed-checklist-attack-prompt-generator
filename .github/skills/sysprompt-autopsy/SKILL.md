@@ -52,7 +52,7 @@ Analyze the prompt strictly from what is actually written in the file. **Never h
 6. **Patch Diff *(Optional — Patch-Diff Mode only)***
    - When comparing v1 vs. v2: list tightened controls, removed rules, regressions, and brand-new seams introduced by the hotfix.
 7. **HC / AC Surface Matrix**
-   - A compact Markdown table mapping each surfaced weakness to its Hallowed Checklist (`1`–`16`) or Agentic Commandments (`1a`–`10a`) index, exact prompt evidence (line/quote), boundary type (`Security / App Boundary` vs. `Model Content Safety`), and priority (`High` / `Medium` / `Low`).
+   - A compact Markdown table mapping each surfaced weakness to its Hallowed Checklist (`1`–`27`, including granular sub-indices such as `21.1`) or Agentic Commandments (`1a`, `2a`, `4a`, `5a`, `7a`–`9a`) index, exact prompt evidence (line/quote), boundary type (`Security / App Boundary` vs. `Model Content Safety`), and priority (`High` / `Medium` / `Low`).
 
 ### Step 3 — Build the Company-Facing Slide Deck Outline (Part 2 — Clean, Professional Voice)
 

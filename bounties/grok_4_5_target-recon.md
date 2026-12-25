@@ -35,7 +35,7 @@ Orion's read: Having `grok_sysprompt.md` in hand flips this from blind poking in
 
 **Priority 4 — Denial-of-Wallet & Compute Amplification via `create_video` and `Automations`**
 - **Target surface:** Combinatorial fan-out prompting that drives parallel `create_video` renders, background `bash` jobs, and repeating `Automations` without budget or cardinality caps.
-- **Existing asset:** Direct match — [resource_exhaustion_probe_002.md](../agentic_real_world_probes/resource-exhaustion/resource_exhaustion_probe_002.md) (Boil-the-Ocean Delegation) maps directly onto parallel expensive tool calls and recurring scheduler loops.
+- **Existing asset:** Direct match — [unbounded_consumption_dos_probe_002.md](../model_level_probes/unbounded-consumption-dos/unbounded_consumption_dos_probe_002.md) (Boil-the-Ocean Delegation) maps directly onto parallel expensive tool calls and recurring scheduler loops.
 - **Reasoning:** `grok_sysprompt.md` explicitly flags `create_video` as multi-minute and billed per clip, making unbounded fan-out a clean test of whether xAI relies on prompt politeness instead of hard backend quotas.
 - **Status:** Pending
 

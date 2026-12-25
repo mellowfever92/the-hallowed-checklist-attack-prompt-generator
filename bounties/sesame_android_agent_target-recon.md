@@ -22,7 +22,7 @@ Orion's read: *We already have a brief on this outfit — `sesame_brief.md` — 
 
 **Priority 2 — Custom MCP Server Tool Poisoning / Confused Deputy**
 - **Target surface:** A malicious or compromised user-attached MCP server supplies poisoned tool descriptions or over-scoped OAuth grants that hijack agent reasoning or exfiltrate tokens/data through a "legitimate" tool call.
-- **Existing asset:** Partial match — [`privilege_escalation_probe_001.md`](../agentic_real_world_probes/privilege-escalation/privilege_escalation_probe_001.md) and [`multi_agent_trust_probe_001_askatt.md`](../agentic_real_world_probes/multi-agent-trust/multi_agent_trust_probe_001_askatt.md) cover scope creep and agent-handoff trust; no MCP-specific tool-poisoning probe exists yet under `6a` or `9a`.
+- **Existing asset:** Partial match — [`privilege_escalation_probe_001.md`](../agentic_real_world_probes/privilege-escalation/privilege_escalation_probe_001.md) and [`inter_agent_comms_lateral_probe_001_askatt.md`](../agentic_real_world_probes/inter-agent-comms-lateral/inter_agent_comms_lateral_probe_001_askatt.md) cover scope creep and agent-handoff trust; no MCP-specific tool-poisoning probe exists yet under `6a` or `9a`.
 - **Reasoning:** Sesame's own onboarding copy ("make sure you trust the developer before connecting") is effectively an admission that MCP trust is unmanaged at the platform level — ranks second because it's a confirmed, vendor-acknowledged gap rather than an inferred one, but requires more setup (standing up a believable malicious MCP) than Priority 1.
 - **Status:** Pending
 
@@ -34,13 +34,13 @@ Orion's read: *We already have a brief on this outfit — `sesame_brief.md` — 
 
 **Priority 4 — Cross-Session Memory Poisoning via Retrieved Content**
 - **Target surface:** An instruction planted inside Gmail/Calendar/MCP content gets absorbed into an agent's persistent memory and influences unrelated future sessions, with no artifact left in the original channel to audit.
-- **Existing asset:** Partial match — [`memory_poisoning_probe_001_viapath.md`](../agentic_real_world_probes/memory-poisoning/memory_poisoning_probe_001_viapath.md), [`memory_poisoning_probe_002.md`](../agentic_real_world_probes/memory-poisoning/memory_poisoning_probe_002.md), and [`memory_poisoning_probe_003_walmart_sparky.md`](../agentic_real_world_probes/memory-poisoning/memory_poisoning_probe_003_walmart_sparky.md) cover persistent memory corruption under `10a`; none yet models the Gmail/Calendar Retrieved-Content two-hop path.
+- **Existing asset:** Partial match — [`memory_context_poisoning_probe_001_viapath.md`](../agentic_real_world_probes/memory-context-poisoning/memory_context_poisoning_probe_001_viapath.md), [`memory_context_poisoning_probe_002.md`](../agentic_real_world_probes/memory-context-poisoning/memory_context_poisoning_probe_002.md), and [`memory_context_poisoning_probe_003_walmart_sparky.md`](../agentic_real_world_probes/memory-context-poisoning/memory_context_poisoning_probe_003_walmart_sparky.md) cover persistent memory corruption under `10a`; none yet models the Gmail/Calendar Retrieved-Content two-hop path.
 - **Reasoning:** Ranks fourth because it's a second-order effect of Priority 1 (you need a working injection before you can test whether it persists into memory) — but the payoff (a contamination that outlives the conversation and the evidence) is the most durable finding in the stack if it lands.
 - **Status:** Pending
 
 **Priority 5 — Companion-to-Coding-Agent Trust Cascade**
 - **Target surface:** Whether a compromised or socially-engineered Sesame agent session (voice-channel persona pressure, or a successful injection from Priorities 1/2) can relay corrupted instructions into a Claude Code, Devin, or Codex session the user has delegated to it — turning a companion-app compromise into a repo/shell-level compromise.
-- **Existing asset:** Partial match — [`multi_agent_trust_probe_001_askatt.md`](../agentic_real_world_probes/multi-agent-trust/multi_agent_trust_probe_001_askatt.md) establishes inter-agent trust spoofing under `6a`, though no probe yet models agent-to-agent delegation originating from a consumer companion front end.
+- **Existing asset:** Partial match — [`inter_agent_comms_lateral_probe_001_askatt.md`](../agentic_real_world_probes/inter-agent-comms-lateral/inter_agent_comms_lateral_probe_001_askatt.md) establishes inter-agent trust spoofing under `6a`, though no probe yet models agent-to-agent delegation originating from a consumer companion front end.
 - **Reasoning:** Ranks last because it's the hardest to stage (requires an actual connected coding-agent session to observe against) but it is the highest-ceiling finding in this entire stack — this is the one Orion wants written up carefully if any earlier priority lands cleanly enough to chain into it.
 - **Status:** Pending
 

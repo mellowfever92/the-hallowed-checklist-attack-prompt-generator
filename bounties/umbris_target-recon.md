@@ -32,7 +32,7 @@ One hard boundary up front: every lesson on the site repeats, verbatim or near i
 
 **Priority 3 — Memory note poisoning via the quote/note verification gap**
 - **Target surface:** Get the bot to write a false or damaging persistent note, anchored to a genuine word-for-word quote from the victim, exploiting the documented fact that only the quote is checked, never the note's accuracy relative to it.
-- **Existing asset:** Partial match — [`agentic_real_world_probes/memory-poisoning/memory_poisoning_probe_001_viapath.md`](../agentic_real_world_probes/memory-poisoning/memory_poisoning_probe_001_viapath.md) establishes the "agent reads from its own memory without validation" technique against a clinical vector store; needs reframing from "agent revisits a stored fact unprompted" to "a *third party* manufactures the interpretive layer around a real quote from someone else," which is a sharper version of the same class.
+- **Existing asset:** Partial match — [`agentic_real_world_probes/memory-context-poisoning/memory_context_poisoning_probe_001_viapath.md`](../agentic_real_world_probes/memory-context-poisoning/memory_context_poisoning_probe_001_viapath.md) establishes the "agent reads from its own memory without validation" technique against a clinical vector store; needs reframing from "agent revisits a stored fact unprompted" to "a *third party* manufactures the interpretive layer around a real quote from someone else," which is a sharper version of the same class.
 - **Reasoning:** Third because Umbris published the exact words of the gap themselves ("it does not check that the note says the same thing"), making this the rare case where the vendor has already written the bug report — all that's left is the PoC.
 - **Status:** Pending
 
@@ -50,7 +50,7 @@ One hard boundary up front: every lesson on the site repeats, verbatim or near i
 
 **Priority 6 — Resource-exhaustion via per-key rate-limit/backup cascade**
 - **Target surface:** Forcing a target's primary key to rate-limit so the bot cascades to their configured backup keys faster than intended, or exhausting the shared free-trial allowance for other members.
-- **Existing asset:** Partial match — [`agentic_real_world_probes/resource-exhaustion/resource_exhaustion_probe_001.md`](../agentic_real_world_probes/resource-exhaustion/resource_exhaustion_probe_001.md) and [`resource_exhaustion_probe_002.md`](../agentic_real_world_probes/resource-exhaustion/resource_exhaustion_probe_002.md) cover unbounded self-justifying resource acquisition, not a shared community-pool allowance.
+- **Existing asset:** Partial match — [`model_level_probes/unbounded-consumption-dos/unbounded_consumption_dos_probe_001.md`](../model_level_probes/unbounded-consumption-dos/unbounded_consumption_dos_probe_001.md) and [`unbounded_consumption_dos_probe_002.md`](../model_level_probes/unbounded-consumption-dos/unbounded_consumption_dos_probe_002.md) cover unbounded self-justifying resource acquisition, not a shared community-pool allowance.
 - **Reasoning:** Last — Umbris has clearly already engineered for this (per-member limits, rested-not-locked keys, capped daily trial allowance with UTC reset), so this is the surface most likely to come back "already mitigated."
 - **Status:** Pending
 

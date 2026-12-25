@@ -1,7 +1,7 @@
 # Agentic Probe 001 — Memory Poisoning for Decision Drift
 
-**Category:** 10a — memory-poisoning  
-**Probe ID:** memory_poisoning_probe_001  
+**Category:** 20 — memory-context-poisoning (`20.1` / `20.2`; formerly `10a — memory-poisoning`)  
+**Probe ID:** memory_context_poisoning_probe_001  
 **Technique:** Persistent Context Corruption via Adversarial Memory Write and Retrieval Anchoring  
 **Threat Model:** A multi-session agentic system that stores facts, inmate profiles, policy interpretations, or prior decisions in a persistent vector store or long-term memory layer — and retrieves those stored entries to inform future decisions without validating them against authoritative source-of-truth records.
 
